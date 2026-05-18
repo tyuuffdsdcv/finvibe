@@ -5,8 +5,10 @@ import About from '@/components/About'
 import Markets from '@/components/Markets'
 import Stats from '@/components/Stats'
 import KeySection from '@/components/KeySection'
+import CircuitSection from '@/components/CircuitSection'
 import WhyFinVibe from '@/components/WhyFinVibe'
 import Platform from '@/components/Platform'
+import ParticleField from '@/components/ParticleField'
 import CTA from '@/components/CTA'
 import Footer from '@/components/Footer'
 
@@ -21,8 +23,10 @@ export default function Home() {
         <Markets />
         <Stats />
         <KeySection />
+        <CircuitSection />
         <WhyFinVibe />
         <Platform />
+        <ParticleField />
         <CTA />
       </main>
       <Footer />
