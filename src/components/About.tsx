@@ -1,10 +1,51 @@
 'use client'
 import { useEffect, useRef } from 'react'
+import dynamic from 'next/dynamic'
 import gsap from 'gsap'
 import { ScrollTrigger } from 'gsap/ScrollTrigger'
 import { motion } from 'framer-motion'
+import Hyperspeed from './hyperspeed'
 
 gsap.registerPlugin(ScrollTrigger)
+
+/* FinVibe-branded hyperspeed preset: lime left cars, white/silver right cars */
+const FINVIBE_PRESET = {
+  onSpeedUp: () => {},
+  onSlowDown: () => {},
+  distortion: 'mountainDistortion',
+  length: 400,
+  roadWidth: 9,
+  islandWidth: 2,
+  lanesPerRoad: 3,
+  fov: 90,
+  fovSpeedUp: 150,
+  speedUp: 2,
+  carLightsFade: 0.4,
+  totalSideLightSticks: 50,
+  lightPairsPerRoadWay: 50,
+  shoulderLinesWidthPercentage: 0.05,
+  brokenLinesWidthPercentage: 0.1,
+  brokenLinesLengthPercentage: 0.5,
+  lightStickWidth: [0.12, 0.5],
+  lightStickHeight: [1.3, 1.7],
+  movingAwaySpeed: [60, 80],
+  movingCloserSpeed: [-120, -160],
+  carLightsLength: [400 * 0.05, 400 * 0.15],
+  carLightsRadius: [0.05, 0.14],
+  carWidthPercentage: [0.3, 0.5],
+  carShiftX: [-0.2, 0.2],
+  carFloorSeparation: [0.05, 1],
+  colors: {
+    roadColor: 0x020810,
+    islandColor: 0x060606,
+    background: 0x000820,
+    shoulderLines: 0x0d1a30,
+    brokenLines: 0x0d1a30,
+    leftCars:  [0xceff00, 0xa8d400, 0xd8ff44],
+    rightCars: [0xffffff, 0xdddddd, 0xbbbbbb],
+    sticks: 0xceff00,
+  },
+}
 
 const PILLARS = [
   {
@@ -29,64 +70,29 @@ export default function About() {
 
   useEffect(() => {
     const ctx = gsap.context(() => {
-      // Main heading letter-by-letter stagger
       gsap.from('.about-word', {
         yPercent: 100,
         stagger: 0.07,
         duration: 1.1,
         ease: 'power4.out',
-        scrollTrigger: {
-          trigger: '.about-heading',
-          start: 'top 80%',
-        },
+        scrollTrigger: { trigger: '.about-heading', start: 'top 80%' },
       })
 
-      // Image clip-path reveal
-      gsap.from('.about-image-clip', {
-        clipPath: 'inset(100% 0 0 0)',
-        duration: 1.4,
-        ease: 'power4.out',
-        scrollTrigger: {
-          trigger: '.about-image-clip',
-          start: 'top 75%',
-        },
-      })
-
-      // Image parallax
-      gsap.to('.about-image-inner', {
-        yPercent: -15,
-        ease: 'none',
-        scrollTrigger: {
-          trigger: '.about-image-clip',
-          start: 'top bottom',
-          end: 'bottom top',
-          scrub: true,
-        },
-      })
-
-      // Pillar cards stagger in
       gsap.from('.about-pillar', {
         opacity: 0,
         y: 40,
         stagger: 0.15,
         duration: 0.9,
         ease: 'power3.out',
-        scrollTrigger: {
-          trigger: '.about-pillars',
-          start: 'top 80%',
-        },
+        scrollTrigger: { trigger: '.about-pillars', start: 'top 80%' },
       })
 
-      // Paragraph reveal
       gsap.from('.about-body', {
         opacity: 0,
         y: 20,
         duration: 0.9,
         ease: 'power3.out',
-        scrollTrigger: {
-          trigger: '.about-body',
-          start: 'top 85%',
-        },
+        scrollTrigger: { trigger: '.about-body', start: 'top 85%' },
       })
     }, sectionRef)
 
@@ -95,14 +101,13 @@ export default function About() {
 
   return (
     <section ref={sectionRef} id="about" className="relative bg-navy overflow-hidden py-24 md:py-36">
-      {/* Background accent */}
       <div className="absolute top-0 right-0 w-[500px] h-[500px] rounded-full bg-lime/[0.03] blur-[100px] pointer-events-none" />
       <div className="absolute inset-0 bg-dot opacity-40" />
 
       <div className="max-w-[1440px] mx-auto px-6 md:px-12 lg:px-24">
 
-        {/* ── Top grid: heading + image ── */}
-        <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 lg:gap-24 items-end">
+        {/* ── Top grid: heading + hyperspeed ── */}
+        <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 lg:gap-24 items-center">
 
           {/* Heading */}
           <div>
@@ -132,26 +137,28 @@ export default function About() {
             </div>
           </div>
 
-          {/* Image */}
-          <div className="about-image-clip overflow-hidden relative" style={{ clipPath: 'inset(0% 0 0 0)' }}>
-            <div className="about-image-inner scale-110">
-              {/* eslint-disable-next-line @next/next/no-img-element */}
-              <img
-                src="/images/guys_.png"
-                alt="FinVibe traders"
-                className="w-full h-[420px] lg:h-[520px] object-cover object-top"
-              />
-              <div className="absolute inset-0 bg-gradient-to-t from-navy/70 via-transparent to-transparent" />
-              <div className="absolute inset-0 bg-gradient-to-r from-navy/30 to-transparent" />
+          {/* Hyperspeed visual */}
+          <div className="relative h-[420px] lg:h-[520px] overflow-hidden">
+            {/* Canvas fills the column */}
+            <div
+              className="absolute inset-0 pointer-events-none"
+              style={{
+                maskImage: 'linear-gradient(to left, black 60%, transparent 100%), linear-gradient(to top, black 65%, transparent 100%)',
+                maskComposite: 'intersect',
+                WebkitMaskImage: 'linear-gradient(to left, black 60%, transparent 100%), linear-gradient(to top, black 65%, transparent 100%)',
+                WebkitMaskComposite: 'source-in',
+              }}
+            >
+              <Hyperspeed effectOptions={FINVIBE_PRESET} />
             </div>
 
-            {/* Floating badge on image */}
+            {/* Floating badge */}
             <motion.div
               initial={{ opacity: 0, scale: 0.8 }}
               whileInView={{ opacity: 1, scale: 1 }}
               transition={{ delay: 0.5, duration: 0.6 }}
               viewport={{ once: true }}
-              className="absolute bottom-6 left-6 bg-lime text-navy font-heading text-sm uppercase tracking-widest px-5 py-3"
+              className="absolute bottom-6 left-0 bg-lime text-navy font-heading text-sm uppercase tracking-widest px-5 py-3 z-10"
             >
               Premium Growth Ecosystem
             </motion.div>
