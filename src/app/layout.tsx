@@ -2,6 +2,7 @@ import type { Metadata } from 'next'
 import { Syne, DM_Sans } from 'next/font/google'
 import './globals.css'
 import SmoothScroll from '@/components/SmoothScroll'
+import DebugCSS from '@/components/DebugCSS'
 
 const syne = Syne({
   subsets: ['latin'],
@@ -27,6 +28,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
   return (
     <html lang="en" className={`${syne.variable} ${dm.variable}`}>
       <body suppressHydrationWarning>
+        <DebugCSS />
         <SmoothScroll>{children}</SmoothScroll>
       </body>
     </html>

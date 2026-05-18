@@ -1,6 +1,9 @@
 @import "tailwindcss";
+@source "../../src";
 
 @theme {
+  --spacing: 0.25rem;
+
   --color-navy: #000d38;
   --color-lime: #ceff00;
   --color-mid: #7c7c7c;
@@ -16,7 +19,9 @@ html.lenis body { height: auto; }
 .lenis.lenis-stopped { overflow: hidden; }
 
 /* ── Base ────────────────────────────────────────── */
-* { box-sizing: border-box; margin: 0; padding: 0; }
+@layer base {
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+}
 
 html { background: #000d38; color: #fff; overflow-x: hidden; }
 
