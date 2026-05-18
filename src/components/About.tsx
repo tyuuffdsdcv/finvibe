@@ -143,9 +143,19 @@ export default function About() {
             <div
               className="absolute inset-0 pointer-events-none"
               style={{
-                maskImage: 'linear-gradient(to left, black 60%, transparent 100%), linear-gradient(to top, black 65%, transparent 100%)',
+                maskImage: [
+                  'linear-gradient(to left,   black 70%, transparent 100%)',
+                  'linear-gradient(to right,  black 70%, transparent 100%)',
+                  'linear-gradient(to top,    black 70%, transparent 100%)',
+                  'linear-gradient(to bottom, black 70%, transparent 100%)',
+                ].join(', '),
                 maskComposite: 'intersect',
-                WebkitMaskImage: 'linear-gradient(to left, black 60%, transparent 100%), linear-gradient(to top, black 65%, transparent 100%)',
+                WebkitMaskImage: [
+                  'linear-gradient(to left,   black 70%, transparent 100%)',
+                  'linear-gradient(to right,  black 70%, transparent 100%)',
+                  'linear-gradient(to top,    black 70%, transparent 100%)',
+                  'linear-gradient(to bottom, black 70%, transparent 100%)',
+                ].join(', '),
                 WebkitMaskComposite: 'source-in',
               }}
             >
