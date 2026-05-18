@@ -100,7 +100,7 @@ export default function Hero() {
 
         {/* Main grid */}
         <div className="flex-1 flex items-center">
-          <div className="w-full grid grid-cols-1 lg:grid-cols-2 gap-12 xl:gap-24 items-center">
+          <div className="w-full grid grid-cols-1 lg:grid-cols-[1.1fr_0.9fr] gap-12 xl:gap-16 2xl:gap-20 items-center">
 
             {/* ── Left ── */}
             <div>
@@ -109,14 +109,12 @@ export default function Hero() {
                   <div key={word} className="clip-line leading-none overflow-hidden">
                     <span
                       ref={(el) => { lineRefs.current[i] = el }}
-                      className="block font-heading text-[clamp(3.8rem,9.5vw,9.5rem)] leading-[0.88] tracking-tighter uppercase text-white"
+                      className={`block font-heading leading-[0.9] tracking-tight uppercase
+                        text-[clamp(2.8rem,4.8vw,5.5rem)]
+                        2xl:text-[clamp(2.8rem,4.2vw,5.5rem)]
+                        ${i === 2 ? 'text-lime' : 'text-white'}`}
                     >
-                      {i === 1 ? (
-                        <>
-                          {word.slice(0, -2)}
-                          <span className="text-lime">{word.slice(-2)}</span>
-                        </>
-                      ) : word}
+                      {word}
                     </span>
                   </div>
                 ))}

@@ -4,6 +4,7 @@ import Ticker from '@/components/Ticker'
 import About from '@/components/About'
 import Markets from '@/components/Markets'
 import Stats from '@/components/Stats'
+import KeySection from '@/components/KeySection'
 import WhyFinVibe from '@/components/WhyFinVibe'
 import Platform from '@/components/Platform'
 import CTA from '@/components/CTA'
@@ -19,6 +20,7 @@ export default function Home() {
         <About />
         <Markets />
         <Stats />
+        <KeySection />
         <WhyFinVibe />
         <Platform />
         <CTA />
