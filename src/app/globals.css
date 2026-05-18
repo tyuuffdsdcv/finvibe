@@ -1,26 +1,118 @@
 @import "tailwindcss";
 
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
+@theme {
+  --color-navy: #000d38;
+  --color-lime: #ceff00;
+  --color-mid: #7c7c7c;
+
+  --font-heading: var(--font-syne), 'Syne', sans-serif;
+  --font-body: var(--font-dm), 'DM Sans', sans-serif;
 }
 
-@theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
-}
+/* ── Lenis smooth scroll ─────────────────────────── */
+html.lenis,
+html.lenis body { height: auto; }
+.lenis.lenis-smooth { scroll-behavior: auto !important; }
+.lenis.lenis-stopped { overflow: hidden; }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
-}
+/* ── Base ────────────────────────────────────────── */
+* { box-sizing: border-box; margin: 0; padding: 0; }
+
+html { background: #000d38; color: #fff; overflow-x: hidden; }
 
 body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  font-family: var(--font-body);
+  font-weight: 300;
+  background: #000d38;
+  color: #fff;
+  overflow-x: hidden;
 }
+
+::selection { background: #ceff00; color: #000d38; }
+
+::-webkit-scrollbar { width: 3px; }
+::-webkit-scrollbar-track { background: #000d38; }
+::-webkit-scrollbar-thumb { background: #ceff00; border-radius: 2px; }
+
+/* ── Keyframes ───────────────────────────────────── */
+@keyframes ticker-left {
+  0%   { transform: translateX(0); }
+  100% { transform: translateX(-50%); }
+}
+@keyframes ticker-right {
+  0%   { transform: translateX(-50%); }
+  100% { transform: translateX(0); }
+}
+@keyframes floatY {
+  0%, 100% { transform: translateY(0); }
+  50%       { transform: translateY(-14px); }
+}
+@keyframes pulse-glow {
+  0%, 100% { box-shadow: 0 0 20px rgba(206,255,0,.2); }
+  50%       { box-shadow: 0 0 50px rgba(206,255,0,.45), 0 0 100px rgba(206,255,0,.1); }
+}
+@keyframes spin-slow {
+  to { transform: rotate(360deg); }
+}
+@keyframes blink {
+  0%, 100% { opacity: 1; }
+  50%       { opacity: 0; }
+}
+@keyframes scan-line {
+  0%   { top: 0; }
+  100% { top: 100%; }
+}
+
+/* ── Utility classes ─────────────────────────────── */
+.animate-ticker-left  { animation: ticker-left  35s linear infinite; }
+.animate-ticker-right { animation: ticker-right 35s linear infinite; }
+.animate-float        { animation: floatY 5s ease-in-out infinite; }
+.animate-pulse-glow   { animation: pulse-glow 3s ease-in-out infinite; }
+.animate-spin-slow    { animation: spin-slow 22s linear infinite; }
+.animate-blink        { animation: blink 1.2s step-end infinite; }
+
+/* pause on hover */
+.ticker-wrap:hover .animate-ticker-left,
+.ticker-wrap:hover .animate-ticker-right { animation-play-state: paused; }
+
+/* ── Background patterns ─────────────────────────── */
+.bg-grid {
+  background-image:
+    linear-gradient(rgba(206,255,0,.025) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(206,255,0,.025) 1px, transparent 1px);
+  background-size: 64px 64px;
+}
+.bg-dot {
+  background-image: radial-gradient(rgba(206,255,0,.08) 1px, transparent 1px);
+  background-size: 28px 28px;
+}
+
+/* ── Clip-path text reveal ───────────────────────── */
+.clip-line { overflow: hidden; display: block; }
+
+/* ── Glow helpers ────────────────────────────────── */
+.glow-lime { box-shadow: 0 0 60px rgba(206,255,0,.18), 0 0 120px rgba(206,255,0,.06); }
+.glow-lime-sm { box-shadow: 0 0 24px rgba(206,255,0,.25); }
+
+/* ── Card border gradient ────────────────────────── */
+.card-border {
+  border: 1px solid rgba(206,255,0,.12);
+  transition: border-color 0.3s ease;
+}
+.card-border:hover { border-color: rgba(206,255,0,.35); }
+
+/* ── Hover underline ─────────────────────────────── */
+.hover-line { position: relative; }
+.hover-line::after {
+  content: '';
+  position: absolute;
+  bottom: -2px; left: 0;
+  width: 0; height: 1px;
+  background: #ceff00;
+  transition: width 0.4s cubic-bezier(0.76,0,.24,1);
+}
+.hover-line:hover::after { width: 100%; }
+
+/* ── Horizontal scroll snap ──────────────────────── */
+.no-scrollbar::-webkit-scrollbar { display: none; }
+.no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
