@@ -6,8 +6,8 @@ import Link from 'next/link'
 const NAV_LINKS = [
   { label: 'Home', href: '/' },
   { label: 'Mission & Values', href: '/mission' },
-  { label: 'Platform', href: '#platform' },
-  { label: 'Register Now', href: '#register' },
+  { label: 'Platform', href: '/platform' },
+  { label: 'Contact Us', href: '/contact' },
 ]
 
 export default function Navbar() {
@@ -63,13 +63,13 @@ export default function Navbar() {
 
           {/* CTA */}
           <div className="hidden md:flex items-center gap-4">
-            <a
-              href="#contact"
+            <Link
+              href="/register"
               className="group flex items-center gap-2 bg-lime text-navy font-heading text-xs uppercase tracking-widest px-6 py-3 hover:bg-white transition-colors duration-300"
             >
-              Contact Us
+              Register Now
               <span className="transform group-hover:translate-x-1 transition-transform duration-300">→</span>
-            </a>
+            </Link>
           </div>
 
           {/* Mobile hamburger */}
@@ -111,16 +111,19 @@ export default function Navbar() {
                 </Link>
               </motion.div>
             ))}
-            <motion.a
-              href="#contact"
+            <motion.div
               initial={{ opacity: 0, y: 20 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ delay: 0.4 }}
-              className="mt-4 bg-lime text-navy font-heading text-sm uppercase tracking-widest px-8 py-4"
-              onClick={() => setMenuOpen(false)}
             >
-              Contact Us →
-            </motion.a>
+              <Link
+                href="/register"
+                className="mt-4 bg-lime text-navy font-heading text-sm uppercase tracking-widest px-8 py-4 inline-block"
+                onClick={() => setMenuOpen(false)}
+              >
+                Register Now →
+              </Link>
+            </motion.div>
           </motion.div>
         )}
       </AnimatePresence>
