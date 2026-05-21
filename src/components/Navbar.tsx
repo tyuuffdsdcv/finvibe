@@ -1,12 +1,13 @@
 'use client'
 import { useEffect, useState } from 'react'
 import { motion, AnimatePresence } from 'framer-motion'
+import Link from 'next/link'
 
 const NAV_LINKS = [
-  { label: 'Markets', href: '#markets' },
+  { label: 'Home', href: '/' },
+  { label: 'Mission & Values', href: '/mission' },
   { label: 'Platform', href: '#platform' },
-  { label: 'Why FinVibe', href: '#why' },
-  { label: 'Contact', href: '#contact' },
+  { label: 'Register Now', href: '#register' },
 ]
 
 export default function Navbar() {
@@ -50,13 +51,13 @@ export default function Navbar() {
           {/* Desktop links */}
           <div className="hidden md:flex items-center gap-8">
             {NAV_LINKS.map((link) => (
-              <a
+              <Link
                 key={link.label}
                 href={link.href}
                 className="hover-line font-body text-sm uppercase tracking-widest text-white/60 hover:text-white transition-colors duration-300"
               >
                 {link.label}
-              </a>
+              </Link>
             ))}
           </div>
 
@@ -66,7 +67,7 @@ export default function Navbar() {
               href="#contact"
               className="group flex items-center gap-2 bg-lime text-navy font-heading text-xs uppercase tracking-widest px-6 py-3 hover:bg-white transition-colors duration-300"
             >
-              Open Account
+              Contact Us
               <span className="transform group-hover:translate-x-1 transition-transform duration-300">→</span>
             </a>
           </div>
@@ -95,17 +96,20 @@ export default function Navbar() {
             className="fixed inset-0 z-40 bg-navy flex flex-col items-center justify-center gap-8 pt-24"
           >
             {NAV_LINKS.map((link, i) => (
-              <motion.a
+              <motion.div
                 key={link.label}
-                href={link.href}
                 initial={{ opacity: 0, y: 20 }}
                 animate={{ opacity: 1, y: 0 }}
                 transition={{ delay: i * 0.08 }}
-                className="font-heading text-4xl uppercase text-white hover:text-lime transition-colors duration-300"
-                onClick={() => setMenuOpen(false)}
               >
-                {link.label}
-              </motion.a>
+                <Link
+                  href={link.href}
+                  className="font-heading text-4xl uppercase text-white hover:text-lime transition-colors duration-300"
+                  onClick={() => setMenuOpen(false)}
+                >
+                  {link.label}
+                </Link>
+              </motion.div>
             ))}
             <motion.a
               href="#contact"
@@ -115,7 +119,7 @@ export default function Navbar() {
               className="mt-4 bg-lime text-navy font-heading text-sm uppercase tracking-widest px-8 py-4"
               onClick={() => setMenuOpen(false)}
             >
-              Open Account →
+              Contact Us →
             </motion.a>
           </motion.div>
         )}

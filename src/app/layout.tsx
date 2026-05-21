@@ -2,7 +2,7 @@ import type { Metadata } from 'next'
 import { Syne, DM_Sans } from 'next/font/google'
 import './globals.css'
 import SmoothScroll from '@/components/SmoothScroll'
-import Loader from '@/components/Loader'
+import Loader from '@/components/loader-main'
 
 const syne = Syne({
   subsets: ['latin'],
