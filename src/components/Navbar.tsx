@@ -28,24 +28,14 @@ export default function Navbar() {
         transition={{ duration: 0.7, delay: 2.8, ease: [0.16, 1, 0.3, 1] }}
         className={`fixed top-0 left-0 right-0 z-50 transition-all duration-500 ${
           scrolled
-            ? 'py-3 bg-navy/90 backdrop-blur-md border-b border-lime/10'
-            : 'py-6 bg-transparent'
+            ? 'py-3 bg-white shadow-sm border-b border-gray-100'
+            : 'py-6 bg-white shadow-sm border-b border-gray-100'
         }`}
       >
         <div className="max-w-[1440px] mx-auto px-6 md:px-12 lg:px-24 flex items-center justify-between">
           {/* Logo */}
-          <a href="#" className="flex items-center gap-3 group">
-            <div className="relative w-9 h-9">
-              {/* Key icon made from CSS */}
-              <div className="w-9 h-9 rounded-full border-2 border-lime flex items-center justify-center group-hover:bg-lime/10 transition-colors duration-300">
-                <svg viewBox="0 0 24 24" className="w-5 h-5 fill-lime" xmlns="http://www.w3.org/2000/svg">
-                  <path d="M12.65 10A5.99 5.99 0 0 0 7 6c-3.31 0-6 2.69-6 6s2.69 6 6 6a5.99 5.99 0 0 0 5.65-4H17v4h4v-4h2v-4H12.65zM7 14c-1.1 0-2-.9-2-2s.9-2 2-2 2 .9 2 2-.9 2-2 2z"/>
-                </svg>
-              </div>
-            </div>
-            <span className="font-heading text-xl tracking-wider text-white uppercase">
-              Fin<span className="text-lime">Vibe</span>
-            </span>
+          <a href="#" className="flex items-center">
+            <img src="/logo/Logo _Acid Green-1.svg" alt="FinVibe" className="h-9 w-auto" />
           </a>
 
           {/* Desktop links */}
@@ -54,7 +44,7 @@ export default function Navbar() {
               <Link
                 key={link.label}
                 href={link.href}
-                className="hover-line font-body text-sm uppercase tracking-widest text-white/60 hover:text-white transition-colors duration-300"
+                className="hover-line font-body text-sm uppercase tracking-widest text-navy/60 hover:text-navy transition-colors duration-300"
               >
                 {link.label}
               </Link>
@@ -78,9 +68,9 @@ export default function Navbar() {
             onClick={() => setMenuOpen(!menuOpen)}
             aria-label="Toggle menu"
           >
-            <span className={`block w-6 h-px bg-white transition-all duration-300 ${menuOpen ? 'rotate-45 translate-y-2' : ''}`} />
-            <span className={`block w-6 h-px bg-white transition-all duration-300 ${menuOpen ? 'opacity-0' : ''}`} />
-            <span className={`block w-6 h-px bg-white transition-all duration-300 ${menuOpen ? '-rotate-45 -translate-y-2' : ''}`} />
+            <span className={`block w-6 h-px bg-navy transition-all duration-300 ${menuOpen ? 'rotate-45 translate-y-2' : ''}`} />
+            <span className={`block w-6 h-px bg-navy transition-all duration-300 ${menuOpen ? 'opacity-0' : ''}`} />
+            <span className={`block w-6 h-px bg-navy transition-all duration-300 ${menuOpen ? '-rotate-45 -translate-y-2' : ''}`} />
           </button>
         </div>
       </motion.nav>
