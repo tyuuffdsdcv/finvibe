@@ -12,10 +12,22 @@ const NAV_LINKS = [
 
 export default function Navbar() {
   const [scrolled, setScrolled] = useState(false)
+  const [hidden, setHidden] = useState(false)
+  const [entered, setEntered] = useState(false)
   const [menuOpen, setMenuOpen] = useState(false)
 
   useEffect(() => {
-    const onScroll = () => setScrolled(window.scrollY > 60)
+    let lastY = window.scrollY
+    const onScroll = () => {
+      const currentY = window.scrollY
+      setScrolled(currentY > 60)
+      if (currentY > lastY && currentY > 80) {
+        setHidden(true)
+      } else {
+        setHidden(false)
+      }
+      lastY = currentY
+    }
     window.addEventListener('scroll', onScroll, { passive: true })
     return () => window.removeEventListener('scroll', onScroll)
   }, [])
@@ -24,8 +36,9 @@ export default function Navbar() {
     <>
       <motion.nav
         initial={{ y: -80, opacity: 0 }}
-        animate={{ y: 0, opacity: 1 }}
-        transition={{ duration: 0.7, delay: 2.8, ease: [0.16, 1, 0.3, 1] }}
+        animate={{ y: hidden ? '-100%' : 0, opacity: hidden ? 0 : 1 }}
+        transition={{ duration: entered ? 0.4 : 0.7, delay: entered ? 0 : 2.8, ease: [0.16, 1, 0.3, 1] }}
+        onAnimationComplete={() => setEntered(true)}
         className={`fixed top-0 left-0 right-0 z-50 transition-all duration-500 ${
           scrolled
             ? 'py-3 bg-white shadow-sm border-b border-gray-100'
