@@ -175,6 +175,16 @@ export default function CoreServices() {
               transition={{ duration: 0.4, ease: [0.76, 0, 0.24, 1] }}
               className="cs-card group relative flex-shrink-0 w-[300px] md:w-[360px] h-[440px] overflow-hidden card-border bg-white/[0.02] cursor-pointer"
             >
+              {/* Background image */}
+              {/* eslint-disable-next-line @next/next/no-img-element */}
+              <img
+                src={SHUFFLED_IMAGES[SERVICES.indexOf(s) % SHUFFLED_IMAGES.length]}
+                alt=""
+                aria-hidden="true"
+                className="absolute inset-0 w-full h-full object-cover opacity-[0.03] group-hover:opacity-[0.07] transition-opacity duration-700 pointer-events-none select-none"
+              />
+              <div className="absolute inset-0 bg-gradient-to-t from-navy/80 via-navy/30 to-transparent pointer-events-none" />
+
               {/* Content */}
               <div className="relative z-10 h-full flex flex-col justify-between p-8">
                 {/* Top row */}
