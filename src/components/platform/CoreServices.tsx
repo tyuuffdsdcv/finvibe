@@ -64,14 +64,6 @@ export default function CoreServices() {
         scrollTrigger: { trigger: '.cs-header', start: 'top 80%' },
       })
 
-      gsap.from('.cs-card', {
-        opacity: 0,
-        y: 60,
-        stagger: { amount: 0.55, from: 'start' },
-        duration: 0.9,
-        ease: 'power3.out',
-        scrollTrigger: { trigger: '.cs-grid', start: 'top 82%' },
-      })
     }, sectionRef)
 
     return () => ctx.revert()
@@ -121,8 +113,11 @@ export default function CoreServices() {
           {SERVICES.map(s => (
             <motion.div
               key={s.num}
+              initial={{ opacity: 0, y: 60 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true, margin: '-60px' }}
               whileHover={{ y: -6 }}
-              transition={{ duration: 0.35, ease: [0.76, 0, 0.24, 1] }}
+              transition={{ duration: 0.9, ease: [0.76, 0, 0.24, 1], delay: Number(s.num) * 0.07 }}
               className="cs-card group relative p-8 border border-white/[0.12] bg-white/[0.05] hover:bg-white/[0.09] hover:border-lime/35 transition-all duration-300 cursor-default"
             >
               {/* Number */}
