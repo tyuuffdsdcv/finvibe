@@ -3,6 +3,7 @@ import { useEffect, useRef, useState } from 'react'
 import { motion } from 'framer-motion'
 import gsap from 'gsap'
 import { ScrollTrigger } from 'gsap/ScrollTrigger'
+import GradientBlinds from './GradientBlinds'
 
 gsap.registerPlugin(ScrollTrigger)
 
@@ -16,6 +17,8 @@ const CANDLES = [
 ]
 
 const BASE_PRICE = 2341.5
+
+const BLINDS_COLORS = ['#0a0f1a', '#ceff00', '#0a3020', '#0a0f1a']
 
 export default function PlatformHero() {
   const containerRef = useRef<HTMLDivElement>(null)
@@ -79,6 +82,22 @@ export default function PlatformHero() {
       {/* Background */}
       <div className="ph-bg-layer absolute inset-0 scale-110">
         <div className="absolute inset-0 bg-grid" />
+        <div className="absolute inset-0 opacity-[0.18] pointer-events-none">
+          <GradientBlinds
+            gradientColors={BLINDS_COLORS}
+            angle={35}
+            noise={0.18}
+            blindCount={20}
+            blindMinWidth={50}
+            spotlightRadius={0.65}
+            spotlightSoftness={1.2}
+            spotlightOpacity={0.7}
+            mouseDampening={0.25}
+            distortAmount={1.5}
+            shineDirection="left"
+            mixBlendMode="normal"
+          />
+        </div>
         <div className="absolute -top-24 right-0 w-[700px] h-[700px] rounded-full bg-lime/[0.05] blur-[130px] pointer-events-none" />
         <div className="absolute bottom-0 -left-40 w-[500px] h-[500px] rounded-full bg-lime/[0.025] blur-[100px] pointer-events-none" />
       </div>
@@ -225,11 +244,11 @@ export default function PlatformHero() {
                 </div>
               </div>
 
-              {/* Floating cards */}
+              {/* Floating cards — overlap the terminal card */}
               <motion.div
                 animate={{ y: [0, -8, 0] }}
                 transition={{ duration: 3.5, repeat: Infinity, ease: 'easeInOut' }}
-                className="ph-stat-card absolute -top-10 -right-6 bg-navy border border-lime/30 rounded-xl px-4 py-3.5 shadow-lg shadow-lime/5"
+                className="ph-stat-card absolute -top-5 -right-5 z-20 bg-navy/90 border border-lime/30 rounded-xl px-4 py-3.5 shadow-xl shadow-lime/10 backdrop-blur-sm"
               >
                 <div className="font-body text-[9px] text-white/55 uppercase tracking-[0.15em] mb-1">Timeframes</div>
                 <div className="font-heading text-2xl text-lime">21</div>
@@ -239,7 +258,7 @@ export default function PlatformHero() {
               <motion.div
                 animate={{ y: [0, -6, 0] }}
                 transition={{ duration: 4.2, repeat: Infinity, ease: 'easeInOut', delay: 1 }}
-                className="ph-stat-card absolute -bottom-8 -left-6 bg-navy border border-white/20 rounded-xl px-4 py-3.5 shadow-lg"
+                className="ph-stat-card absolute -bottom-5 -left-5 z-20 bg-navy/90 border border-white/20 rounded-xl px-4 py-3.5 shadow-xl backdrop-blur-sm"
               >
                 <div className="flex items-center gap-1.5 mb-1">
                   <span className="w-2 h-2 rounded-full bg-emerald-400 animate-pulse" />
