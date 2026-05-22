@@ -271,15 +271,6 @@ export default function PlatformHero() {
           </div>
         </div>
 
-        {/* Bottom bar */}
-        <div className="flex items-center justify-between pb-8 text-[11px] uppercase tracking-widest font-body text-white/40">
-          <span>Professional. Powerful. Proven.</span>
-          <div className="flex items-center gap-3">
-            <span>Scroll</span>
-            <span className="w-px h-8 bg-white/20" />
-            <span>↓</span>
-          </div>
-        </div>
 
       </div>
     </section>
