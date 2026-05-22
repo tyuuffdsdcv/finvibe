@@ -63,12 +63,6 @@ export default function ContactSection() {
 
       <div className="relative max-w-[1440px] mx-auto px-6 md:px-12 lg:px-24">
 
-        {/* Breadcrumb */}
-        <div className="flex items-center gap-3 font-body text-[11px] uppercase tracking-[0.25em] text-white/25 mb-14">
-          <Link href="/" className="hover:text-white/50 transition-colors duration-300">Home</Link>
-          <span className="w-8 h-px bg-lime/30" />
-          <span className="text-lime/60">Contact Us</span>
-        </div>
 
         {/* Heading */}
         <div className="mb-16 md:mb-20">
