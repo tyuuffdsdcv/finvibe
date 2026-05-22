@@ -1,5 +1,5 @@
 'use client'
-import { useEffect, useRef } from 'react'
+import { useEffect, useRef, useState } from 'react'
 import { motion } from 'framer-motion'
 import gsap from 'gsap'
 import { ScrollTrigger } from 'gsap/ScrollTrigger'
@@ -11,6 +11,18 @@ const HEADLINE = ['UNLOCK', 'STRATEGIC', 'GROWTH']
 export default function Hero() {
   const containerRef = useRef<HTMLDivElement>(null)
   const lineRefs = useRef<(HTMLSpanElement | null)[]>([])
+  const [visible, setVisible] = useState(false)
+
+  useEffect(() => {
+    const onLoaderExit = () => setVisible(true)
+    window.addEventListener('loader:exit', onLoaderExit)
+    // fallback: if loader already exited or isn't present
+    const t = setTimeout(() => setVisible(true), 2000)
+    return () => {
+      window.removeEventListener('loader:exit', onLoaderExit)
+      clearTimeout(t)
+    }
+  }, [])
 
   useEffect(() => {
     const ctx = gsap.context(() => {
@@ -62,7 +74,15 @@ export default function Hero() {
   }, [])
 
   return (
-    <section ref={containerRef} className="relative w-full h-screen min-h-[680px] overflow-hidden bg-navy">
+    <section
+      ref={containerRef}
+      className="relative w-full h-screen min-h-[680px] overflow-hidden bg-navy"
+      style={{
+        opacity: visible ? 1 : 0,
+        filter: visible ? 'blur(0px)' : 'blur(16px)',
+        transition: 'opacity 0.9s ease 0.2s, filter 0.9s ease 0.2s',
+      }}
+    >
       {/* Video background */}
       <div className="hero-bg-video absolute inset-0 scale-110">
         <video

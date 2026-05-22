@@ -4,22 +4,27 @@ import styled from 'styled-components';
 
 const Loader = () => {
   const [gone, setGone] = useState(false);
+  const [exiting, setExiting] = useState(false);
 
   useEffect(() => {
-    const hide = () => setGone(true);
+    const startExit = () => {
+      setExiting(true);
+      window.dispatchEvent(new CustomEvent('loader:exit'));
+      setTimeout(() => setGone(true), 800);
+    };
+
     if (document.readyState === 'complete') {
-      // already loaded — short delay so the animation is visible
-      const t = setTimeout(hide, 800);
+      const t = setTimeout(startExit, 900);
       return () => clearTimeout(t);
     }
-    window.addEventListener('load', hide);
-    return () => window.removeEventListener('load', hide);
+    window.addEventListener('load', startExit);
+    return () => window.removeEventListener('load', startExit);
   }, []);
 
   if (gone) return null;
 
   return (
-    <StyledWrapper>
+    <StyledWrapper $exiting={exiting}>
       <div className="loader">
         <svg width={100} height={100} viewBox="0 0 100 100">
           <defs>
@@ -40,7 +45,7 @@ const Loader = () => {
   );
 }
 
-const StyledWrapper = styled.div`
+const StyledWrapper = styled.div<{ $exiting: boolean }>`
   position: fixed;
   inset: 0;
   z-index: 200;
@@ -48,6 +53,9 @@ const StyledWrapper = styled.div`
   align-items: center;
   justify-content: center;
   background: #000d38;
+  opacity: ${({ $exiting }) => ($exiting ? 0 : 1)};
+  filter: ${({ $exiting }) => ($exiting ? 'blur(20px)' : 'blur(0px)')};
+  transition: opacity 0.8s ease, filter 0.8s ease;
 
   .loader {
     --color-one: #ceff00;
