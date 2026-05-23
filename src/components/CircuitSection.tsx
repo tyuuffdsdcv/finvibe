@@ -99,14 +99,17 @@ export default function CircuitSection() {
       })
 
       /* ── heading reveal ── */
-      gsap.from('.circ-heading', {
-        yPercent: 80,
-        opacity: 0,
-        stagger: 0.12,
-        duration: 1,
-        ease: 'power4.out',
-        scrollTrigger: { trigger: '.circ-header', start: 'top 82%' },
-      })
+      const circHeader = sectionRef.current?.querySelector('.circ-header')
+      if (circHeader) {
+        gsap.from('.circ-heading', {
+          yPercent: 80,
+          opacity: 0,
+          stagger: 0.12,
+          duration: 1,
+          ease: 'power4.out',
+          scrollTrigger: { trigger: circHeader, start: 'top 82%' },
+        })
+      }
 
       /* ── label fade ── */
       gsap.from('.c-label', {

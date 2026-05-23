@@ -6,7 +6,7 @@ import { ScrollTrigger } from 'gsap/ScrollTrigger'
 
 gsap.registerPlugin(ScrollTrigger)
 
-const HEADLINE = ['UNLOCK', 'STRATEGIC', 'GROWTH']
+const HEADLINE = ['YOUR', 'TRADES', 'MATTER']
 
 export default function Hero() {
   const containerRef = useRef<HTMLDivElement>(null)
@@ -98,7 +98,6 @@ export default function Hero() {
       {/* Layered overlays */}
       <div className="absolute inset-0 bg-gradient-to-b from-navy/20 via-navy/55 to-navy" />
       <div className="absolute inset-0 bg-gradient-to-r from-navy/80 via-transparent to-navy/50" />
-      <div className="absolute inset-0 bg-grid" />
 
       {/* Ambient blobs */}
       <div className="absolute -top-32 right-0 w-[700px] h-[700px] rounded-full bg-lime/[0.04] blur-[120px] pointer-events-none" />
@@ -107,16 +106,7 @@ export default function Hero() {
       {/* ── Content ── */}
       <div className="relative z-10 h-full flex flex-col max-w-[1440px] mx-auto px-6 md:px-12 lg:px-24">
 
-        {/* Top badges */}
-        <div className="hero-badge flex justify-between items-start pt-32 md:pt-36">
-          <div className="flex items-center gap-2 border border-lime/30 rounded-full px-4 py-1.5 text-[11px] text-lime font-body uppercase tracking-[0.2em] backdrop-blur-sm">
-            <span className="w-1.5 h-1.5 rounded-full bg-lime animate-pulse" />
-            Live Markets · Dubai 2024
-          </div>
-          <div className="hidden md:block text-[11px] text-white/30 font-body uppercase tracking-[0.3em]">
-            finvibe.com
-          </div>
-        </div>
+
 
         {/* Main grid */}
         <div className="flex-1 flex items-center">
@@ -149,23 +139,22 @@ export default function Hero() {
               />
 
               <p className="hero-sub mt-6 text-white/50 text-base md:text-lg font-body leading-relaxed max-w-md">
-                Not just a brokerage. A premium growth ecosystem built for modern investors who
-                value strategy, insights, and results.
+                You deserve the best. Make your move — invest in a secure future today.
               </p>
 
               <div className="mt-10 flex flex-wrap gap-4">
                 <a
-                  href="#markets"
+                  href="#contact"
                   className="hero-cta group flex items-center gap-3 bg-lime text-navy font-heading text-[11px] uppercase tracking-[0.2em] px-8 py-4 hover:bg-white transition-colors duration-300"
                 >
-                  Start Trading
+                  Contact Now
                   <span className="transform group-hover:translate-x-1 transition-transform duration-300">→</span>
                 </a>
                 <a
-                  href="#markets"
+                  href="#register"
                   className="hero-cta group flex items-center gap-3 border border-white/20 text-white font-heading text-[11px] uppercase tracking-[0.2em] px-8 py-4 hover:border-lime/40 hover:text-lime transition-all duration-300"
                 >
-                  Explore Markets
+                  Register
                   <span className="transform group-hover:translate-x-1 transition-transform duration-300">→</span>
                 </a>
               </div>
@@ -221,16 +210,6 @@ export default function Hero() {
                 </motion.div>
               </div>
             </div>
-          </div>
-        </div>
-
-        {/* Bottom bar */}
-        <div className="hero-scroll-hint flex items-center justify-between pb-8 text-[11px] uppercase tracking-widest font-body text-white/25">
-          <span>Trade smarter. Grow confidently.</span>
-          <div className="flex items-center gap-3">
-            <span>Scroll</span>
-            <span className="w-px h-8 bg-white/15" />
-            <span>↓</span>
           </div>
         </div>
       </div>
