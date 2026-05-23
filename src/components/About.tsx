@@ -86,28 +86,47 @@ export default function About() {
   useEffect(() => {
     const ctx = gsap.context(() => {
       gsap.from('.about-word', {
-        yPercent: 100,
+        yPercent: 110,
         stagger: 0.07,
-        duration: 1.1,
+        duration: 1,
         ease: 'power4.out',
-        scrollTrigger: { trigger: '.about-heading', start: 'top 80%' },
+        scrollTrigger: { trigger: '.about-heading', start: 'top 82%' },
       })
 
-      gsap.from('.about-pillar', {
-        opacity: 0,
-        y: 40,
-        stagger: 0.15,
-        duration: 0.9,
-        ease: 'power3.out',
-        scrollTrigger: { trigger: '.about-pillars', start: 'top 80%' },
+      gsap.utils.toArray<HTMLElement>('.about-body').forEach((el) => {
+        gsap.fromTo(
+          el,
+          { y: 60, opacity: 0 },
+          {
+            y: 0,
+            opacity: 1,
+            ease: 'none',
+            scrollTrigger: {
+              trigger: el,
+              start: 'top 95%',
+              end: 'top 60%',
+              scrub: 1,
+            },
+          }
+        )
       })
 
-      gsap.from('.about-body', {
-        opacity: 0,
-        y: 20,
-        duration: 0.9,
-        ease: 'power3.out',
-        scrollTrigger: { trigger: '.about-body', start: 'top 85%' },
+      gsap.utils.toArray<HTMLElement>('.about-pillar').forEach((card) => {
+        gsap.fromTo(
+          card,
+          { y: 90, opacity: 0 },
+          {
+            y: 0,
+            opacity: 1,
+            ease: 'none',
+            scrollTrigger: {
+              trigger: card,
+              start: 'top 95%',
+              end: 'top 55%',
+              scrub: 1,
+            },
+          }
+        )
       })
     }, sectionRef)
 
