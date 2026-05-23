@@ -58,13 +58,13 @@ const STEPS = [
 const CIRCLE_PX = 208
 
 export default function GetStarted() {
-  const sectionRef  = useRef<HTMLDivElement>(null)
-  const sparkRef    = useRef<HTMLDivElement>(null)
-  const trackRef    = useRef<HTMLDivElement>(null)
+  const sectionRef = useRef<HTMLDivElement>(null)
+  const sparkRef   = useRef<HTMLDivElement>(null)
+  const trackRef   = useRef<HTMLDivElement>(null)
 
   useEffect(() => {
     const ctx = gsap.context(() => {
-      // Header word reveal — hides again when scrolling back up
+      // Header word reveal
       gsap.from('.gs-word', {
         yPercent: 110,
         stagger: 0.08,
@@ -73,8 +73,7 @@ export default function GetStarted() {
         scrollTrigger: {
           trigger: '.gs-header',
           start: 'top 80%',
-          end: 'top 30%',
-          toggleActions: 'play reverse play reverse',
+          once: true,
         },
       })
 
@@ -103,8 +102,6 @@ export default function GetStarted() {
 
   return (
     <section ref={sectionRef} id="get-started" className="relative bg-white py-28 md:py-40">
-      <div className="absolute inset-0 bg-dot opacity-[0.06]" />
-      <div className="absolute left-0 top-1/2 -translate-y-1/2 w-[400px] h-[400px] rounded-full bg-navy/[0.04] blur-[100px] pointer-events-none" />
 
       <div className="max-w-[1440px] mx-auto px-6 md:px-12 lg:px-24">
 
