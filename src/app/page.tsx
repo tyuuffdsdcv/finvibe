@@ -10,6 +10,7 @@ import WhyFinVibe from '@/components/WhyFinVibe'
 import Platform from '@/components/Platform'
 import ParticleField from '@/components/ParticleField'
 import CTA from '@/components/CTA'
+import RiskDisclaimer from '@/components/platform/RiskDisclaimer'
 import Footer from '@/components/Footer'
 
 export default function Home() {
@@ -28,6 +29,7 @@ export default function Home() {
         <Platform />
         <ParticleField />
         <CTA />
+        <RiskDisclaimer />
       </main>
       <Footer />
     </>

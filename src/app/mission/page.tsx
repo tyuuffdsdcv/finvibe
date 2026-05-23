@@ -5,8 +5,7 @@ import MissionHero from '@/components/mission/MissionHero'
 import MissionStatement from '@/components/mission/MissionStatement'
 import MissionBuilt from '@/components/mission/MissionBuilt'
 import MissionValues from '@/components/mission/MissionValues'
-import RiskDisclaimer from '@/components/mission/RiskDisclaimer'
-import RestrictedRegions from '@/components/mission/RestrictedRegions'
+import RiskDisclaimer from '@/components/platform/RiskDisclaimer'
 
 export const metadata: Metadata = {
   title: 'Mission & Values — FinVibe Capital',
@@ -24,7 +23,6 @@ export default function MissionPage() {
         <MissionBuilt />
         <MissionValues />
         <RiskDisclaimer />
-        <RestrictedRegions />
       </main>
       <Footer />
     </>

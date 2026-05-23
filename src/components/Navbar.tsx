@@ -37,7 +37,7 @@ export default function Navbar() {
       <motion.nav
         initial={{ y: -80, opacity: 0 }}
         animate={{ y: hidden ? '-100%' : 0, opacity: hidden ? 0 : 1 }}
-        transition={{ duration: entered ? 0.4 : 0.7, delay: entered ? 0 : 2.8, ease: [0.16, 1, 0.3, 1] }}
+        transition={{ duration: entered ? 0.4 : 0.6, delay: entered ? 0 : 0.1, ease: [0.16, 1, 0.3, 1] }}
         onAnimationComplete={() => setEntered(true)}
         className={`fixed top-0 left-0 right-0 z-50 transition-all duration-500 ${
           scrolled

@@ -2,6 +2,7 @@ import type { Metadata } from 'next'
 import Navbar from '@/components/Navbar'
 import Footer from '@/components/Footer'
 import ContactSection from '@/components/contact/ContactSection'
+import RiskDisclaimer from '@/components/platform/RiskDisclaimer'
 
 export const metadata: Metadata = {
   title: 'Contact Us — FinVibe Capital',
@@ -15,6 +16,7 @@ export default function ContactPage() {
       <Navbar />
       <main>
         <ContactSection />
+        <RiskDisclaimer />
       </main>
       <Footer />
     </>

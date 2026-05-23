@@ -13,17 +13,15 @@ export default function RegisterSection() {
 
   return (
     <section className="relative bg-navy min-h-screen flex items-start overflow-hidden pt-36 pb-24">
-      <div className="absolute inset-0 bg-grid opacity-20 pointer-events-none" />
-      <div className="absolute top-0 left-1/2 -translate-x-1/2 w-[800px] h-[800px] rounded-full bg-lime/[0.04] blur-[140px] pointer-events-none" />
-      <div className="absolute bottom-0 right-0 w-[400px] h-[400px] rounded-full bg-lime/[0.03] blur-[100px] pointer-events-none" />
+      <div className="absolute inset-0 bg-[radial-gradient(ellipse_80%_60%_at_70%_-10%,rgba(163,230,53,0.12)_0%,transparent_60%),radial-gradient(ellipse_60%_50%_at_-10%_80%,rgba(163,230,53,0.08)_0%,transparent_55%),linear-gradient(160deg,#0d1f0f_0%,#0a1628_40%,#060e1a_100%)] pointer-events-none" />
+      <div className="absolute inset-0 bg-grid opacity-10 pointer-events-none" />
+      <div className="absolute top-0 right-0 w-[700px] h-[700px] rounded-full bg-lime/[0.06] blur-[140px] pointer-events-none" />
+      <div className="absolute bottom-0 -left-32 w-[500px] h-[500px] rounded-full bg-lime/[0.05] blur-[120px] pointer-events-none" />
 
       <div className="relative w-full max-w-[1440px] mx-auto px-6 md:px-12 lg:px-24">
 
         {/* Breadcrumb */}
         <div className="flex items-center gap-3 font-body text-[11px] uppercase tracking-[0.25em] text-white/25 mb-14">
-          <Link href="/" className="hover:text-white/50 transition-colors duration-300">Home</Link>
-          <span className="w-8 h-px bg-lime/30" />
-          <span className="text-lime/60">Register</span>
         </div>
 
         <div className="grid grid-cols-1 lg:grid-cols-2 gap-14 lg:gap-20 items-start">
@@ -87,27 +85,27 @@ export default function RegisterSection() {
           >
             {/* Login card */}
             <div className="relative">
-              <div className="absolute -inset-px border border-white/[0.08]" />
-              <div className="relative bg-white/[0.03] p-8 md:p-10">
-                <h2 className="font-heading text-xl uppercase tracking-tight text-white mb-8">
+              <div className="absolute -inset-px border border-navy/[0.12]" />
+              <div className="relative bg-white p-8 md:p-10">
+                <h2 className="font-heading text-xl uppercase tracking-tight text-navy mb-8">
                   Welcome! Please login
                 </h2>
 
                 <form onSubmit={handleLogin} className="space-y-5">
                   <div>
-                    <label className="block font-body text-[11px] uppercase tracking-widest text-white/30 mb-2">Email</label>
+                    <label className="block font-body text-[11px] uppercase tracking-widest text-navy/70 mb-2">Email</label>
                     <input
                       type="email"
                       value={form.email}
                       onChange={e => setForm({ ...form, email: e.target.value })}
                       required
                       placeholder="your@email.com"
-                      className="w-full bg-white/[0.05] border border-white/[0.1] text-white font-body text-sm px-4 py-3 outline-none focus:border-lime/50 transition-colors duration-300 placeholder:text-white/20"
+                      className="w-full bg-transparent border border-navy/[0.25] text-navy font-body text-sm px-4 py-3 outline-none focus:border-lime transition-colors duration-300 placeholder:text-navy/35"
                     />
                   </div>
 
                   <div>
-                    <label className="block font-body text-[11px] uppercase tracking-widest text-white/30 mb-2">Password</label>
+                    <label className="block font-body text-[11px] uppercase tracking-widest text-navy/70 mb-2">Password</label>
                     <div className="relative">
                       <input
                         type={showPass ? 'text' : 'password'}
@@ -115,12 +113,12 @@ export default function RegisterSection() {
                         onChange={e => setForm({ ...form, password: e.target.value })}
                         required
                         placeholder="••••••••"
-                        className="w-full bg-white/[0.05] border border-white/[0.1] text-white font-body text-sm px-4 py-3 pr-12 outline-none focus:border-lime/50 transition-colors duration-300 placeholder:text-white/20"
+                        className="w-full bg-transparent border border-navy/[0.25] text-navy font-body text-sm px-4 py-3 pr-12 outline-none focus:border-lime transition-colors duration-300 placeholder:text-navy/35"
                       />
                       <button
                         type="button"
                         onClick={() => setShowPass(!showPass)}
-                        className="absolute right-3 top-1/2 -translate-y-1/2 text-white/30 hover:text-white/60 transition-colors duration-300"
+                        className="absolute right-3 top-1/2 -translate-y-1/2 text-navy/50 hover:text-navy/80 transition-colors duration-300"
                         aria-label={showPass ? 'Hide password' : 'Show password'}
                       >
                         {showPass ? (
@@ -140,7 +138,7 @@ export default function RegisterSection() {
                   <div className="flex justify-end">
                     <a
                       href="#"
-                      className="font-body text-[11px] uppercase tracking-widest text-white/30 hover:text-lime transition-colors duration-300"
+                      className="font-body text-[11px] uppercase tracking-widest text-navy/60 hover:text-lime transition-colors duration-300"
                     >
                       Forgot your password?
                     </a>
@@ -159,23 +157,23 @@ export default function RegisterSection() {
 
             {/* Registration options */}
             <div className="relative">
-              <div className="absolute -inset-px border border-white/[0.08]" />
-              <div className="relative bg-white/[0.03] p-8">
-                <p className="font-body text-sm text-white/40 mb-6">
+              <div className="absolute -inset-px border border-navy/[0.12]" />
+              <div className="relative bg-white p-8">
+                <p className="font-body text-sm text-navy/70 mb-6">
                   Not yet registered to{' '}
-                  <span className="text-white/65">finvibescapital</span>?
+                  <span className="text-navy">finvibescapital</span>?
                 </p>
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                   <a
                     href="#"
-                    className="group flex items-center justify-center gap-2 border border-lime/40 text-lime font-heading text-[11px] uppercase tracking-widest px-6 py-4 hover:bg-lime hover:text-navy transition-all duration-300"
+                    className="group flex items-center justify-center gap-2 bg-navy text-white font-heading text-[11px] uppercase tracking-widest px-6 py-4 hover:bg-navy/80 transition-all duration-300"
                   >
                     Open Real Account
                     <span className="transform group-hover:translate-x-1 transition-transform duration-300">→</span>
                   </a>
                   <a
                     href="#"
-                    className="group flex items-center justify-center gap-2 border border-white/[0.14] text-white/55 font-heading text-[11px] uppercase tracking-widest px-6 py-4 hover:border-white/35 hover:text-white transition-all duration-300"
+                    className="group flex items-center justify-center gap-2 border border-navy/30 text-navy/70 font-heading text-[11px] uppercase tracking-widest px-6 py-4 hover:border-navy hover:text-navy transition-all duration-300"
                   >
                     Open Demo Account
                     <span className="transform group-hover:translate-x-1 transition-transform duration-300">→</span>
