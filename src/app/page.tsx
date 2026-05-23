@@ -6,8 +6,7 @@ import Pricing from '@/components/Pricing'
 import KeySection from '@/components/KeySection'
 import CircuitSection from '@/components/CircuitSection'
 import WhyFinVibe from '@/components/WhyFinVibe'
-import Platform from '@/components/Platform'
-import ParticleField from '@/components/ParticleField'
+import Partners from '@/components/Partners'
 import CTA from '@/components/CTA'
 import RiskDisclaimer from '@/components/platform/RiskDisclaimer'
 import Footer from '@/components/Footer'
@@ -24,8 +23,7 @@ export default function Home() {
         <KeySection />
         <CircuitSection />
         <WhyFinVibe />
-        <Platform />
-        <ParticleField />
+        <Partners />
         <CTA />
         <RiskDisclaimer />
       </main>
