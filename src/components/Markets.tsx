@@ -8,39 +8,21 @@ gsap.registerPlugin(ScrollTrigger)
 
 const MARKETS = [
   {
-    id: 'forex',
-    name: 'FOREX',
-    subtitle: 'Currency Pairs',
-    count: '50+',
-    desc: 'Trade the world\'s most liquid market. Majors, minors, and exotic currency pairs with tight spreads.',
-    image: '/images/FOREX.png',
-    highlight: '#ceff00',
-  },
-  {
-    id: 'shares',
-    name: 'SHARES',
-    subtitle: 'Global Equities',
-    count: '200+',
-    desc: 'Access blue-chip stocks from NYSE, NASDAQ, LSE, and more. Fractional shares available.',
-    image: '/images/SHARES.png',
-    highlight: '#ceff00',
-  },
-  {
-    id: 'indices',
-    name: 'INDICES',
-    subtitle: 'Global Indices',
-    count: '15+',
-    desc: 'Trade S&P500, NASDAQ, FTSE100, DAX, and other major indices with competitive conditions.',
-    image: '/images/INDICES.png',
-    highlight: '#ceff00',
-  },
-  {
     id: 'commodities',
     name: 'COMMODITIES',
     subtitle: 'Raw Materials',
     count: '20+',
-    desc: 'Oil, gas, wheat, corn, coffee — diversify with the world\'s most important raw materials.',
+    desc: 'Invest in the most traded commodities like crude oil and natural gas and explore high-growth opportunities linked to global demand.',
     image: '/images/COMMODITIES.png',
+    highlight: '#ceff00',
+  },
+  {
+    id: 'forex',
+    name: 'FOREX',
+    subtitle: 'Currency Pairs',
+    count: '60+',
+    desc: 'This market never sleeps - and neither does your trading potential. Trade 60+ forex pairs anytime, anywhere with rapid order execution.',
+    image: '/images/FOREX.png',
     highlight: '#ceff00',
   },
   {
@@ -48,8 +30,26 @@ const MARKETS = [
     name: 'METALS',
     subtitle: 'Precious & Industrial',
     count: '8+',
-    desc: 'Gold, silver, platinum, palladium. Safe-haven assets and industrial metals in one platform.',
+    desc: 'Looking for safe-haven opportunities? Join our platform and see how fast-moving metals like gold and silver help offset market risks.',
     image: '/images/METALS.png',
+    highlight: '#ceff00',
+  },
+  {
+    id: 'indices',
+    name: 'INDICES',
+    subtitle: 'Global Indices',
+    count: '15+',
+    desc: 'Master your trading moves with major indices like the Dow Jones, NASDAQ, and S&P 500, and unlock a powerful path toward success.',
+    image: '/images/INDICES.png',
+    highlight: '#ceff00',
+  },
+  {
+    id: 'shares',
+    name: 'SHARES',
+    subtitle: 'Global Equities',
+    count: '200+',
+    desc: 'The world\'s top companies are now just a click away. Trade Tesla, Netflix, Apple, and more with competitive spreads and commissions.',
+    image: '/images/SHARES.png',
     highlight: '#ceff00',
   },
 ]
@@ -63,12 +63,13 @@ export default function Markets() {
       // Heading reveal
       gsap.from('.markets-heading-word', {
         yPercent: 110,
-        stagger: 0.08,
+        stagger: 0.07,
         duration: 1,
         ease: 'power4.out',
         scrollTrigger: {
-          trigger: '.markets-header',
-          start: 'top 80%',
+          trigger: '.markets-heading',
+          start: 'top 82%',
+          toggleActions: 'play none none reverse',
         },
       })
 
@@ -130,21 +131,18 @@ export default function Markets() {
       <div className="markets-header max-w-[1440px] mx-auto px-6 md:px-12 lg:px-24 pt-24 md:pt-32 pb-16">
         <div className="flex flex-col md:flex-row md:items-end md:justify-between gap-6">
           <div>
-            <p className="font-body text-[11px] uppercase tracking-[0.3em] text-lime/70 mb-5">
-              Trade Everything
-            </p>
-            <div className="overflow-hidden">
-              {['YOUR', 'MARKET', 'UNIVERSE'].map((w) => (
-                <div key={w} className="inline-block clip-line overflow-hidden mr-[0.25em] last:mr-0">
-                  <span className="markets-heading-word block font-heading text-[clamp(2.5rem,5.5vw,5.5rem)] leading-[0.9] tracking-tight uppercase text-white">
-                    {w}
+            <div className="markets-heading">
+              {["TAKE YOUR PORTFOLIO", 'TO THE NEXT LEVEL!!'].map((line) => (
+                <div key={line} className="clip-line overflow-hidden">
+                  <span className="markets-heading-word block font-heading text-[clamp(2.5rem,5.5vw,5.5rem)] leading-[0.92] tracking-tight uppercase text-white">
+                    {line}
                   </span>
                 </div>
               ))}
             </div>
           </div>
           <p className="max-w-xs text-white/40 font-body text-sm leading-relaxed">
-            Access 300+ instruments across 5 asset classes with institutional-grade execution.
+            Kickstart your financial freedom with a broker offering a wide range of financial instruments, including stocks, commodities, metals, indices & more.
           </p>
         </div>
 
@@ -223,7 +221,7 @@ export default function Markets() {
               View All Markets
             </h3>
             <p className="font-body text-sm text-white/40 text-center leading-relaxed">
-              300+ instruments. One powerful platform.
+              Stocks, commodities, metals, indices & more. One powerful platform.
             </p>
           </motion.div>
         </div>

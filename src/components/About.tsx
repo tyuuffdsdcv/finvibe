@@ -90,7 +90,11 @@ export default function About() {
         stagger: 0.07,
         duration: 1,
         ease: 'power4.out',
-        scrollTrigger: { trigger: '.about-heading', start: 'top 82%' },
+        scrollTrigger: {
+          trigger: '.about-heading',
+          start: 'top 82%',
+          toggleActions: 'play none none reverse',
+        },
       })
 
       gsap.utils.toArray<HTMLElement>('.about-body').forEach((el) => {
