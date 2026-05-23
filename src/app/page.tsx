@@ -1,6 +1,5 @@
 import Navbar from '@/components/Navbar'
 import Hero from '@/components/Hero'
-import Ticker from '@/components/Ticker'
 import About from '@/components/About'
 import Markets from '@/components/Markets'
 import Stats from '@/components/Stats'
@@ -19,7 +18,6 @@ export default function Home() {
       <Navbar />
       <main>
         <Hero />
-        <Ticker />
         <About />
         <Markets />
         <Stats />
