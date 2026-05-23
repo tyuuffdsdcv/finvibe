@@ -2,7 +2,6 @@
 import { motion, useAnimation } from 'framer-motion'
 import { useEffect } from 'react'
 import Ticker from '@/components/Ticker'
-import CybercoreBackground from '@/components/CybercoreBackground'
 
 function cn(...classes: (string | undefined | false)[]) {
   return classes.filter(Boolean).join(' ')
@@ -82,9 +81,6 @@ export default function Hero() {
 
   return (
     <section className="relative w-full h-screen min-h-[680px] overflow-hidden bg-navy">
-      {/* Cybercore grid + beams */}
-      <CybercoreBackground />
-
       {/* Lamp effect */}
       <LampBackground controls={lampControls} />
 
