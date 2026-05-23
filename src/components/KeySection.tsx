@@ -7,13 +7,7 @@ import { ScrollTrigger } from 'gsap/ScrollTrigger'
 gsap.registerPlugin(ScrollTrigger)
 
 const TAGLINES = [
-  'STRATEGY', 'OVER', 'SPECULATION.',
-]
-
-const STATS = [
-  { value: '01', label: 'Strategy' },
-  { value: '02', label: 'Insight' },
-  { value: '03', label: 'Execution' },
+  'EXPERIENCE', 'MAGICAL', 'TRADING', 'WITH MT5',
 ]
 
 export default function KeySection() {
@@ -22,38 +16,20 @@ export default function KeySection() {
   useEffect(() => {
     const ctx = gsap.context(() => {
 
-      // Big tagline word reveal
+      // Big tagline word reveal (same toggleActions as About)
       gsap.from('.key-word', {
         yPercent: 110,
-        stagger: 0.1,
-        duration: 1.1,
+        stagger: 0.07,
+        duration: 1,
         ease: 'power4.out',
-        scrollTrigger: { trigger: '.key-tagline', start: 'top 80%' },
+        scrollTrigger: {
+          trigger: '.key-tagline',
+          start: 'top 82%',
+          toggleActions: 'play none none reverse',
+        },
       })
 
-      // Sub-text
-      gsap.from('.key-sub', {
-        opacity: 0,
-        y: 24,
-        duration: 0.9,
-        ease: 'power3.out',
-        scrollTrigger: { trigger: '.key-sub', start: 'top 85%' },
-      })
-
-      // Image: scale + fade in
-      gsap.fromTo(
-        '.key-img-wrap',
-        { scale: 0.82, opacity: 0 },
-        {
-          scale: 1,
-          opacity: 1,
-          duration: 1.6,
-          ease: 'power3.out',
-          scrollTrigger: { trigger: '.key-img-wrap', start: 'top 75%' },
-        }
-      )
-
-      // Glow breathe
+// Glow breathe
       gsap.to('.key-glow-core', {
         scale: 1.4,
         opacity: 0.9,
@@ -84,15 +60,42 @@ export default function KeySection() {
         },
       })
 
-      // Stats stagger in
-      gsap.from('.key-stat', {
-        opacity: 0,
-        y: 20,
-        stagger: 0.12,
-        duration: 0.8,
-        ease: 'power3.out',
-        scrollTrigger: { trigger: '.key-stats', start: 'top 85%' },
+      // Body elements scrub in
+      gsap.utils.toArray<HTMLElement>('.key-body').forEach((el) => {
+        gsap.fromTo(
+          el,
+          { y: 60, opacity: 0 },
+          {
+            y: 0,
+            opacity: 1,
+            ease: 'none',
+            scrollTrigger: {
+              trigger: el,
+              start: 'top 95%',
+              end: 'top 60%',
+              scrub: 1,
+            },
+          }
+        )
       })
+
+      // Right panel: dot → full size scrub
+      gsap.fromTo(
+        '.key-img-wrap',
+        { scale: 0.04, opacity: 0, borderRadius: '50%' },
+        {
+          scale: 1,
+          opacity: 1,
+          borderRadius: '0%',
+          ease: 'none',
+          scrollTrigger: {
+            trigger: '.key-img-wrap',
+            start: 'top 90%',
+            end: 'top 65%',
+            scrub: 1.5,
+          },
+        }
+      )
 
       // Side lines draw in
       gsap.from('.key-side-line', {
@@ -130,28 +133,30 @@ export default function KeySection() {
         {/* ── Left: text ── */}
         <div className="py-20 lg:py-0 flex flex-col justify-center pr-0 lg:pr-16 xl:pr-24">
 
-          {/* Label */}
+          {/* MT5 logo */}
           <motion.div
             initial={{ opacity: 0, x: -20 }}
             whileInView={{ opacity: 1, x: 0 }}
             transition={{ duration: 0.8 }}
             viewport={{ once: true }}
-            className="flex items-center gap-3 mb-10"
+            className="mb-10"
           >
-            <div className="w-6 h-px bg-lime" />
-            <span className="font-body text-[11px] uppercase tracking-[0.3em] text-lime/70">
-              The FinVibe Principle
-            </span>
+            {/* eslint-disable-next-line @next/next/no-img-element */}
+            <img
+              src="/images/mt5.png"
+              alt="MT5"
+              className="h-16 w-auto select-none pointer-events-none"
+            />
           </motion.div>
 
           {/* Tagline */}
           <div className="key-tagline mb-10">
             {TAGLINES.map((word, i) => (
-              <div key={i} className="overflow-hidden">
+              <div key={i} className="overflow-hidden inline-block mr-[0.3em] last:mr-0">
                 <span
-                  className={`key-word block font-heading leading-[0.88] tracking-tight uppercase
-                    text-[clamp(3rem,5.5vw,6rem)]
-                    ${i === 0 ? 'text-white' : i === 1 ? 'text-white/60' : 'text-lime'}`}
+                  className={`key-word inline-block font-heading leading-[0.92] tracking-tight uppercase
+                    text-[clamp(2.6rem,5vw,5.5rem)]
+                    ${i === TAGLINES.length - 1 ? 'text-lime' : 'text-white'}`}
                 >
                   {word}
                 </span>
@@ -160,32 +165,26 @@ export default function KeySection() {
           </div>
 
           {/* Body copy */}
-          <p className="key-sub font-body text-white/45 text-base leading-relaxed max-w-md mb-10">
-            Fin Vibes is not a trading app. It&apos;s a strategic growth engine built for investors
-            who think long-term. We are the key that unlocks access to smarter investing.
+          <p className="key-body font-body text-white/45 text-base leading-relaxed max-w-md mb-10">
+            Trade on desktop and mobile with 80+ indicators and real-time analytics. Access
+            transparent market depth, multiple markets from one platform, and execute instantly
+            with one-click orders. You also get customizable charts to match your personal
+            trading style every day.
           </p>
 
-          {/* Stats row */}
-          <div className="key-stats flex gap-8 mb-12">
-            {STATS.map((s) => (
-              <div key={s.value} className="key-stat">
-                <div className="font-heading text-3xl text-lime mb-1">{s.value}</div>
-                <div className="font-body text-[11px] uppercase tracking-widest text-white/30">{s.label}</div>
-              </div>
-            ))}
-          </div>
-
           {/* CTA */}
-          <motion.a
-            href="#contact"
-            whileHover={{ x: 6 }}
-            transition={{ duration: 0.3 }}
-            className="key-sub inline-flex items-center gap-3 text-lime font-heading text-[11px] uppercase tracking-widest"
-          >
-            Unlock Your Growth
-            <span className="w-8 h-px bg-lime" />
-            →
-          </motion.a>
+          <div className="key-body">
+            <motion.a
+              href="#mt5"
+              whileHover={{ x: 6 }}
+              transition={{ duration: 0.3 }}
+              className="inline-flex items-center gap-3 border border-lime/40 text-lime font-heading text-[11px] uppercase tracking-widest px-6 py-3 hover:bg-lime hover:text-navy transition-colors duration-300"
+            >
+              View MT5 Features
+              <span className="w-6 h-px bg-current" />
+              →
+            </motion.a>
+          </div>
 
         </div>
 
