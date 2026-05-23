@@ -5,7 +5,7 @@ import Link from 'next/link'
 
 const NAV_LINKS = [
   { label: 'Home', href: '/' },
-  { label: 'Mission & Values', href: '/mission' },
+  { label: 'Mission & Vision', href: '/mission' },
   { label: 'Platform', href: '/platform' },
   { label: 'Contact Us', href: '/contact' },
 ]

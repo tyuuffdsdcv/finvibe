@@ -12,7 +12,7 @@ const NAV_COLS = [
   },
   {
     title: 'Company',
-    links: ['About Us', 'Why FinVibe', 'Careers', 'Press', 'Legal'],
+    links: ['About Us', 'Mission & Vision', 'Why FinVibe', 'Careers', 'Press', 'Legal'],
   },
   {
     title: 'Support',

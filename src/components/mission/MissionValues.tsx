@@ -1,6 +1,5 @@
 'use client'
 import { useEffect, useRef } from 'react'
-import { motion } from 'framer-motion'
 import gsap from 'gsap'
 import { ScrollTrigger } from 'gsap/ScrollTrigger'
 
@@ -73,27 +72,52 @@ const VALUES: Value[] = [
   },
 ]
 
-
 export default function MissionValues() {
   const sectionRef = useRef<HTMLDivElement>(null)
+  const stickyRef = useRef<HTMLDivElement>(null)
 
   useEffect(() => {
     const ctx = gsap.context(() => {
-      gsap.from('.mv-word', {
-        yPercent: 110,
-        stagger: 0.07,
-        duration: 1,
-        ease: 'power4.out',
-        scrollTrigger: { trigger: '.mv-header', start: 'top 80%' },
+      const tl = gsap.timeline({
+        scrollTrigger: {
+          trigger: sectionRef.current,
+          start: 'top top',
+          end: '+=250%',
+          scrub: 1,
+          pin: stickyRef.current,
+          anticipatePin: 1,
+        },
       })
 
-      gsap.from('.mv-card', {
-        y: 60,
-        opacity: 0,
-        stagger: { each: 0.1, grid: [2, 3], from: 'start' },
-        duration: 1,
-        ease: 'power3.out',
-        scrollTrigger: { trigger: '.mv-grid', start: 'top 78%' },
+      // ── Header ──
+      tl.from('.mv-label',   { opacity: 0, y: 20,        duration: 0.3 }, 0)
+      tl.from('.mv-word',    { yPercent: 110, stagger: 0.1, duration: 0.5 }, 0.1)
+      tl.from('.mv-divider', { scaleX: 0,                 duration: 0.4 }, 0.5)
+
+      // ── Cards — row 1 (0,1,2) then row 2 (3,4,5) ──
+      ;[0, 1].forEach((row) => {
+        const base = 0.9 + row * 0.9
+        const indices = row === 0 ? [0, 1, 2] : [3, 4, 5]
+
+        // All 3 cards in the row slide up together
+        tl.from(indices.map((i) => `.mv-card-${i}`), { y: 70, opacity: 0, stagger: 0.06, duration: 0.45 }, base)
+
+        // Icons draw in together
+        tl.from(indices.map((i) => `.mv-path-${i}`), {
+          strokeDashoffset: 200,
+          opacity: 0,
+          stagger: 0.06,
+          duration: 0.35,
+        }, base + 0.15)
+
+        // Titles together
+        tl.from(indices.map((i) => `.mv-title-${i}`), { opacity: 0, x: -20, stagger: 0.06, duration: 0.3 }, base + 0.25)
+
+        // Accent lines together
+        tl.from(indices.map((i) => `.mv-line-${i}`), { scaleX: 0, stagger: 0.06, duration: 0.25 }, base + 0.35)
+
+        // Body text together
+        tl.from(indices.map((i) => `.mv-body-${i}`), { opacity: 0, y: 16, stagger: 0.06, duration: 0.3 }, base + 0.4)
       })
     }, sectionRef)
 
@@ -101,90 +125,91 @@ export default function MissionValues() {
   }, [])
 
   return (
-    <section ref={sectionRef} id="values" className="relative bg-navy py-24 md:py-36 overflow-hidden">
-      <div className="absolute inset-0 bg-grid opacity-20" />
-      <div className="absolute left-0 top-1/3 w-[700px] h-[700px] bg-lime/[0.02] blur-[140px] rounded-full pointer-events-none" />
+    <section
+      ref={sectionRef}
+      id="values"
+      className="relative bg-navy overflow-hidden"
+      style={{ height: '350vh' }}
+    >
+      <div ref={stickyRef} className="sticky top-0 h-screen flex flex-col justify-center overflow-hidden">
+        <div className="absolute inset-0 bg-grid opacity-20 pointer-events-none" />
+        <div className="absolute left-0 top-1/3 w-[700px] h-[700px] bg-lime/[0.02] blur-[140px] rounded-full pointer-events-none" />
 
-      <div className="max-w-[1440px] mx-auto px-6 md:px-12 lg:px-24">
+        <div className="relative w-full max-w-[1440px] mx-auto px-6 md:px-12 lg:px-24 py-16">
 
-        {/* Header */}
-        <div className="mv-header mb-16 md:mb-24">
-          <p className="font-body text-[11px] uppercase tracking-[0.3em] text-lime/60 mb-6">What Drives Us</p>
-          <div className="overflow-hidden">
-            {['OUR', 'CORE', 'VALUES'].map((w) => (
-              <div key={w} className="inline-block clip-line overflow-hidden mr-[0.3em] last:mr-0">
-                <span className="mv-word block font-heading text-[clamp(2.5rem,5.5vw,5.5rem)] leading-[0.92] tracking-tight uppercase text-white">
-                  {w}
-                </span>
+          {/* Header */}
+          <div className="mb-12 md:mb-16">
+            <p className="mv-label font-body text-[11px] uppercase tracking-[0.3em] text-lime/60 mb-6">
+              What Drives Us
+            </p>
+            <div className="overflow-hidden">
+              {['OUR', 'CORE', 'VALUES'].map((w) => (
+                <div key={w} className="inline-block overflow-hidden mr-[0.3em] last:mr-0">
+                  <span className="mv-word block font-heading text-[clamp(2.5rem,5.5vw,5.5rem)] leading-[0.92] tracking-tight uppercase text-white">
+                    {w}
+                  </span>
+                </div>
+              ))}
+            </div>
+            <div className="mv-divider origin-left mt-6 w-full h-px bg-white/[0.06]" />
+          </div>
+
+          {/* Grid */}
+          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-px bg-white/[0.05]">
+            {VALUES.map((v, i) => (
+              <div
+                key={v.num}
+                className={`mv-card-${i} group relative bg-navy p-9 md:p-10 overflow-hidden cursor-default`}
+              >
+                {/* Hover glow */}
+                <div
+                  className="absolute inset-0 opacity-0 group-hover:opacity-100 transition-opacity duration-500 pointer-events-none"
+                  style={{ background: 'radial-gradient(ellipse at 50% 120%, rgba(206,255,0,0.04) 0%, transparent 70%)' }}
+                />
+
+                {/* Bottom hover line */}
+                <div className="absolute bottom-0 left-0 h-0.5 bg-lime/40 w-0 group-hover:w-full transition-all duration-500 ease-out" />
+
+                {/* Faded number */}
+                <div className="absolute top-5 right-7 font-heading text-[4.5rem] leading-none text-white/[0.035] select-none pointer-events-none">
+                  {v.num}
+                </div>
+
+                {/* Icon */}
+                <div className="relative z-10 mb-7 text-lime/45 group-hover:text-lime transition-colors duration-500">
+                  <svg viewBox="0 0 40 40" className="w-10 h-10" fill="none">
+                    {v.paths.map((p, pi) => (
+                      <path
+                        key={pi}
+                        className={`mv-path-${i}`}
+                        d={p.d}
+                        stroke="currentColor"
+                        strokeWidth="1.4"
+                        strokeLinecap="round"
+                        strokeLinejoin="round"
+                        fill="none"
+                        strokeDasharray="200"
+                        style={{ opacity: p.opacity ?? 1 }}
+                      />
+                    ))}
+                  </svg>
+                </div>
+
+                {/* Title */}
+                <h3 className={`mv-title-${i} relative z-10 font-heading text-[1.45rem] uppercase tracking-tight text-white/75 group-hover:text-white transition-colors duration-400 mb-4`}>
+                  {v.title}
+                </h3>
+
+                {/* Accent line */}
+                <div className={`mv-line-${i} relative z-10 origin-left w-8 h-px bg-lime/30 group-hover:w-14 group-hover:bg-lime/45 transition-all duration-500 mb-5`} />
+
+                {/* Body */}
+                <p className={`mv-body-${i} relative z-10 font-body text-white/30 text-sm leading-relaxed group-hover:text-white/50 transition-colors duration-500`}>
+                  {v.body}
+                </p>
               </div>
             ))}
           </div>
-          <motion.div
-            initial={{ scaleX: 0 }}
-            whileInView={{ scaleX: 1 }}
-            transition={{ duration: 1.2 }}
-            viewport={{ once: true }}
-            className="origin-left mt-8 w-full h-px bg-white/[0.06]"
-          />
-        </div>
-
-        {/* Grid: gap-px on bg creates thin separator lines */}
-        <div className="mv-grid grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-px bg-white/[0.05]">
-          {VALUES.map((v, i) => (
-            <motion.div
-              key={v.num}
-              className="mv-card group relative bg-navy p-9 md:p-10 overflow-hidden cursor-default"
-              whileHover={{ backgroundColor: 'rgba(206,255,0,0.018)' }}
-              transition={{ duration: 0.4 }}
-            >
-              {/* Hover glow overlay */}
-              <div className="absolute inset-0 opacity-0 group-hover:opacity-100 transition-opacity duration-500 pointer-events-none"
-                style={{ background: 'radial-gradient(ellipse at 50% 120%, rgba(206,255,0,0.04) 0%, transparent 70%)' }}
-              />
-
-              {/* Bottom line draws in on hover */}
-              <div className="absolute bottom-0 left-0 h-0.5 bg-lime/40 w-0 group-hover:w-full transition-all duration-500 ease-out" />
-
-              {/* Faded number */}
-              <div className="absolute top-5 right-7 font-heading text-[4.5rem] leading-none text-white/[0.035] select-none pointer-events-none">
-                {v.num}
-              </div>
-
-              {/* SVG icon with path-draw animation */}
-              <div className="relative z-10 mb-7 text-lime/45 group-hover:text-lime transition-colors duration-500">
-                <svg viewBox="0 0 40 40" className="w-10 h-10" fill="none">
-                  {v.paths.map((p, pi) => (
-                    <motion.path
-                      key={pi}
-                      d={p.d}
-                      stroke="currentColor"
-                      strokeWidth="1.4"
-                      strokeLinecap="round"
-                      strokeLinejoin="round"
-                      fill="none"
-                      initial={{ pathLength: 0, opacity: 0 }}
-                      whileInView={{ pathLength: 1, opacity: p.opacity ?? 1 }}
-                      viewport={{ once: true }}
-                      transition={{ duration: 1.5, delay: i * 0.06 + pi * 0.18, ease: 'easeOut' }}
-                    />
-                  ))}
-                </svg>
-              </div>
-
-              {/* Title */}
-              <h3 className="relative z-10 font-heading text-[1.45rem] uppercase tracking-tight text-white/75 group-hover:text-white transition-colors duration-400 mb-4">
-                {v.title}
-              </h3>
-
-              {/* Expanding accent line */}
-              <div className="relative z-10 w-8 h-px bg-lime/18 group-hover:w-14 group-hover:bg-lime/45 transition-all duration-500 mb-5" />
-
-              {/* Body */}
-              <p className="relative z-10 font-body text-white/30 text-sm leading-relaxed group-hover:text-white/50 transition-colors duration-500">
-                {v.body}
-              </p>
-            </motion.div>
-          ))}
         </div>
       </div>
     </section>
