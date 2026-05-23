@@ -3,6 +3,7 @@ import { useEffect, useRef } from 'react'
 import { motion } from 'framer-motion'
 import gsap from 'gsap'
 import { ScrollTrigger } from 'gsap/ScrollTrigger'
+import SoftAurora from './SoftAurora'
 
 gsap.registerPlugin(ScrollTrigger)
 
@@ -101,9 +102,29 @@ export default function GetStarted() {
   }, [])
 
   return (
-    <section ref={sectionRef} id="get-started" className="relative bg-white py-28 md:py-40">
+    <section ref={sectionRef} id="get-started" className="relative bg-white py-28 md:py-40 overflow-hidden">
 
-      <div className="max-w-[1440px] mx-auto px-6 md:px-12 lg:px-24">
+      {/* Aurora background */}
+      <div className="absolute inset-0 pointer-events-none">
+        <SoftAurora
+          speed={0.6}
+          scale={1.5}
+          brightness={1}
+          color1="#dce4f5"
+          color2="#a8bfe8"
+          noiseFrequency={2.5}
+          noiseAmplitude={1}
+          bandHeight={0.5}
+          bandSpread={1}
+          octaveDecay={0.1}
+          layerOffset={0}
+          colorSpeed={1}
+          enableMouseInteraction
+          mouseInfluence={0.25}
+        />
+      </div>
+
+      <div className="relative z-10 max-w-[1440px] mx-auto px-6 md:px-12 lg:px-24">
 
         {/* Header */}
         <div className="gs-header text-center mb-16 md:mb-24">
