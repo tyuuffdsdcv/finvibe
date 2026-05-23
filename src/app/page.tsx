@@ -2,7 +2,7 @@ import Navbar from '@/components/Navbar'
 import Hero from '@/components/Hero'
 import About from '@/components/About'
 import Markets from '@/components/Markets'
-import Stats from '@/components/Stats'
+import Pricing from '@/components/Pricing'
 import KeySection from '@/components/KeySection'
 import CircuitSection from '@/components/CircuitSection'
 import WhyFinVibe from '@/components/WhyFinVibe'
@@ -20,7 +20,7 @@ export default function Home() {
         <Hero />
         <About />
         <Markets />
-        <Stats />
+        <Pricing />
         <KeySection />
         <CircuitSection />
         <WhyFinVibe />
