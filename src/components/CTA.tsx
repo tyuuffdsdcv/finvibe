@@ -11,7 +11,7 @@ export default function CTA() {
 
   useEffect(() => {
     const ctx = gsap.context(() => {
-      // Large headline reveal
+      // Heading words — play on enter, reverse on leave
       gsap.from('.cta-word', {
         yPercent: 110,
         stagger: 0.07,
@@ -19,30 +19,28 @@ export default function CTA() {
         ease: 'power4.out',
         scrollTrigger: {
           trigger: '.cta-headline',
-          start: 'top 80%',
+          start: 'top 82%',
+          toggleActions: 'play none none reverse',
         },
       })
 
-      gsap.from('.cta-sub', {
-        opacity: 0,
-        y: 20,
-        duration: 0.9,
-        ease: 'power3.out',
-        scrollTrigger: {
-          trigger: '.cta-sub',
-          start: 'top 85%',
-        },
-      })
-
-      gsap.from('.cta-buttons', {
-        opacity: 0,
-        y: 20,
-        duration: 0.8,
-        ease: 'power3.out',
-        scrollTrigger: {
-          trigger: '.cta-buttons',
-          start: 'top 88%',
-        },
+      // Sub + buttons — scrub in/out
+      gsap.utils.toArray<HTMLElement>('.cta-sub, .cta-buttons').forEach((el) => {
+        gsap.fromTo(
+          el,
+          { y: 60, opacity: 0 },
+          {
+            y: 0,
+            opacity: 1,
+            ease: 'none',
+            scrollTrigger: {
+              trigger: el,
+              start: 'top 95%',
+              end: 'top 60%',
+              scrub: 1,
+            },
+          }
+        )
       })
 
       // Background glow expand
@@ -114,18 +112,18 @@ export default function CTA() {
         >
           <div className="w-6 h-px bg-lime" />
           <span className="font-body text-[11px] uppercase tracking-[0.3em] text-lime/70">
-            Get Started Today
+            Your Move
           </span>
         </motion.div>
 
         {/* Headline */}
         <div className="cta-headline mb-10">
-          {[['UNLOCK'], ['YOUR'], ['STRATEGIC', 'GROWTH']].map((line, li) => (
+          {[['YOUR'], ['MONEY,'], ['OUR', 'MISSION']].map((line, li) => (
             <div key={li} className="flex flex-wrap gap-x-[0.25em]">
               {line.map((word) => (
                 <div key={word} className="overflow-hidden">
                   <span className="cta-word block font-heading text-[clamp(3.5rem,9vw,9.5rem)] leading-[0.88] tracking-tighter uppercase text-white">
-                    {word === 'GROWTH' ? (
+                    {word === 'MISSION' ? (
                       <span className="text-lime">{word}</span>
                     ) : word}
                   </span>
@@ -136,7 +134,7 @@ export default function CTA() {
         </div>
 
         <p className="cta-sub mb-12 text-white/40 font-body text-lg leading-relaxed max-w-lg">
-          Join 50,000+ traders who choose strategy over speculation. Open your free account and unlock intelligent wealth building today.
+          You deserve the best. Trade with ultra-low commissions, lightning-fast execution, and the security of a globally trusted broker. Make your move today.
         </p>
 
         <div className="cta-buttons flex flex-wrap gap-4 mb-24">
@@ -146,7 +144,7 @@ export default function CTA() {
             whileTap={{ scale: 0.98 }}
             className="group flex items-center gap-3 bg-lime text-navy font-heading text-[11px] uppercase tracking-[0.2em] px-10 py-5 hover:bg-white transition-colors duration-300 text-lg"
           >
-            Open Free Account
+            Start Trading Now
             <span className="transform group-hover:translate-x-1 transition-transform duration-300">→</span>
           </motion.a>
           <motion.a
@@ -155,7 +153,7 @@ export default function CTA() {
             whileTap={{ scale: 0.98 }}
             className="group flex items-center gap-3 border border-white/20 text-white font-heading text-[11px] uppercase tracking-[0.2em] px-10 py-5 hover:border-lime/40 hover:text-lime transition-all duration-300"
           >
-            Book a Demo
+            Explore Markets
           </motion.a>
         </div>
 
