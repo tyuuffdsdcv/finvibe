@@ -144,8 +144,6 @@ export function ParticleTextEffect({ words = DEFAULT_WORDS }: ParticleTextEffect
   const canvasRef = useRef<HTMLCanvasElement>(null)
   const animationRef = useRef<number>()
   const particlesRef = useRef<Particle[]>([])
-  const frameCountRef = useRef(0)
-  const wordIndexRef = useRef(0)
   const mouseRef = useRef({ x: 0, y: 0, isPressed: false, isRightClick: false })
 
   const pixelSteps = 6
@@ -191,12 +189,7 @@ export function ParticleTextEffect({ words = DEFAULT_WORDS }: ParticleTextEffect
     const imageData = offscreenCtx.getImageData(0, 0, canvas.width, canvas.height)
     const pixels = imageData.data
 
-    // Generate new color
-    const newColor = {
-      r: Math.random() * 255,
-      g: Math.random() * 255,
-      b: Math.random() * 255,
-    }
+    const newColor = { r: 206, g: 255, b: 0 }
 
     const particles = particlesRef.current
     let particleIndex = 0
@@ -234,8 +227,8 @@ export function ParticleTextEffect({ words = DEFAULT_WORDS }: ParticleTextEffect
           particle.pos.x = randomPos.x
           particle.pos.y = randomPos.y
 
-          particle.maxSpeed = Math.random() * 6 + 4
-          particle.maxForce = particle.maxSpeed * 0.05
+          particle.maxSpeed = Math.random() * 6 + 10
+          particle.maxForce = particle.maxSpeed * 0.12
           particle.particleSize = Math.random() * 6 + 6
           particle.colorBlendRate = Math.random() * 0.0275 + 0.0025
 
@@ -304,13 +297,6 @@ export function ParticleTextEffect({ words = DEFAULT_WORDS }: ParticleTextEffect
       })
     }
 
-    // Auto-advance words
-    frameCountRef.current++
-    if (frameCountRef.current % 240 === 0) {
-      wordIndexRef.current = (wordIndexRef.current + 1) % words.length
-      nextWord(words[wordIndexRef.current], canvas)
-    }
-
     animationRef.current = requestAnimationFrame(animate)
   }
 
@@ -318,8 +304,8 @@ export function ParticleTextEffect({ words = DEFAULT_WORDS }: ParticleTextEffect
     const canvas = canvasRef.current
     if (!canvas) return
 
-    canvas.width = 1000
-    canvas.height = 500
+    canvas.width = window.innerWidth
+    canvas.height = window.innerHeight
 
     // Initialize with first word
     nextWord(words[0], canvas)
@@ -368,18 +354,11 @@ export function ParticleTextEffect({ words = DEFAULT_WORDS }: ParticleTextEffect
   }, [])
 
   return (
-    <div className="flex flex-col items-center justify-center min-h-screen bg-black p-4">
+    <div className="flex items-center justify-center w-screen h-screen bg-black overflow-hidden">
       <canvas
         ref={canvasRef}
-        className="border border-gray-800 rounded-lg shadow-2xl"
-        style={{ maxWidth: "100%", height: "auto" }}
+        style={{ width: "100%", height: "100%", display: "block" }}
       />
-      <div className="mt-4 text-white text-sm text-center max-w-md">
-        <p className="mb-2">Particle Text Effect</p>
-        <p className="text-gray-400 text-xs">
-          Right-click and hold while moving mouse to destroy particles • Words change automatically every 4 seconds
-        </p>
-      </div>
     </div>
   )
 }
