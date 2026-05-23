@@ -50,18 +50,33 @@ const FINVIBE_PRESET = {
 const PILLARS = [
   {
     num: '01',
-    title: 'Strategy First',
-    body: 'We empower growth-minded investors who think long-term, prefer sustainable gains, and avoid hype-driven trades.',
+    title: 'Hit Your Targets with Ultra-Low Commissions',
+    body: 'You can be any type of trader, and our ultra-low commissions help your profits grow faster than ever.',
   },
   {
     num: '02',
-    title: 'Smart Insights',
-    body: 'AI-powered market analysis and real-time data feed your decisions with precision — not guesswork.',
+    title: 'Spreads that Cut Your Costs',
+    body: 'Are spreads eating into your profits? We offer the lowest possible spreads across all financial instruments to keep you ahead of the game.',
   },
   {
     num: '03',
-    title: 'Premium Access',
-    body: 'Forex, stocks, indices, commodities, and metals. One ecosystem. Limitless opportunity.',
+    title: 'Trust Our Global Reputation',
+    body: 'We are a global broker trusted worldwide for unmatched top-tier protection and security of your funds.',
+  },
+  {
+    num: '04',
+    title: 'Connect with Us 24/5',
+    body: 'Have a trading question? We offer expert support 24/5 in multiple languages, connecting local traders to a global platform.',
+  },
+  {
+    num: '05',
+    title: 'Fast & Furious Execution',
+    body: 'The real challenge is execution. Our STP platform is ultra-fast and executes your trades with lightning-speed precision.',
+  },
+  {
+    num: '06',
+    title: 'Deposit Within Minutes, Withdraw Even Faster',
+    body: 'A hassle-free registration process lets you deposit in minutes and withdraw even faster. Sign up for a seamless trading experience.',
   },
 ]
 
@@ -111,11 +126,8 @@ export default function About() {
 
           {/* Heading */}
           <div>
-            <p className="font-body text-[11px] uppercase tracking-[0.3em] text-lime/70 mb-6">
-              Our Philosophy
-            </p>
             <div className="about-heading overflow-hidden">
-              {['NOT', 'JUST', 'A', 'BROKERAGE.'].map((w, i) => (
+              {['Your', 'Money,', 'Our', 'Platform!'].map((w, i) => (
                 <div key={i} className="clip-line overflow-hidden inline-block mr-[0.3em] last:mr-0">
                   <span className="about-word inline-block font-heading text-[clamp(2.8rem,6vw,6.5rem)] leading-[0.92] tracking-tight uppercase text-white">
                     {w}
@@ -125,8 +137,7 @@ export default function About() {
             </div>
 
             <p className="about-body mt-8 text-white/50 font-body text-lg leading-relaxed max-w-md">
-              Fin Vibes is built on the belief that real financial success comes from strategy,
-              insight, and access — not speculation. We are the key to strategic financial growth.
+              Gear up for a trading experience that&apos;s fast, transparent, and fair.
             </p>
 
             <div className="about-body mt-10 flex items-center gap-6">
@@ -176,7 +187,7 @@ export default function About() {
         </div>
 
         {/* ── Pillars ── */}
-        <div className="about-pillars mt-20 md:mt-28 grid grid-cols-1 md:grid-cols-3 gap-px bg-white/[0.06]">
+        <div className="about-pillars mt-20 md:mt-28 grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-px bg-white/[0.06]">
           {PILLARS.map((p) => (
             <div key={p.num} className="about-pillar group bg-navy p-8 md:p-10 hover:bg-white/[0.03] transition-colors duration-500 cursor-default">
               <div className="flex items-start justify-between mb-6">
