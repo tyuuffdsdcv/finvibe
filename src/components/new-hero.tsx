@@ -310,6 +310,14 @@ export function ParticleTextEffect({ words = DEFAULT_WORDS }: ParticleTextEffect
     // Initialize with first word
     nextWord(words[0], canvas)
 
+    // Pre-warm: run physics for ~90 frames so particles are fully formed on first paint
+    const ctx = canvas.getContext("2d")!
+    for (let i = 0; i < 90; i++) {
+      ctx.fillStyle = "rgba(0, 0, 0, 0.1)"
+      ctx.fillRect(0, 0, canvas.width, canvas.height)
+      particlesRef.current.forEach((p) => p.move())
+    }
+
     // Start animation
     animate()
 

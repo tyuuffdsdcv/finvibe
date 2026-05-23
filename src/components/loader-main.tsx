@@ -9,7 +9,7 @@ const Loader = () => {
   const [exiting, setExiting] = useState(false);
 
   useEffect(() => {
-    const MIN_DISPLAY_MS = 5_000;
+    const MIN_DISPLAY_MS = 2_200;
     const startTime = Date.now();
 
     const startExit = () => {
