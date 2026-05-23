@@ -138,9 +138,9 @@ export default function About() {
   }, [])
 
   return (
-    <section ref={sectionRef} id="about" className="relative bg-navy overflow-hidden py-24 md:py-36">
-      <div className="absolute top-0 right-0 w-[500px] h-[500px] rounded-full bg-lime/[0.03] blur-[100px] pointer-events-none" />
-      <div className="absolute inset-0 bg-dot opacity-40" />
+    <section ref={sectionRef} id="about" className="relative bg-white overflow-hidden py-24 md:py-36">
+      <div className="absolute top-0 right-0 w-[500px] h-[500px] rounded-full bg-lime/[0.08] blur-[120px] pointer-events-none" />
+      <div className="absolute inset-0 bg-dot opacity-10" />
 
       <div className="max-w-[1440px] mx-auto px-6 md:px-12 lg:px-24">
 
@@ -152,19 +152,19 @@ export default function About() {
             <div className="about-heading overflow-hidden">
               {['Your', 'Money,', 'Our', 'Platform!'].map((w, i) => (
                 <div key={i} className="clip-line overflow-hidden inline-block mr-[0.3em] last:mr-0">
-                  <span className="about-word inline-block font-heading text-[clamp(2.8rem,6vw,6.5rem)] leading-[0.92] tracking-tight uppercase text-white">
+                  <span className="about-word inline-block font-heading text-[clamp(2.8rem,6vw,6.5rem)] leading-[0.92] tracking-tight uppercase text-navy">
                     {w}
                   </span>
                 </div>
               ))}
             </div>
 
-            <p className="about-body mt-8 text-white/50 font-body text-lg leading-relaxed max-w-md">
+            <p className="about-body mt-8 text-navy/60 font-body text-lg leading-relaxed max-w-md">
               Gear up for a trading experience that&apos;s fast, transparent, and fair.
             </p>
 
             <div className="about-body mt-10 flex items-center gap-6">
-              <a href="#markets" className="group flex items-center gap-3 text-lime font-heading text-[11px] uppercase tracking-widest hover-line">
+              <a href="#markets" className="group flex items-center gap-3 text-navy font-heading text-[11px] uppercase tracking-widest hover-line">
                 Discover Our Markets
                 <span className="transform group-hover:translate-x-1 transition-transform duration-300">→</span>
               </a>
@@ -210,17 +210,17 @@ export default function About() {
         </div>
 
         {/* ── Pillars ── */}
-        <div className="about-pillars mt-20 md:mt-28 grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-px bg-white/[0.06]">
+        <div className="about-pillars mt-20 md:mt-28 grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-px bg-navy/[0.08]">
           {PILLARS.map((p) => (
-            <div key={p.num} className="about-pillar group bg-navy p-8 md:p-10 hover:bg-white/[0.03] transition-colors duration-500 cursor-default">
+            <div key={p.num} className="about-pillar group bg-white p-8 md:p-10 hover:bg-navy/[0.03] transition-colors duration-500 cursor-default">
               <div className="flex items-start justify-between mb-6">
-                <span className="font-heading text-[11px] text-lime/50 uppercase tracking-widest">{p.num}</span>
-                <span className="w-8 h-8 rounded-full border border-lime/20 flex items-center justify-center text-lime/40 group-hover:border-lime/50 group-hover:text-lime transition-all duration-300">
+                <span className="font-heading text-[11px] text-navy/50 uppercase tracking-widest">{p.num}</span>
+                <span className="w-8 h-8 rounded-full border border-navy/20 flex items-center justify-center text-navy/40 group-hover:border-lime group-hover:text-lime transition-all duration-300">
                   →
                 </span>
               </div>
-              <h3 className="font-heading text-xl uppercase tracking-wide text-white mb-3">{p.title}</h3>
-              <p className="font-body text-white/40 text-sm leading-relaxed">{p.body}</p>
+              <h3 className="font-heading text-xl uppercase tracking-wide text-navy mb-3">{p.title}</h3>
+              <p className="font-body text-navy/50 text-sm leading-relaxed">{p.body}</p>
             </div>
           ))}
         </div>
