@@ -98,18 +98,37 @@ export default function CircuitSection() {
         ease: 'sine.inOut',
       })
 
-      /* ── heading reveal ── */
-      const circHeader = sectionRef.current?.querySelector('.circ-header')
-      if (circHeader) {
-        gsap.from('.circ-heading', {
-          yPercent: 80,
-          opacity: 0,
-          stagger: 0.12,
-          duration: 1,
-          ease: 'power4.out',
-          scrollTrigger: { trigger: circHeader, start: 'top 82%' },
-        })
-      }
+      /* ── heading word reveal (scroll-driven, reversible) ── */
+      gsap.from('.circ-word', {
+        yPercent: 110,
+        stagger: 0.07,
+        duration: 1,
+        ease: 'power4.out',
+        scrollTrigger: {
+          trigger: '.circ-heading',
+          start: 'top 82%',
+          toggleActions: 'play none none reverse',
+        },
+      })
+
+      /* ── stats scrub in ── */
+      gsap.utils.toArray<HTMLElement>('.circ-stat').forEach((el) => {
+        gsap.fromTo(
+          el,
+          { y: 60, opacity: 0 },
+          {
+            y: 0,
+            opacity: 1,
+            ease: 'none',
+            scrollTrigger: {
+              trigger: el,
+              start: 'top 95%',
+              end: 'top 58%',
+              scrub: 1,
+            },
+          }
+        )
+      })
 
       /* ── label fade ── */
       gsap.from('.c-label', {
@@ -127,25 +146,41 @@ export default function CircuitSection() {
   }, [])
 
   return (
-    <section ref={sectionRef} className="relative bg-navy overflow-hidden py-20 md:py-32">
-      <div className="absolute inset-0 bg-grid opacity-20 pointer-events-none" />
+    <section ref={sectionRef} className="relative bg-white overflow-hidden py-20 md:py-32">
+      <div className="absolute inset-0 bg-grid opacity-[0.06] pointer-events-none" />
 
       {/* Header */}
-      <div className="circ-header max-w-[1440px] mx-auto px-6 md:px-12 lg:px-24 text-center mb-12 md:mb-20">
-        <div className="overflow-hidden mb-3">
-          <p className="circ-heading font-body text-[11px] uppercase tracking-[0.3em] text-lime/70">
-            The FinVibe Network
-          </p>
+      <div className="max-w-[1440px] mx-auto px-6 md:px-12 lg:px-24 text-center mb-12 md:mb-20">
+
+        {/* Word-by-word heading */}
+        <div className="circ-heading overflow-hidden mb-10 md:mb-14">
+          {['Unlock', 'Deepest', 'Liquidity', 'for', 'Powerful', 'Growth'].map((w, i) => (
+            <div key={i} className="overflow-hidden inline-block mr-[0.3em] last:mr-0">
+              <span className="circ-word inline-block font-heading text-[clamp(2.2rem,4.5vw,5rem)] leading-[0.95] tracking-tight uppercase text-navy">
+                {w}
+              </span>
+            </div>
+          ))}
         </div>
-        <div className="overflow-hidden">
-          <span className="circ-heading block font-heading text-[clamp(2.5rem,5vw,5.5rem)] leading-[0.9] uppercase text-white tracking-tight">
-            Connected to
-          </span>
-        </div>
-        <div className="overflow-hidden">
-          <span className="circ-heading block font-heading text-[clamp(2.5rem,5vw,5.5rem)] leading-[0.9] uppercase text-lime tracking-tight">
-            Every Market
-          </span>
+
+        {/* Stats */}
+        <div className="grid grid-cols-2 md:grid-cols-4 gap-px bg-navy/[0.08]">
+          {[
+            { value: '100', label: 'Products' },
+            { value: '0', label: 'Spread From' },
+            { value: '1:100', label: 'Leverage' },
+            { value: '24/5', label: 'Trading Hours' },
+          ].map(({ value, label }) => (
+            <div key={label} className="circ-stat group bg-white px-8 py-10 hover:bg-navy/[0.025] transition-colors duration-500 cursor-default">
+              <div className="w-8 h-[3px] bg-lime mb-6 mx-auto" />
+              <div className="font-heading text-[clamp(2.4rem,4vw,3.8rem)] leading-none text-navy tracking-tight tabular-nums">
+                {value}
+              </div>
+              <div className="mt-3 font-body text-[10px] uppercase tracking-[0.3em] text-navy/40">
+                {label}
+              </div>
+            </div>
+          ))}
         </div>
       </div>
 
@@ -207,7 +242,7 @@ export default function CircuitSection() {
               key={`glow-${id}`}
               id={`cglow-${id}`}
               d={d}
-              stroke="rgba(255,255,255,0.25)"
+              stroke="rgba(0,20,60,0.12)"
               strokeWidth="6"
               strokeLinecap="round"
               strokeLinejoin="round"
@@ -215,13 +250,13 @@ export default function CircuitSection() {
             />
           ))}
 
-          {/* ── Laser core layer (sharp white line) ── */}
+          {/* ── Laser core layer (sharp dark line) ── */}
           {TRACES.map(({ id, d }) => (
             <path
               key={`core-${id}`}
               id={`cpath-${id}`}
               d={d}
-              stroke="#ffffff"
+              stroke="#001433"
               strokeWidth="1.2"
               strokeLinecap="round"
               strokeLinejoin="round"
@@ -294,7 +329,7 @@ export default function CircuitSection() {
           {TRACES.map(({ id, label, lx, ly, side }) => (
             <text key={`lbl-${id}`} className="c-label" x={lx} y={ly}
               textAnchor={side === 'r' ? 'end' : 'start'}
-              fill="rgba(255,255,255,0.5)"
+              fill="rgba(0,20,60,0.55)"
               fontSize={9.5} letterSpacing={2.5} fontWeight="700"
               fontFamily="Syne, sans-serif">
               {label}
