@@ -6,6 +6,7 @@ import CoreServices from '@/components/platform/CoreServices'
 import MT5Ecosystem from '@/components/platform/MT5Ecosystem'
 import WhyMT5 from '@/components/platform/WhyMT5'
 import GetStarted from '@/components/platform/GetStarted'
+import RealityCheck from '@/components/platform/RealityCheck'
 import RiskDisclaimer from '@/components/platform/RiskDisclaimer'
 
 export const metadata = {
@@ -25,6 +26,7 @@ export default function PlatformPage() {
         <MT5Ecosystem />
         <WhyMT5 />
         <GetStarted />
+        <RealityCheck />
         <RiskDisclaimer />
       </main>
       <Footer />

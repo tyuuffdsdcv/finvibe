@@ -1,5 +1,5 @@
 'use client'
-import { motion } from 'framer-motion'
+import Link from 'next/link'
 
 const NAV_COLS = [
   {
@@ -20,42 +20,38 @@ const NAV_COLS = [
   },
 ]
 
+const SOCIALS = [
+  { label: '𝕏', href: '#' },
+  { label: 'in', href: '#' },
+  { label: 'f', href: '#' },
+  { label: 't', href: '#' },
+]
+
 export default function Footer() {
   return (
-    <footer className="relative bg-navy border-t border-white/[0.06] overflow-hidden">
-      {/* Subtle bg */}
-      <div className="absolute inset-0 bg-dot opacity-15" />
+    <footer className="bg-white border-t border-gray-100">
 
-      <div className="relative z-10 max-w-[1440px] mx-auto px-6 md:px-12 lg:px-24 py-20">
-
-        {/* ── Top: Logo + Nav ── */}
-        <div className="grid grid-cols-2 md:grid-cols-6 gap-10 mb-16">
+      {/* Main content */}
+      <div className="max-w-[1440px] mx-auto px-6 md:px-12 lg:px-24 py-16">
+        <div className="grid grid-cols-2 md:grid-cols-6 gap-10">
 
           {/* Brand col */}
           <div className="col-span-2">
-            <a href="#" className="flex items-center gap-3 mb-6 group">
-              <div className="w-8 h-8 rounded-full border-2 border-lime flex items-center justify-center">
-                <svg viewBox="0 0 24 24" className="w-4 h-4 fill-lime" xmlns="http://www.w3.org/2000/svg">
-                  <path d="M12.65 10A5.99 5.99 0 0 0 7 6c-3.31 0-6 2.69-6 6s2.69 6 6 6a5.99 5.99 0 0 0 5.65-4H17v4h4v-4h2v-4H12.65zM7 14c-1.1 0-2-.9-2-2s.9-2 2-2 2 .9 2 2-.9 2-2 2z"/>
-                </svg>
-              </div>
-              <span className="font-heading text-lg tracking-wider text-white uppercase">
-                Fin<span className="text-lime">Vibe</span>
-              </span>
+            <a href="#" className="flex items-center mb-5">
+              <img src="/logo/Logo _Acid Green-1.svg" alt="FinVibe" className="h-9 w-auto" />
             </a>
-            <p className="font-body text-sm text-white/35 leading-relaxed mb-6 max-w-xs">
+            <p className="font-body text-sm text-black/40 leading-relaxed mb-6 max-w-xs">
               Not just a brokerage. A premium growth ecosystem built for modern investors.
             </p>
-            <div className="flex gap-3">
-              {['𝕏', 'in', 'f', 't'].map((s, i) => (
-                <motion.a
-                  key={i}
-                  href="#"
-                  whileHover={{ y: -3, borderColor: 'rgba(206,255,0,0.5)' }}
-                  className="w-8 h-8 border border-white/[0.12] flex items-center justify-center text-white/40 hover:text-lime text-xs transition-colors duration-300 font-heading"
+            <div className="flex gap-2.5">
+              {SOCIALS.map((s) => (
+                <a
+                  key={s.label}
+                  href={s.href}
+                  className="w-8 h-8 border border-black/10 flex items-center justify-center text-black/35 hover:border-lime hover:text-navy text-xs transition-all duration-300 font-heading"
                 >
-                  {s}
-                </motion.a>
+                  {s.label}
+                </a>
               ))}
             </div>
           </div>
@@ -63,7 +59,7 @@ export default function Footer() {
           {/* Nav columns */}
           {NAV_COLS.map((col) => (
             <div key={col.title}>
-              <h4 className="font-heading text-[11px] uppercase tracking-[0.25em] text-white/50 mb-5">
+              <h4 className="font-heading text-[11px] uppercase tracking-[0.25em] text-black/50 mb-5">
                 {col.title}
               </h4>
               <ul className="space-y-3">
@@ -71,7 +67,7 @@ export default function Footer() {
                   <li key={link}>
                     <a
                       href="#"
-                      className="font-body text-sm text-white/30 hover:text-white transition-colors duration-300"
+                      className="font-body text-sm text-black/35 hover:text-navy transition-colors duration-300"
                     >
                       {link}
                     </a>
@@ -82,36 +78,54 @@ export default function Footer() {
           ))}
 
         </div>
+      </div>
 
-        {/* ── Separator ── */}
-        <div className="w-full h-px bg-white/[0.06] mb-8" />
-
-        {/* ── Bottom bar ── */}
-        <div className="flex flex-col md:flex-row items-start md:items-center justify-between gap-4">
-          <div className="font-body text-xs text-white/25">
-            © 2025 FinVibe. All rights reserved. Regulated Financial Services.
+      {/* CTA band */}
+      <div className="border-t border-gray-100">
+        <div className="max-w-[1440px] mx-auto px-6 md:px-12 lg:px-24 py-8 flex flex-col md:flex-row items-center justify-between gap-4">
+          <div>
+            <p className="font-heading text-base uppercase tracking-wider text-navy mb-1">
+              Start trading today
+            </p>
+            <p className="font-body text-sm text-black/40">
+              Open your account in minutes. No hidden fees.
+            </p>
           </div>
+          <Link
+            href="/register"
+            className="group flex items-center gap-2 bg-lime text-navy font-heading text-xs uppercase tracking-widest px-7 py-3.5 hover:bg-navy hover:text-lime transition-colors duration-300 flex-shrink-0"
+          >
+            Register Now
+            <span className="transform group-hover:translate-x-1 transition-transform duration-300">→</span>
+          </Link>
+        </div>
+      </div>
+
+      {/* Risk warning */}
+      <div className="border-t border-gray-100">
+        <div className="max-w-[1440px] mx-auto px-6 md:px-12 lg:px-24 py-5">
+          <p className="font-body text-[11px] text-black/25 leading-relaxed">
+            Risk Warning: CFDs are complex instruments and come with a high risk of losing money rapidly due to leverage.
+            A high percentage of retail investor accounts lose money when trading CFDs.
+            You should consider whether you understand how CFDs work and whether you can afford to take the high risk of losing your money.
+          </p>
+        </div>
+      </div>
+
+      {/* Bottom bar */}
+      <div className="border-t border-gray-100">
+        <div className="max-w-[1440px] mx-auto px-6 md:px-12 lg:px-24 py-4 flex flex-col md:flex-row items-center justify-between gap-3">
+          <p className="font-body text-xs text-black/30">© 2025 FinVibe. All rights reserved. Regulated Financial Services.</p>
           <div className="flex flex-wrap gap-6">
             {['Privacy Policy', 'Terms of Service', 'Risk Disclosure', 'Cookie Policy'].map((l) => (
-              <a
-                key={l}
-                href="#"
-                className="font-body text-xs text-white/25 hover:text-white/60 transition-colors duration-300"
-              >
+              <a key={l} href="#" className="font-body text-xs text-black/30 hover:text-black/60 transition-colors duration-300">
                 {l}
               </a>
             ))}
           </div>
         </div>
-
-        {/* Risk warning */}
-        <p className="mt-8 font-body text-[11px] text-white/15 leading-relaxed max-w-3xl">
-          Risk Warning: CFDs are complex instruments and come with a high risk of losing money rapidly due to leverage.
-          A high percentage of retail investor accounts lose money when trading CFDs.
-          You should consider whether you understand how CFDs work and whether you can afford to take the high risk of losing your money.
-        </p>
-
       </div>
+
     </footer>
   )
 }

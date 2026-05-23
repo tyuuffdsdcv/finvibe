@@ -6,39 +6,96 @@ import { ScrollTrigger } from 'gsap/ScrollTrigger'
 
 gsap.registerPlugin(ScrollTrigger)
 
+function IconRegister() {
+  return (
+    <svg width="36" height="36" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" className="text-navy">
+      <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/>
+      <polyline points="14 2 14 8 20 8"/>
+      <line x1="16" y1="13" x2="8" y2="13"/>
+      <line x1="16" y1="17" x2="8" y2="17"/>
+      <polyline points="10 9 9 9 8 9"/>
+    </svg>
+  )
+}
+
+function IconFund() {
+  return (
+    <svg width="36" height="36" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" className="text-navy">
+      <rect x="1" y="4" width="22" height="16" rx="2" ry="2"/>
+      <line x1="1" y1="10" x2="23" y2="10"/>
+    </svg>
+  )
+}
+
+function IconTrade() {
+  return (
+    <svg width="36" height="36" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" className="text-navy">
+      <polyline points="22 7 13.5 15.5 8.5 10.5 2 17"/>
+      <polyline points="16 7 22 7 22 13"/>
+    </svg>
+  )
+}
+
 const STEPS = [
   {
-    num: '01',
-    icon: '📝',
+    Icon: IconRegister,
     title: 'Register',
     desc: 'Open an account with a secure broker and download the MT5 platform.',
   },
   {
-    num: '02',
-    icon: '💳',
+    Icon: IconFund,
     title: 'Fund',
     desc: 'Deposit funds using multiple secure payment methods.',
   },
   {
-    num: '03',
-    icon: '📈',
+    Icon: IconTrade,
     title: 'Trade',
     desc: 'Analyze charts, place trades, or copy professional traders.',
   },
 ]
 
+// Circle diameter in px (w-52 = 208px), so center is at 104px from top of each step column
+const CIRCLE_PX = 208
+
 export default function GetStarted() {
-  const sectionRef = useRef<HTMLDivElement>(null)
+  const sectionRef  = useRef<HTMLDivElement>(null)
+  const sparkRef    = useRef<HTMLDivElement>(null)
+  const trackRef    = useRef<HTMLDivElement>(null)
 
   useEffect(() => {
     const ctx = gsap.context(() => {
+      // Header word reveal — hides again when scrolling back up
       gsap.from('.gs-word', {
         yPercent: 110,
         stagger: 0.08,
         duration: 1,
         ease: 'power4.out',
-        scrollTrigger: { trigger: '.gs-header', start: 'top 80%' },
+        scrollTrigger: {
+          trigger: '.gs-header',
+          start: 'top 80%',
+          end: 'top 30%',
+          toggleActions: 'play reverse play reverse',
+        },
       })
+
+      // Spark travels along the track repeatedly
+      const spark = sparkRef.current
+      const track = trackRef.current
+      if (!spark || !track) return
+
+      const tl = gsap.timeline({ repeat: -1, repeatDelay: 1.2 })
+      tl.fromTo(
+        spark,
+        { left: 0, opacity: 0 },
+        {
+          left: '100%',
+          duration: 1.4,
+          ease: 'power1.inOut',
+          opacity: 1,
+          onStart() { gsap.set(spark, { opacity: 1 }) },
+          onComplete() { gsap.set(spark, { opacity: 0 }) },
+        }
+      )
     }, sectionRef)
 
     return () => ctx.revert()
@@ -70,31 +127,62 @@ export default function GetStarted() {
         </div>
 
         {/* Steps */}
-        <div className="gs-steps flex flex-col md:flex-row items-start justify-center gap-16 md:gap-0">
-          {STEPS.map((step, i) => (
-            <div key={step.num} className="relative flex flex-col items-center text-center md:flex-1">
+        <div className="gs-steps relative flex flex-col md:flex-row items-start justify-center gap-16 md:gap-0">
 
-              {/* Connector line segment — drawn between circles, strictly behind */}
-              {i < STEPS.length - 1 && (
-                <div className="hidden md:block absolute top-[104px] left-1/2 w-full h-px bg-navy/20 z-0 pointer-events-none" />
-              )}
+          {/*
+            Electrical track — desktop only.
+            Spans from center of circle 1 to center of circle 3.
+            Each step is flex-1 (33.33%), circle is centered → centers at 16.67%, 50%, 83.33%.
+            We position the track from 16.67% to 83.33% at the circle center height.
+          */}
+          <div
+            ref={trackRef}
+            className="hidden md:block absolute z-0 pointer-events-none overflow-visible"
+            style={{
+              top: CIRCLE_PX / 2 - 1,
+              left: '16.67%',
+              right: '16.67%',
+              height: 2,
+            }}
+          >
+            {/* Static dashed track */}
+            <div
+              className="absolute inset-0"
+              style={{
+                backgroundImage: 'repeating-linear-gradient(90deg, rgba(0,13,56,0.2) 0px, rgba(0,13,56,0.2) 5px, transparent 5px, transparent 10px)',
+              }}
+            />
+
+            {/* Glowing spark — animated by GSAP */}
+            <div
+              ref={sparkRef}
+              className="absolute top-1/2 -translate-x-1/2 -translate-y-1/2 opacity-0"
+              style={{
+                width: 48,
+                height: 6,
+                borderRadius: 9999,
+                background: 'radial-gradient(ellipse at center, #000d38 0%, rgba(0,13,56,0.6) 50%, transparent 100%)',
+                boxShadow: '0 0 12px 4px rgba(0,13,56,0.35), 0 0 24px 8px rgba(0,13,56,0.15)',
+                filter: 'blur(1px)',
+              }}
+            />
+          </div>
+
+          {STEPS.map((step, i) => (
+            <div key={step.title} className="relative z-10 flex flex-col items-center text-center md:flex-1">
 
               {/* Circle */}
               <motion.div
                 whileHover={{ y: -6 }}
                 transition={{ duration: 0.35, ease: [0.76, 0, 0.24, 1] }}
-                className="group relative z-10 w-52 h-52 rounded-full border border-navy/20 bg-white flex flex-col items-center justify-center shadow-sm hover:border-navy/50 hover:shadow-md transition-all duration-300"
+                className="group relative w-52 h-52 rounded-full border border-navy/20 bg-white flex flex-col items-center justify-center shadow-sm hover:border-navy/50 hover:shadow-md transition-all duration-300"
               >
-                {/* Spinning ring */}
+                {/* Spinning dashed ring */}
                 <div
                   className="absolute inset-[-10px] rounded-full border border-dashed border-navy/15 animate-spin-slow pointer-events-none"
                   style={{ animationDuration: `${9 + i * 3}s` }}
                 />
-                {/* Number badge */}
-                <div className="absolute -top-2 -right-2 w-8 h-8 rounded-full bg-navy text-white font-heading text-[12px] flex items-center justify-center shadow-md z-20">
-                  {i + 1}
-                </div>
-                <span className="text-4xl mb-3">{step.icon}</span>
+                <span className="mb-3"><step.Icon /></span>
                 <h3 className="font-heading text-base uppercase tracking-tight text-navy group-hover:text-navy/60 transition-colors duration-300">
                   {step.title}
                 </h3>
@@ -105,7 +193,6 @@ export default function GetStarted() {
             </div>
           ))}
         </div>
-
 
       </div>
     </section>
