@@ -1,5 +1,6 @@
 'use client'
-import { motion } from 'framer-motion'
+import { motion, useAnimation } from 'framer-motion'
+import { useEffect } from 'react'
 import Ticker from '@/components/Ticker'
 
 function cn(...classes: (string | undefined | false)[]) {
@@ -8,14 +9,13 @@ function cn(...classes: (string | undefined | false)[]) {
 
 const HEADLINE = ['YOUR', 'TRADES', 'MATTER']
 
-function LampBackground({ className }: { className?: string }) {
+function LampBackground({ controls, className }: { controls: ReturnType<typeof useAnimation>; className?: string }) {
   return (
     <div className={cn('absolute inset-x-0 top-[72px] h-[420px] flex items-start justify-center overflow-hidden z-0', className)}>
       <div className="relative flex w-full h-full scale-y-125 items-center justify-center isolate">
         <motion.div
           initial={{ opacity: 0.5, width: '15rem' }}
-          animate={{ opacity: 1, width: '30rem' }}
-          transition={{ delay: 0.3, duration: 0.8, ease: 'easeInOut' }}
+          animate={controls}
           style={{ backgroundImage: 'conic-gradient(var(--conic-position), var(--tw-gradient-stops))' }}
           className="absolute inset-auto right-1/2 h-56 overflow-visible w-[30rem] bg-gradient-conic from-cyan-500 via-transparent to-transparent text-white [--conic-position:from_70deg_at_center_top]"
         >
@@ -24,8 +24,7 @@ function LampBackground({ className }: { className?: string }) {
         </motion.div>
         <motion.div
           initial={{ opacity: 0.5, width: '15rem' }}
-          animate={{ opacity: 1, width: '30rem' }}
-          transition={{ delay: 0.3, duration: 0.8, ease: 'easeInOut' }}
+          animate={controls}
           style={{ backgroundImage: 'conic-gradient(var(--conic-position), var(--tw-gradient-stops))' }}
           className="absolute inset-auto left-1/2 h-56 w-[30rem] bg-gradient-conic from-transparent via-transparent to-cyan-500 text-white [--conic-position:from_290deg_at_center_top]"
         >
@@ -37,14 +36,12 @@ function LampBackground({ className }: { className?: string }) {
         <div className="absolute inset-auto z-50 h-36 w-[28rem] -translate-y-1/2 rounded-full bg-cyan-500 opacity-50 blur-3xl" />
         <motion.div
           initial={{ width: '8rem' }}
-          animate={{ width: '16rem' }}
-          transition={{ delay: 0.3, duration: 0.8, ease: 'easeInOut' }}
+          animate={controls}
           className="absolute inset-auto z-30 h-36 w-64 -translate-y-[6rem] rounded-full bg-cyan-400 blur-2xl"
         />
         <motion.div
           initial={{ width: '15rem' }}
-          animate={{ width: '30rem' }}
-          transition={{ delay: 0.3, duration: 0.8, ease: 'easeInOut' }}
+          animate={controls}
           className="absolute inset-auto z-50 h-0.5 w-[30rem] -translate-y-[7rem] bg-cyan-400"
         />
         <div className="absolute inset-auto z-40 h-44 w-full -translate-y-[12.5rem] bg-navy" />
@@ -53,11 +50,39 @@ function LampBackground({ className }: { className?: string }) {
   )
 }
 
+const itemVariants = {
+  hidden: { opacity: 0, y: -28 },
+  visible: (i: number) => ({
+    opacity: 1,
+    y: 0,
+    transition: { duration: 0.55, ease: 'easeOut', delay: i * 0.12 },
+  }),
+}
+
 export default function Hero() {
+  const lampControls = useAnimation()
+  const contentControls = useAnimation()
+
+  useEffect(() => {
+    const onLoaderExit = () => {
+      // Wait for loader's 800ms fade-out, then open the lamp over 800ms
+      setTimeout(() => {
+        lampControls.start({ opacity: 1, width: '30rem', transition: { duration: 0.8, ease: 'easeInOut' } })
+        // After lamp fully opens, drop the content in
+        setTimeout(() => {
+          contentControls.start('visible')
+        }, 800)
+      }, 800)
+    }
+
+    window.addEventListener('loader:exit', onLoaderExit)
+    return () => window.removeEventListener('loader:exit', onLoaderExit)
+  }, [lampControls, contentControls])
+
   return (
     <section className="relative w-full h-screen min-h-[680px] overflow-hidden bg-navy">
       {/* Lamp effect */}
-      <LampBackground />
+      <LampBackground controls={lampControls} />
 
       {/* Bottom fade overlay */}
       <div className="absolute inset-x-0 bottom-0 h-48 bg-gradient-to-t from-navy to-transparent z-[2]" />
@@ -67,10 +92,18 @@ export default function Hero() {
       <div className="absolute bottom-0 -left-20 w-[400px] h-[400px] rounded-full bg-lime/[0.03] blur-[80px] pointer-events-none z-[1]" />
 
       {/* ── Content ── */}
-      <div className="relative z-30 h-full flex flex-col items-center justify-center px-6 md:px-12 lg:px-24 text-center">
+      <div className="relative z-30 h-full flex flex-col items-center justify-center px-6 md:px-12 lg:px-24 text-center -translate-y-16">
+        {/* Headline words — each word is its own staggered item */}
         <div className="space-y-0">
           {HEADLINE.map((word, i) => (
-            <div key={word} className="leading-none">
+            <motion.div
+              key={word}
+              custom={i}
+              initial="hidden"
+              animate={contentControls}
+              variants={itemVariants}
+              className="leading-none"
+            >
               <span
                 className={`block font-heading leading-[0.9] tracking-tight uppercase
                   text-[clamp(2.8rem,4.8vw,5.5rem)]
@@ -79,17 +112,35 @@ export default function Hero() {
               >
                 {word}
               </span>
-            </div>
+            </motion.div>
           ))}
         </div>
 
-        <div className="mt-8 w-20 h-0.5 bg-lime mx-auto" />
+        <motion.div
+          custom={3}
+          initial="hidden"
+          animate={contentControls}
+          variants={itemVariants}
+          className="mt-8 w-20 h-0.5 bg-lime mx-auto"
+        />
 
-        <p className="mt-6 text-white/50 text-base md:text-lg font-body leading-relaxed max-w-md">
+        <motion.p
+          custom={4}
+          initial="hidden"
+          animate={contentControls}
+          variants={itemVariants}
+          className="mt-6 text-white/50 text-base md:text-lg font-body leading-relaxed max-w-md"
+        >
           You deserve the best. Make your move — invest in a secure future today.
-        </p>
+        </motion.p>
 
-        <div className="mt-10 flex flex-wrap justify-center gap-4">
+        <motion.div
+          custom={5}
+          initial="hidden"
+          animate={contentControls}
+          variants={itemVariants}
+          className="mt-10 flex flex-wrap justify-center gap-4"
+        >
           <a
             href="#contact"
             className="group flex items-center gap-3 bg-lime text-navy font-heading text-[11px] uppercase tracking-[0.2em] px-8 py-4 hover:bg-white transition-colors duration-300"
@@ -104,7 +155,7 @@ export default function Hero() {
             Register
             <span className="transform group-hover:translate-x-1 transition-transform duration-300">→</span>
           </a>
-        </div>
+        </motion.div>
       </div>
 
       {/* Ticker pinned to bottom */}
