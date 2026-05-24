@@ -58,9 +58,11 @@ const STEPS = [
 const CIRCLE_PX = 208
 
 export default function GetStarted() {
-  const sectionRef = useRef<HTMLDivElement>(null)
-  const sparkRef   = useRef<HTMLDivElement>(null)
-  const trackRef   = useRef<HTMLDivElement>(null)
+  const sectionRef  = useRef<HTMLDivElement>(null)
+  const sparkRef    = useRef<HTMLDivElement>(null)
+  const trackRef    = useRef<HTMLDivElement>(null)
+  const sparkRefV   = useRef<HTMLDivElement>(null)
+  const trackRefV   = useRef<HTMLDivElement>(null)
 
   useEffect(() => {
     const ctx = gsap.context(() => {
@@ -77,24 +79,41 @@ export default function GetStarted() {
         },
       })
 
-      // Spark travels along the track repeatedly
+      // Horizontal spark (desktop)
       const spark = sparkRef.current
-      const track = trackRef.current
-      if (!spark || !track) return
+      if (spark) {
+        const tl = gsap.timeline({ repeat: -1, repeatDelay: 1.2 })
+        tl.fromTo(
+          spark,
+          { left: 0, opacity: 0 },
+          {
+            left: '100%',
+            duration: 1.4,
+            ease: 'power1.inOut',
+            opacity: 1,
+            onStart()    { gsap.set(spark, { opacity: 1 }) },
+            onComplete() { gsap.set(spark, { opacity: 0 }) },
+          }
+        )
+      }
 
-      const tl = gsap.timeline({ repeat: -1, repeatDelay: 1.2 })
-      tl.fromTo(
-        spark,
-        { left: 0, opacity: 0 },
-        {
-          left: '100%',
-          duration: 1.4,
-          ease: 'power1.inOut',
-          opacity: 1,
-          onStart() { gsap.set(spark, { opacity: 1 }) },
-          onComplete() { gsap.set(spark, { opacity: 0 }) },
-        }
-      )
+      // Vertical spark (mobile)
+      const sparkV = sparkRefV.current
+      if (sparkV) {
+        const tlV = gsap.timeline({ repeat: -1, repeatDelay: 1.2 })
+        tlV.fromTo(
+          sparkV,
+          { top: 0, opacity: 0 },
+          {
+            top: '100%',
+            duration: 1.4,
+            ease: 'power1.inOut',
+            opacity: 1,
+            onStart()    { gsap.set(sparkV, { opacity: 1 }) },
+            onComplete() { gsap.set(sparkV, { opacity: 0 }) },
+          }
+        )
+      }
     }, sectionRef)
 
     return () => ctx.revert()
@@ -124,7 +143,7 @@ export default function GetStarted() {
         </div>
 
         {/* Steps */}
-        <div className="gs-steps relative flex flex-col md:flex-row items-start justify-center gap-16 md:gap-0">
+        <div className="gs-steps relative flex flex-col md:flex-row items-center md:items-start justify-center gap-16 md:gap-0">
 
           {/*
             Electrical track — desktop only.
@@ -165,6 +184,45 @@ export default function GetStarted() {
             />
           </div>
 
+          {/*
+            Electrical track — mobile only, vertical.
+            Runs from center of circle 1 to center of circle 3.
+            bottom offset = CIRCLE_PX/2 + approx description block height (~70 px).
+          */}
+          <div
+            ref={trackRefV}
+            className="md:hidden absolute z-0 pointer-events-none overflow-visible"
+            style={{
+              top:  CIRCLE_PX / 2 - 1,
+              bottom: CIRCLE_PX / 2 + 70,
+              left: '50%',
+              transform: 'translateX(-50%)',
+              width: 2,
+            }}
+          >
+            {/* Static dashed track */}
+            <div
+              className="absolute inset-0"
+              style={{
+                backgroundImage: 'repeating-linear-gradient(180deg, rgba(0,13,56,0.2) 0px, rgba(0,13,56,0.2) 5px, transparent 5px, transparent 10px)',
+              }}
+            />
+
+            {/* Glowing spark — animated by GSAP */}
+            <div
+              ref={sparkRefV}
+              className="absolute left-1/2 -translate-x-1/2 -translate-y-1/2 opacity-0"
+              style={{
+                width: 6,
+                height: 48,
+                borderRadius: 9999,
+                background: 'radial-gradient(ellipse at center, #000d38 0%, rgba(0,13,56,0.6) 50%, transparent 100%)',
+                boxShadow: '0 0 12px 4px rgba(0,13,56,0.35), 0 0 24px 8px rgba(0,13,56,0.15)',
+                filter: 'blur(1px)',
+              }}
+            />
+          </div>
+
           {STEPS.map((step, i) => (
             <div key={step.title} className="relative z-10 flex flex-col items-center text-center md:flex-1">
 
@@ -186,7 +244,7 @@ export default function GetStarted() {
               </motion.div>
 
               {/* Description */}
-              <p className="font-body text-sm text-navy/55 leading-relaxed mt-6 max-w-[160px]">{step.desc}</p>
+              <p className="font-body text-sm text-navy/55 leading-relaxed mt-6 max-w-[160px] relative z-10 bg-white px-2">{step.desc}</p>
             </div>
           ))}
         </div>
