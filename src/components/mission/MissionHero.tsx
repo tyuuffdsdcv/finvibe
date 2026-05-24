@@ -39,7 +39,7 @@ export default function MissionHero() {
           </span>
         </div>
 
-        <h1 className="font-heading text-[clamp(2.8rem,6vw,5.5rem)] font-black uppercase leading-[0.9] tracking-tight">
+        <h1 className="font-heading text-[clamp(1.8rem,4vw,5.5rem)] font-black uppercase leading-[0.9] tracking-tight">
           <span className="block text-white">Empowering</span>
           <span className="block text-lime">Traders</span>
           <span className="block text-white/20">Worldwide</span>
