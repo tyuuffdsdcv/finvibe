@@ -32,7 +32,6 @@ export default function MissionBuilt() {
 
       // 1. Label + heading words sweep in
       tl.from('.mb-label', { opacity: 0, y: 20, duration: 0.3 }, 0)
-      tl.from('.mb-word', { yPercent: 110, stagger: 0.1, duration: 0.5 }, 0.1)
       tl.from('.mb-divider', { scaleX: 0, duration: 0.4 }, 0.5)
 
       // 2. Intro paragraph
@@ -83,13 +82,11 @@ export default function MissionBuilt() {
             <p className="mb-label font-body text-[11px] uppercase tracking-[0.3em] text-navy/50 mb-6">
               Built for Traders
             </p>
-            <div className="overflow-hidden">
+            <div>
               {['DESIGNED', 'FOR', 'GROWTH'].map((w) => (
-                <div key={w} className="inline-block overflow-hidden mr-[0.3em] last:mr-0">
-                  <span className="mb-word block font-heading text-[clamp(2.5rem,5.5vw,5.5rem)] leading-[0.92] tracking-tight uppercase text-navy">
-                    {w}
-                  </span>
-                </div>
+                <span key={w} className="inline-block mr-[0.3em] last:mr-0 font-heading text-[clamp(2.5rem,5.5vw,5.5rem)] leading-[0.92] tracking-tight uppercase text-navy">
+                  {w}
+                </span>
               ))}
             </div>
             <div className="mb-divider origin-left mt-6 w-full h-px bg-navy/[0.1]" />
