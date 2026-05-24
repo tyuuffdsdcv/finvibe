@@ -2,6 +2,7 @@
 import { useEffect, useRef, useState } from 'react'
 import gsap from 'gsap'
 import { ScrollTrigger } from 'gsap/ScrollTrigger'
+import MagicRings from './MagicRings'
 
 gsap.registerPlugin(ScrollTrigger)
 
@@ -41,85 +42,81 @@ export default function MissionHero() {
 
   const typed = MISSION_TEXT.slice(0, visibleCount)
   const remaining = MISSION_TEXT.slice(visibleCount)
+  const progress = (visibleCount / MISSION_TEXT.length) * 100
 
   return (
     <section
       ref={sectionRef}
-      className="relative w-full h-screen min-h-[680px] overflow-hidden bg-navy flex flex-col items-center justify-center"
+      className="relative w-full h-screen min-h-[680px] overflow-hidden bg-navy flex items-center justify-center"
     >
-      {/* Background watermark words */}
-      <span className="absolute top-20 left-8 font-heading text-[clamp(6rem,18vw,16rem)] font-black uppercase leading-none tracking-tighter text-lime/5 select-none pointer-events-none">
-        MISSION
-      </span>
-      <span className="absolute bottom-8 right-8 font-heading text-[clamp(6rem,18vw,16rem)] font-black uppercase leading-none tracking-tighter text-lime/5 select-none pointer-events-none">
-        VISION
-      </span>
-
-      {/* Lime glow blobs */}
-      <div className="absolute -top-32 -right-32 w-[700px] h-[700px] rounded-full bg-lime/[0.07] blur-[160px] pointer-events-none" />
-      <div className="absolute -bottom-24 -left-24 w-[600px] h-[600px] rounded-full bg-lime/[0.05] blur-[140px] pointer-events-none" />
-      {/* Extra mid-screen accent */}
-      <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[800px] h-[400px] rounded-full bg-cyan-500/[0.03] blur-[120px] pointer-events-none" />
-      {/* Orbital decoration */}
-      <div className="absolute top-10 right-10 w-[220px] h-[220px] opacity-[0.10] pointer-events-none animate-spin-slow">
-        <svg viewBox="0 0 220 220" fill="none" className="w-full h-full">
-          <circle cx="110" cy="110" r="100" stroke="#ceff00" strokeWidth="0.6" strokeDasharray="6 14" />
-          <circle cx="110" cy="110" r="65"  stroke="#ceff00" strokeWidth="0.5" strokeDasharray="3 8"  />
-          <circle cx="110" cy="10"  r="3"   fill="#ceff00" />
-          <circle cx="210" cy="110" r="3"   fill="#ceff00" />
-          <circle cx="110" cy="210" r="3"   fill="#ceff00" />
-          <circle cx="10"  cy="110" r="3"   fill="#ceff00" />
-        </svg>
-      </div>
-      <div className="absolute bottom-10 left-10 w-[220px] h-[220px] opacity-[0.10] pointer-events-none animate-spin-slow">
-        <svg viewBox="0 0 220 220" fill="none" className="w-full h-full">
-          <circle cx="110" cy="110" r="100" stroke="#ceff00" strokeWidth="0.6" strokeDasharray="6 14" />
-          <circle cx="110" cy="110" r="65"  stroke="#ceff00" strokeWidth="0.5" strokeDasharray="3 8"  />
-          <circle cx="110" cy="10"  r="3"   fill="#ceff00" />
-          <circle cx="210" cy="110" r="3"   fill="#ceff00" />
-          <circle cx="110" cy="210" r="3"   fill="#ceff00" />
-          <circle cx="10"  cy="110" r="3"   fill="#ceff00" />
-        </svg>
+      {/* MagicRings — full-section background */}
+      <div className="absolute inset-0 pointer-events-none">
+        <MagicRings
+          color="#ceff00"
+          colorTwo="#00ffcc"
+          ringCount={5}
+          speed={0.7}
+          attenuation={9}
+          lineThickness={2}
+          baseRadius={0.3}
+          radiusStep={0.12}
+          scaleRate={0.12}
+          opacity={0.85}
+          noiseAmount={0.04}
+          ringGap={1.6}
+          fadeIn={0.7}
+          fadeOut={0.5}
+          followMouse={false}
+          parallax={0}
+        />
       </div>
 
-      {/* Content */}
-      <div className="relative z-10 w-full max-w-7xl mx-auto px-6 md:px-12 flex flex-col items-start">
+      {/* Centered content */}
+      <div className="relative z-10 flex flex-col items-center text-center gap-6 px-6 max-w-3xl w-full">
 
+        <div className="flex items-center gap-2.5">
+          <span className="w-1.5 h-1.5 rounded-full bg-lime shrink-0" />
+          <span className="font-body text-xs font-semibold tracking-[0.22em] uppercase text-lime/70">
+            Our Mission
+          </span>
+        </div>
 
-        {/* Typewriter text */}
-        <p className="font-body text-xl md:text-2xl lg:text-3xl leading-relaxed text-white/55 max-w-full">
-          <span className="text-white/90">{typed}</span>
-          {/* blinking cursor */}
+        <h1 className="font-heading text-[clamp(2.8rem,6vw,5.5rem)] font-black uppercase leading-[0.9] tracking-tight">
+          <span className="block text-white">Empowering</span>
+          <span className="block text-lime">Traders</span>
+          <span className="block text-white/20">Worldwide</span>
+        </h1>
+
+        <div className="w-10 h-px bg-lime/30" />
+
+        <p className="font-body text-base md:text-lg leading-relaxed text-white/25">
+          <span className="text-white/80">{typed}</span>
           {!done && (
             <span
-              className="inline-block w-[2px] h-[1.1em] bg-lime align-middle ml-[1px]"
+              className="inline-block w-[2px] h-[1em] bg-lime align-middle ml-0.5"
               style={{ animation: 'blink 0.8s step-end infinite' }}
             />
           )}
-          <span className="text-white/10">{remaining}</span>
+          <span>{remaining}</span>
         </p>
 
-        {/* Progress bar */}
-        <div className="mt-12 w-full max-w-[780px] h-px bg-white/[0.07]">
-          <div
-            className="h-full bg-lime transition-none"
-            style={{ width: `${(visibleCount / MISSION_TEXT.length) * 100}%` }}
-          />
+        <div className="flex items-center gap-3">
+          <div className="w-32 h-px bg-white/10 rounded-full overflow-hidden">
+            <div
+              className="h-full bg-lime rounded-full transition-none"
+              style={{ width: `${progress}%` }}
+            />
+          </div>
+          <span className="font-body text-[11px] tabular-nums text-white/30">
+            {Math.round(progress)}%
+          </span>
         </div>
       </div>
 
       <style>{`
-        @keyframes scanline {
-          from { top: 0%; }
-          to   { top: 100%; }
-        }
         @keyframes blink {
           0%, 100% { opacity: 1; }
           50%       { opacity: 0; }
-        }
-        @keyframes fadeIn {
-          from { opacity: 0; transform: translateY(8px); }
-          to   { opacity: 1; transform: translateY(0); }
         }
       `}</style>
     </section>
