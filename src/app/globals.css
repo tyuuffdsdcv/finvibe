@@ -118,6 +118,34 @@ body {
 }
 .hover-line:hover::after { width: 100%; }
 
+/* ── Hyperspeed mask — vertical-only on mobile, 4-way on lg ─ */
+.hyperspeed-mask {
+  mask-image:
+    linear-gradient(to top,    black 70%, transparent 100%),
+    linear-gradient(to bottom, black 70%, transparent 100%);
+  mask-composite: intersect;
+  -webkit-mask-image:
+    linear-gradient(to top,    black 70%, transparent 100%),
+    linear-gradient(to bottom, black 70%, transparent 100%);
+  -webkit-mask-composite: source-in;
+}
+@media (min-width: 1024px) {
+  .hyperspeed-mask {
+    mask-image:
+      linear-gradient(to left,   black 70%, transparent 100%),
+      linear-gradient(to right,  black 70%, transparent 100%),
+      linear-gradient(to top,    black 70%, transparent 100%),
+      linear-gradient(to bottom, black 70%, transparent 100%);
+    mask-composite: intersect;
+    -webkit-mask-image:
+      linear-gradient(to left,   black 70%, transparent 100%),
+      linear-gradient(to right,  black 70%, transparent 100%),
+      linear-gradient(to top,    black 70%, transparent 100%),
+      linear-gradient(to bottom, black 70%, transparent 100%);
+    -webkit-mask-composite: source-in;
+  }
+}
+
 /* ── Horizontal scroll snap ──────────────────────── */
 .no-scrollbar::-webkit-scrollbar { display: none; }
 .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }

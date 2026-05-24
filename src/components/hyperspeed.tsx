@@ -907,7 +907,10 @@ function resizeRendererToDisplaySize(
   const width = canvas.clientWidth;
   const height = canvas.clientHeight;
   if (width <= 0 || height <= 0) return false;
-  const needResize = canvas.width !== width || canvas.height !== height;
+  const dpr = renderer.getPixelRatio();
+  const needResize =
+    Math.round(canvas.width) !== Math.round(width * dpr) ||
+    Math.round(canvas.height) !== Math.round(height * dpr);
   if (needResize) {
     setSize(width, height, false);
   }
@@ -956,6 +959,11 @@ class App {
 
     this.composer = new EffectComposer(this.renderer);
     container.appendChild(this.renderer.domElement);
+
+    const el = this.renderer.domElement;
+    el.style.width = '100%';
+    el.style.height = '100%';
+    el.style.display = 'block';
 
     this.camera = new THREE.PerspectiveCamera(options.fov, container.offsetWidth / container.offsetHeight, 0.1, 10000);
     this.camera.position.z = -5;
@@ -1020,7 +1028,7 @@ class App {
     const height = this.container.offsetHeight;
     if (width <= 0 || height <= 0) return;
 
-    this.renderer.setSize(width, height);
+    this.renderer.setSize(width, height, false);
     this.camera.aspect = width / height;
     this.camera.updateProjectionMatrix();
     this.composer.setSize(width, height);

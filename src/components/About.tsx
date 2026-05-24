@@ -174,25 +174,7 @@ export default function About() {
           {/* Hyperspeed visual */}
           <div className="relative h-[420px] lg:h-[520px] overflow-hidden">
             {/* Canvas fills the column */}
-            <div
-              className="absolute inset-0 pointer-events-none"
-              style={{
-                maskImage: [
-                  'linear-gradient(to left,   black 70%, transparent 100%)',
-                  'linear-gradient(to right,  black 70%, transparent 100%)',
-                  'linear-gradient(to top,    black 70%, transparent 100%)',
-                  'linear-gradient(to bottom, black 70%, transparent 100%)',
-                ].join(', '),
-                maskComposite: 'intersect',
-                WebkitMaskImage: [
-                  'linear-gradient(to left,   black 70%, transparent 100%)',
-                  'linear-gradient(to right,  black 70%, transparent 100%)',
-                  'linear-gradient(to top,    black 70%, transparent 100%)',
-                  'linear-gradient(to bottom, black 70%, transparent 100%)',
-                ].join(', '),
-                WebkitMaskComposite: 'source-in',
-              }}
-            >
+            <div className="absolute inset-0 pointer-events-none hyperspeed-mask">
               <Hyperspeed effectOptions={FINVIBE_PRESET} />
             </div>
 
