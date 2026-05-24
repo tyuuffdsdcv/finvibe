@@ -32,6 +32,8 @@ const PRODUCTS = [
     tag: 'Analysis',
     accent: 'from-blue-500 to-blue-400',
     tagStyle: 'bg-blue-500/15 text-blue-400 border border-blue-500/25',
+    image: '/images/indicators-3d.svg',
+    glowColor: 'bg-blue-500/10 group-hover:bg-blue-500/20',
     icon: (
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" className="w-6 h-6">
         <polyline points="22 12 18 12 15 21 9 3 6 12 2 12" />
@@ -46,6 +48,8 @@ const PRODUCTS = [
     tag: 'Copy Trading',
     accent: 'from-purple-500 to-purple-400',
     tagStyle: 'bg-purple-500/15 text-purple-400 border border-purple-500/25',
+    image: '/images/signals-3d.svg',
+    glowColor: 'bg-purple-500/10 group-hover:bg-purple-500/20',
     icon: (
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" className="w-6 h-6">
         <path d="M5.636 5.636a9 9 0 1 0 12.728 0" />
@@ -62,6 +66,8 @@ const PRODUCTS = [
     tag: 'Utilities',
     accent: 'from-orange-500 to-orange-400',
     tagStyle: 'bg-orange-500/15 text-orange-400 border border-orange-500/25',
+    image: '/images/tools-3d.svg',
+    glowColor: 'bg-orange-500/10 group-hover:bg-orange-500/20',
     icon: (
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" className="w-6 h-6">
         <circle cx="12" cy="12" r="3" />
@@ -208,7 +214,7 @@ export default function MT5Ecosystem() {
             <motion.div
               animate={{ y: [0, -10, 0] }}
               transition={{ duration: 4, repeat: Infinity, ease: 'easeInOut' }}
-              className="absolute right-8 top-1/2 -translate-y-1/2 w-[220px] h-[220px] lg:w-[300px] lg:h-[300px] pointer-events-none select-none opacity-80 group-hover:opacity-100 transition-opacity duration-500"
+              className="hidden md:block absolute right-8 top-1/2 -translate-y-1/2 w-[220px] h-[220px] lg:w-[300px] lg:h-[300px] pointer-events-none select-none opacity-80 group-hover:opacity-100 transition-opacity duration-500"
             >
               {/* Lime radial glow behind coin */}
               <div className="absolute inset-0 rounded-full bg-lime/10 blur-3xl group-hover:bg-lime/20 transition-colors duration-700" />
@@ -260,6 +266,18 @@ export default function MT5Ecosystem() {
                 {p.num}
               </span>
 
+              {/* Floating illustration */}
+              {p.image && (
+                <motion.div
+                  animate={{ y: [0, -8, 0] }}
+                  transition={{ duration: 4.5, repeat: Infinity, ease: 'easeInOut' }}
+                  className="hidden md:block absolute right-4 top-1/2 -translate-y-1/2 w-[130px] h-[130px] pointer-events-none select-none opacity-55 group-hover:opacity-90 transition-opacity duration-500"
+                >
+                  <div className={`absolute inset-0 rounded-full blur-2xl transition-colors duration-700 ${p.glowColor}`} />
+                  <img src={p.image} alt="" className="relative w-full h-full object-contain" />
+                </motion.div>
+              )}
+
               <div className="relative z-10 h-full flex flex-col justify-between p-7">
                 <div className="flex items-start justify-between mb-6">
                   <span className={`font-body text-[10px] uppercase tracking-[0.2em] px-3 py-1 rounded-full ${p.tagStyle}`}>
@@ -294,6 +312,18 @@ export default function MT5Ecosystem() {
             <span className="absolute bottom-3 right-5 font-heading text-[4.5rem] leading-none text-white/[0.04] select-none pointer-events-none group-hover:text-white/[0.07] transition-colors duration-500">
               {rest[2].num}
             </span>
+
+            {/* Floating illustration */}
+            {rest[2].image && (
+              <motion.div
+                animate={{ y: [0, -8, 0] }}
+                transition={{ duration: 5, repeat: Infinity, ease: 'easeInOut' }}
+                className="hidden md:block absolute right-4 top-1/2 -translate-y-1/2 w-[120px] h-[120px] pointer-events-none select-none opacity-55 group-hover:opacity-90 transition-opacity duration-500"
+              >
+                <div className={`absolute inset-0 rounded-full blur-2xl transition-colors duration-700 ${rest[2].glowColor}`} />
+                <img src={rest[2].image} alt="" className="relative w-full h-full object-contain" />
+              </motion.div>
+            )}
 
             <div className="relative z-10 h-full flex flex-col justify-between p-7">
               <div className="flex items-start justify-between mb-6">

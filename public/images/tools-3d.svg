@@ -1,0 +1,68 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 500 500" fill="none">
+  <defs>
+    <radialGradient id="tool-face" cx="38%" cy="32%" r="70%">
+      <stop offset="0%" stop-color="#fdba74"/>
+      <stop offset="55%" stop-color="#f97316"/>
+      <stop offset="100%" stop-color="#c2410c"/>
+    </radialGradient>
+    <radialGradient id="tool-sc" cx="38%" cy="35%" r="68%">
+      <stop offset="0%" stop-color="#94a3b8"/>
+      <stop offset="100%" stop-color="#475569"/>
+    </radialGradient>
+  </defs>
+
+  <!-- ambient glow -->
+  <ellipse cx="250" cy="292" rx="112" ry="22" fill="#f97316" opacity="0.2"/>
+
+  <!-- coin edge / depth -->
+  <ellipse cx="250" cy="258" rx="115" ry="28" fill="#7c2d12"/>
+
+  <!-- coin face -->
+  <circle cx="250" cy="238" r="115" fill="url(#tool-face)"/>
+
+  <!-- face rim -->
+  <circle cx="250" cy="238" r="115" stroke="#fdba74" stroke-width="1.5" stroke-opacity="0.3"/>
+
+  <!-- face highlight -->
+  <ellipse cx="208" cy="193" rx="50" ry="32" fill="white" opacity="0.16" transform="rotate(-10 208 193)"/>
+
+  <!-- 8-tooth gear shape (teeth via polygon, center hole overlay) -->
+  <polygon
+    points="315,238 296.2,257.2 295.9,284 269.2,284.2 250,303 230.8,284.2 204.1,284 203.8,257.2 185,238 203.8,218.8 204.1,192 230.8,191.8 250,173 269.2,191.8 295.9,192 296.2,218.8"
+    fill="white" opacity="0.9"/>
+  <!-- center hub ring -->
+  <circle cx="250" cy="238" r="38" fill="url(#tool-face)"/>
+  <!-- hub hole -->
+  <circle cx="250" cy="238" r="22" fill="white" opacity="0.55"/>
+
+  <!-- orbital ring 1 -->
+  <ellipse cx="250" cy="238" rx="192" ry="52"
+    stroke="#9a3412" stroke-width="4" opacity="0.78"
+    transform="rotate(-28 250 238)"/>
+
+  <!-- orbital ring 2 -->
+  <ellipse cx="250" cy="238" rx="192" ry="52"
+    stroke="#9a3412" stroke-width="4" opacity="0.78"
+    transform="rotate(28 250 238)"/>
+
+  <!-- orbiting coin — upper left -->
+  <g transform="translate(84,150)">
+    <ellipse cx="0" cy="9" rx="20" ry="5.5" fill="#7c2d12"/>
+    <circle r="20" fill="url(#tool-sc)"/>
+    <ellipse cx="-5" cy="-6" rx="8" ry="5" fill="white" opacity="0.2"/>
+    <!-- mini gear teeth suggestion -->
+    <polygon points="0,-12 3,-8 8,-8 5,-4 7,2 0,-1 -7,2 -5,-4 -8,-8 -3,-8"
+      fill="#fed7aa" opacity="0.9"/>
+    <circle cx="0" cy="-1" r="3" fill="#7c2d12"/>
+  </g>
+
+  <!-- orbiting coin — lower right -->
+  <g transform="translate(416,326)">
+    <ellipse cx="0" cy="9" rx="20" ry="5.5" fill="#7c2d12"/>
+    <circle r="20" fill="url(#tool-sc)"/>
+    <ellipse cx="-5" cy="-6" rx="8" ry="5" fill="white" opacity="0.2"/>
+    <polygon points="0,-12 3,-8 8,-8 5,-4 7,2 0,-1 -7,2 -5,-4 -8,-8 -3,-8"
+      fill="#fed7aa" opacity="0.9"/>
+    <circle cx="0" cy="-1" r="3" fill="#7c2d12"/>
+  </g>
+</svg>

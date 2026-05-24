@@ -1,0 +1,71 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 500 500" fill="none">
+  <defs>
+    <radialGradient id="ind-face" cx="38%" cy="32%" r="70%">
+      <stop offset="0%" stop-color="#93c5fd"/>
+      <stop offset="55%" stop-color="#3b82f6"/>
+      <stop offset="100%" stop-color="#1e40af"/>
+    </radialGradient>
+    <radialGradient id="ind-sc" cx="38%" cy="35%" r="68%">
+      <stop offset="0%" stop-color="#94a3b8"/>
+      <stop offset="100%" stop-color="#475569"/>
+    </radialGradient>
+  </defs>
+
+  <!-- ambient glow -->
+  <ellipse cx="250" cy="292" rx="112" ry="22" fill="#3b82f6" opacity="0.2"/>
+
+  <!-- coin edge / depth -->
+  <ellipse cx="250" cy="258" rx="115" ry="28" fill="#1e3a8a"/>
+
+  <!-- coin face -->
+  <circle cx="250" cy="238" r="115" fill="url(#ind-face)"/>
+
+  <!-- face rim -->
+  <circle cx="250" cy="238" r="115" stroke="#93c5fd" stroke-width="1.5" stroke-opacity="0.3"/>
+
+  <!-- face highlight -->
+  <ellipse cx="208" cy="193" rx="50" ry="32" fill="white" opacity="0.16" transform="rotate(-10 208 193)"/>
+
+  <!-- baseline -->
+  <line x1="183" y1="268" x2="317" y2="268" stroke="white" stroke-width="2" stroke-opacity="0.28" stroke-linecap="round"/>
+
+  <!-- chart polyline -->
+  <polyline points="188,260 212,228 233,246 258,205 280,220 313,190"
+    stroke="white" stroke-width="6" stroke-linecap="round" stroke-linejoin="round" opacity="0.95"/>
+
+  <!-- peak dots -->
+  <circle cx="258" cy="205" r="7.5" fill="white"/>
+  <circle cx="313" cy="190" r="7.5" fill="white"/>
+
+  <!-- subtle bar ticks -->
+  <rect x="193" y="250" width="8" height="16" rx="2" fill="white" opacity="0.3"/>
+  <rect x="220" y="238" width="8" height="13" rx="2" fill="white" opacity="0.3"/>
+
+  <!-- orbital ring 1 -->
+  <ellipse cx="250" cy="238" rx="192" ry="52"
+    stroke="#1d4ed8" stroke-width="4" opacity="0.78"
+    transform="rotate(-28 250 238)"/>
+
+  <!-- orbital ring 2 -->
+  <ellipse cx="250" cy="238" rx="192" ry="52"
+    stroke="#1d4ed8" stroke-width="4" opacity="0.78"
+    transform="rotate(28 250 238)"/>
+
+  <!-- orbiting coin — upper left (~84, 150) -->
+  <g transform="translate(84,150)">
+    <ellipse cx="0" cy="9" rx="20" ry="5.5" fill="#1e3a8a"/>
+    <circle r="20" fill="url(#ind-sc)"/>
+    <ellipse cx="-5" cy="-6" rx="8" ry="5" fill="white" opacity="0.2"/>
+    <text x="0" y="5" text-anchor="middle" dominant-baseline="middle"
+      fill="#cbd5e1" font-size="17" font-weight="700" font-family="sans-serif">$</text>
+  </g>
+
+  <!-- orbiting coin — lower right (~416, 326) -->
+  <g transform="translate(416,326)">
+    <ellipse cx="0" cy="9" rx="20" ry="5.5" fill="#1e3a8a"/>
+    <circle r="20" fill="url(#ind-sc)"/>
+    <ellipse cx="-5" cy="-6" rx="8" ry="5" fill="white" opacity="0.2"/>
+    <text x="0" y="5" text-anchor="middle" dominant-baseline="middle"
+      fill="#cbd5e1" font-size="14" font-weight="700" font-family="sans-serif">%</text>
+  </g>
+</svg>
