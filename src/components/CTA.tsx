@@ -82,7 +82,7 @@ export default function CTA() {
       </div>
 
       {/* Bull image */}
-      <div className="cta-bull absolute right-0 bottom-0 w-[40%] max-w-[500px] opacity-10 pointer-events-none">
+      <div className="cta-bull absolute right-0 bottom-0 w-[40%] max-w-125 pointer-events-none">
         {/* eslint-disable-next-line @next/next/no-img-element */}
         <img
           src="/images/bull-with-arrow-pointing-right (1).png"
