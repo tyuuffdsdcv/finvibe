@@ -1,6 +1,6 @@
 'use client'
 import { useEffect, useRef } from 'react'
-import { motion } from 'framer-motion'
+import Image from 'next/image'
 import gsap from 'gsap'
 import { ScrollTrigger } from 'gsap/ScrollTrigger'
 
@@ -55,16 +55,6 @@ export default function MissionBuilt() {
       // 5. Right panel slides in
       tl.from('.mb-panel', { x: 80, opacity: 0, duration: 0.5 }, 1.4)
 
-      // 6. Panel inner items stagger
-      tl.from('.mb-panel-item', { y: 24, opacity: 0, stagger: 0.12, duration: 0.4 }, 1.6)
-
-      // Gear keeps spinning independently
-      gsap.to('.mb-gear', {
-        rotation: 360,
-        duration: 18,
-        ease: 'none',
-        repeat: -1,
-      })
     }, sectionRef)
 
     return () => ctx.revert()
@@ -74,6 +64,17 @@ export default function MissionBuilt() {
     <section ref={sectionRef} className="relative bg-white overflow-hidden" style={{ height: '300vh' }}>
       <div ref={stickyRef} className="sticky top-0 h-screen flex items-center overflow-hidden">
         <div className="absolute top-0 right-0 w-[600px] h-[600px] rounded-full bg-lime/[0.08] blur-[120px] pointer-events-none" />
+
+        {/* Full-bleed image on the right half */}
+        <div className="mb-panel absolute top-0 right-0 w-[48%] h-full pointer-events-none">
+          <Image
+            src="/images/guys_.png"
+            alt="Traders"
+            fill
+            className="object-cover object-center"
+            priority
+          />
+        </div>
 
         <div className="w-full max-w-[1440px] mx-auto px-6 md:px-12 lg:px-24 py-24">
 
@@ -100,8 +101,8 @@ export default function MissionBuilt() {
             from beginners to experienced professionals.
           </p>
 
-          {/* Content grid */}
-          <div className="grid grid-cols-1 lg:grid-cols-[1.1fr_0.9fr] gap-16 lg:gap-24 items-start">
+          {/* Content grid — left col only; image is absolute-positioned on the right */}
+          <div className="grid grid-cols-1 lg:grid-cols-[1fr] gap-16 lg:gap-24 items-start max-w-[52%]">
 
             {/* Left: list */}
             <div className="space-y-0">
@@ -135,39 +136,6 @@ export default function MissionBuilt() {
               ))}
             </div>
 
-            {/* Right: panel */}
-            <div className="mb-panel relative">
-              <div className="relative overflow-hidden border border-navy/[0.1] bg-navy p-10">
-                <div className="absolute -top-24 -right-24 w-56 h-56 bg-lime/[0.08] blur-3xl rounded-full pointer-events-none" />
-
-                <div className="mb-gear absolute top-8 right-8 opacity-[0.08] pointer-events-none">
-                  <svg viewBox="0 0 40 40" className="w-14 h-14" fill="none" stroke="#ceff00" strokeWidth="1">
-                    <circle cx="20" cy="20" r="6" />
-                    <path d="M20 4 L22 10 L26 8 L26 14 L32 12 L30 18 L36 20 L30 22 L32 28 L26 26 L26 32 L22 30 L20 36 L18 30 L14 32 L14 26 L8 28 L10 22 L4 20 L10 18 L8 12 L14 14 L14 8 L18 10 Z" />
-                  </svg>
-                </div>
-
-                <p className="mb-panel-item font-body text-[11px] uppercase tracking-[0.25em] text-lime/60 mb-6">
-                  Our Goal
-                </p>
-
-                <h3 className="mb-panel-item font-heading text-[clamp(1.4rem,2.2vw,2.2rem)] leading-[1.15] uppercase text-white mb-8">
-                  BUILD LONG-TERM RELATIONSHIPS WITH TRADERS
-                </h3>
-
-                <p className="mb-panel-item font-body text-white/50 text-sm leading-relaxed mb-10">
-                  Our goal is to build long-term relationships with traders who value performance, trust,
-                  and consistency.
-                </p>
-
-                <div className="mb-panel-item flex items-end gap-4">
-                  <span className="font-heading text-[5.5rem] leading-none text-lime/[0.1] select-none">∞</span>
-                  <span className="font-body text-[10px] uppercase tracking-[0.2em] text-white/25 mb-3">
-                    Continuous Improvement
-                  </span>
-                </div>
-              </div>
-            </div>
           </div>
         </div>
       </div>
