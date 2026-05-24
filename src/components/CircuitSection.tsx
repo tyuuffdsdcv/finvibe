@@ -185,7 +185,7 @@ export default function CircuitSection() {
       </div>
 
       {/* SVG Circuit */}
-      <div className="w-full px-3 md:px-6">
+      <div className="mx-4 md:mx-10 lg:mx-20 px-3 md:px-6 py-10 bg-navy rounded-2xl">
         <svg
           viewBox="0 0 1200 500"
           className="w-full max-w-[1200px] mx-auto overflow-visible"
@@ -242,7 +242,7 @@ export default function CircuitSection() {
               key={`glow-${id}`}
               id={`cglow-${id}`}
               d={d}
-              stroke="rgba(0,20,60,0.12)"
+              stroke="rgba(206,255,0,0.2)"
               strokeWidth="6"
               strokeLinecap="round"
               strokeLinejoin="round"
@@ -256,7 +256,7 @@ export default function CircuitSection() {
               key={`core-${id}`}
               id={`cpath-${id}`}
               d={d}
-              stroke="#001433"
+              stroke="#ceff00"
               strokeWidth="1.2"
               strokeLinecap="round"
               strokeLinejoin="round"
@@ -292,7 +292,7 @@ export default function CircuitSection() {
 
           {/* Chip body */}
           <rect x={490} y={180} width={220} height={140} rx={7}
-            fill="url(#chipBg)" stroke="rgba(206,255,0,0.35)" strokeWidth={1.5} />
+            fill="url(#chipBg)" stroke="rgba(206,255,0,0.6)" strokeWidth={1.5} />
 
           {/* Inner grid lines */}
           <line x1={490} y1={220} x2={710} y2={220} stroke="rgba(206,255,0,0.06)" strokeWidth={1} />
@@ -329,7 +329,7 @@ export default function CircuitSection() {
           {TRACES.map(({ id, label, lx, ly, side }) => (
             <text key={`lbl-${id}`} className="c-label" x={lx} y={ly}
               textAnchor={side === 'r' ? 'end' : 'start'}
-              fill="rgba(0,20,60,0.55)"
+              fill="rgba(255,255,255,0.7)"
               fontSize={9.5} letterSpacing={2.5} fontWeight="700"
               fontFamily="Syne, sans-serif">
               {label}
