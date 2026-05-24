@@ -57,6 +57,7 @@ export default function Pricing() {
 
       // 1. Label line + eyebrow
       tl.from('.pc-label', { opacity: 0, y: 16, duration: 0.3 }, 0)
+      tl.from('.pc-hero-img', { opacity: 0, scale: 0.85, y: 24, duration: 0.55 }, 0.15)
 
       // 2. Heading words sweep up
       tl.from('.pc-word', { yPercent: 110, stagger: 0.08, duration: 0.5 }, 0.2)
@@ -85,36 +86,47 @@ export default function Pricing() {
         <div className="w-full max-w-[1440px] mx-auto px-6 md:px-12 lg:px-24 py-16">
 
           {/* Header */}
-          <div className="mb-12">
-            <p className="pc-label font-body text-[11px] uppercase tracking-[0.3em] text-navy/50 mb-5">
-              Account Types
-            </p>
+          <div className="mb-12 flex items-end gap-8 justify-between">
+            <div className="flex-1">
+              <p className="pc-label font-body text-[11px] uppercase tracking-[0.3em] text-navy/50 mb-5">
+                Account Types
+              </p>
 
-            <div className="overflow-hidden mb-2">
-              {['Choose', 'Your', 'Account', 'Type'].map((w) => (
-                <div key={w} className="inline-block overflow-hidden mr-[0.25em] last:mr-0">
-                  <span className="block font-heading text-[clamp(2rem,4vw,4rem)] leading-[0.95] tracking-tight text-navy">
-                    {w}
-                  </span>
-                </div>
-              ))}
+              <div className="overflow-hidden mb-2">
+                {['Choose', 'Your', 'Account', 'Type'].map((w) => (
+                  <div key={w} className="inline-block overflow-hidden mr-[0.25em] last:mr-0">
+                    <span className="block font-heading text-[clamp(2rem,4vw,4rem)] leading-[0.95] tracking-tight text-navy">
+                      {w}
+                    </span>
+                  </div>
+                ))}
+              </div>
+              <div className="overflow-hidden mb-4">
+                {['the', 'Power', 'is', 'in', 'Your', 'Hands!'].map((w, i) => (
+                  <div key={`${w}-${i}`} className="inline-block overflow-hidden mr-[0.25em] last:mr-0">
+                    <span className="pc-word block font-heading text-[clamp(2rem,4vw,4rem)] leading-[0.95] tracking-tight text-navy/50">
+                      {w}
+                    </span>
+                  </div>
+                ))}
+              </div>
+
+              <div className="pc-divider origin-left w-full h-px bg-navy/[0.1] mb-4" />
+
+              <p className="pc-sub font-body text-navy/50 text-sm md:text-base max-w-xl">
+                From beginners to seasoned traders, we&apos;ve got you covered with account options
+                that offer exciting opportunities for financial growth.
+              </p>
             </div>
-            <div className="overflow-hidden mb-4">
-              {['the', 'Power', 'is', 'in', 'Your', 'Hands!'].map((w, i) => (
-                <div key={`${w}-${i}`} className="inline-block overflow-hidden mr-[0.25em] last:mr-0">
-                  <span className="pc-word block font-heading text-[clamp(2rem,4vw,4rem)] leading-[0.95] tracking-tight text-navy/50">
-                    {w}
-                  </span>
-                </div>
-              ))}
-            </div>
 
-            <div className="pc-divider origin-left w-full h-px bg-navy/[0.1] mb-4" />
-
-            <p className="pc-sub font-body text-navy/50 text-sm md:text-base max-w-xl">
-              From beginners to seasoned traders, we&apos;ve got you covered with account options
-              that offer exciting opportunities for financial growth.
-            </p>
+            {/* Brand logo accent */}
+            {/* eslint-disable-next-line @next/next/no-img-element */}
+            <img
+              src="/images/freepik__img1-made-of-metal-with-3d-round-rod-polished-silv__44197.png"
+              alt=""
+              aria-hidden="true"
+              className="pc-hero-img hidden lg:block w-[160px] xl:w-[200px] shrink-0 select-none drop-shadow-xl"
+            />
           </div>
 
           {/* Cards */}
