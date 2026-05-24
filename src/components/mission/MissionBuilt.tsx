@@ -52,8 +52,8 @@ export default function MissionBuilt() {
         )
       })
 
-      // 5. Right panel slides in
-      tl.from('.mb-panel', { x: 80, opacity: 0, duration: 0.5 }, 1.4)
+      // 5. Right image slides in with the heading
+      tl.from('.mb-panel', { x: 120, opacity: 0, duration: 0.6, ease: 'power2.out' }, 0.1)
 
     }, sectionRef)
 
