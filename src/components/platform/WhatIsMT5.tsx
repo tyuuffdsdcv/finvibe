@@ -48,6 +48,7 @@ export default function WhatIsMT5() {
                 src="/images/freepik__img1-made-of-metal-with-3d-round-rod-realistic-shi__44187.png"
                 alt="MetaTrader 5 Platform"
                 fill
+                sizes="(max-width: 1024px) 100vw, 560px"
                 className="object-contain"
                 priority
               />

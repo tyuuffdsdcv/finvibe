@@ -58,7 +58,6 @@ export default function PlatformHero() {
         transformOrigin: 'bottom',
       }, 0.75)
       tl.from('.ph-stat-card', { opacity: 0, y: 20, stagger: 0.12, duration: 0.7, ease: 'power3.out' }, 0.95)
-      tl.from('.ph-badge', { opacity: 0, y: -16, duration: 0.8, ease: 'power3.out' }, 0.1)
 
       gsap.to('.ph-bg-layer', {
         yPercent: 22,

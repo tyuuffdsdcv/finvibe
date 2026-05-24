@@ -91,8 +91,6 @@ export default function GetStarted() {
             duration: 1.4,
             ease: 'power1.inOut',
             opacity: 1,
-            onStart()    { gsap.set(spark, { opacity: 1 }) },
-            onComplete() { gsap.set(spark, { opacity: 0 }) },
           }
         )
       }
@@ -109,8 +107,6 @@ export default function GetStarted() {
             duration: 1.4,
             ease: 'power1.inOut',
             opacity: 1,
-            onStart()    { gsap.set(sparkV, { opacity: 1 }) },
-            onComplete() { gsap.set(sparkV, { opacity: 0 }) },
           }
         )
       }
