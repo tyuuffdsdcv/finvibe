@@ -96,7 +96,7 @@ export default function Hero() {
       <div className="absolute bottom-0 -left-20 w-[400px] h-[400px] rounded-full bg-lime/[0.03] blur-[80px] pointer-events-none z-[1]" />
 
       {/* ── Content ── */}
-      <div className="relative z-30 h-full flex flex-col items-center justify-center px-6 md:px-12 lg:px-24 text-center -translate-y-16">
+      <div className="relative z-30 h-full flex flex-col items-center justify-center px-6 md:px-12 lg:px-24 text-center -translate-y-16 lg:translate-y-4 2xl:-translate-y-16">
         {/* Headline words — each word is its own staggered item */}
         <div className="space-y-0">
           {HEADLINE.map((word, i) => (
