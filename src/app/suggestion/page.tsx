@@ -180,20 +180,11 @@ export default function SuggestionPage() {
               </svg>
             </motion.div>
 
-            {/* Body */}
-            <div style={{ marginTop: -6 }}>
-              <svg width="100" height="80" viewBox="0 0 100 80" fill="none">
-                <rect x="2" y="2" width="96" height="76" rx="14" fill="#000820" stroke="#ceff00" strokeWidth="3.5" />
-                <circle cx="50" cy="34" r="9" fill="#ceff00" />
-                <rect x="45" y="40" width="10" height="16" rx="3" fill="#ceff00" />
-              </svg>
-            </div>
-
-            {/* Key — flies in from bottom-right */}
+            {/* Key — zIndex 0 keeps it behind the lock body (zIndex 1) */}
             <motion.div
               style={{
                 position      : 'absolute',
-                top           : 38,
+                top           : 45,
                 left          : 10,
                 x             : keyX,
                 y             : keyY,
@@ -201,6 +192,7 @@ export default function SuggestionPage() {
                 scale         : keyScale,
                 opacity       : keyOpacity,
                 transformOrigin: '50% 50%',
+                zIndex        : 0,
               }}
             >
               <svg width="58" height="58" viewBox="0 0 58 58" fill="none">
@@ -211,6 +203,15 @@ export default function SuggestionPage() {
                 <line x1="43" y1="43" x2="50" y2="36" stroke="#ceff00" strokeWidth="3.5" strokeLinecap="round" />
               </svg>
             </motion.div>
+
+            {/* Body — zIndex 1 ensures it always paints above the key */}
+            <div style={{ marginTop: -6, position: 'relative', zIndex: 1 }}>
+              <svg width="100" height="80" viewBox="0 0 100 80" fill="none">
+                <rect x="2" y="2" width="96" height="76" rx="14" fill="#000820" stroke="#ceff00" strokeWidth="3.5" />
+                <circle cx="50" cy="34" r="9" fill="#ceff00" />
+                <rect x="45" y="40" width="10" height="16" rx="3" fill="#ceff00" />
+              </svg>
+            </div>
           </div>
 
           {/* Scroll hint */}
@@ -279,41 +280,7 @@ export default function SuggestionPage() {
             y             : contentY,
           }}
         >
-          {/* Badge */}
-          <div
-            style={{
-              display    : 'inline-flex',
-              alignItems : 'center',
-              gap        : 9,
-              border     : '1px solid rgba(206,255,0,0.22)',
-              borderRadius: 999,
-              padding    : '6px 22px',
-              background : 'rgba(206,255,0,0.04)',
-              marginBottom: 32,
-            }}
-          >
-            <span
-              style={{
-                width       : 7,
-                height      : 7,
-                borderRadius: '50%',
-                background  : '#ceff00',
-                display     : 'inline-block',
-                boxShadow   : '0 0 8px #ceff00',
-              }}
-            />
-            <span
-              style={{
-                fontFamily   : 'var(--font-syne)',
-                fontSize     : '0.62rem',
-                letterSpacing: '0.36em',
-                color        : '#ceff00',
-                textTransform: 'uppercase',
-              }}
-            >
-              Strategic Growth Unlocked
-            </span>
-          </div>
+          
 
           {/* Headline */}
           <h1
@@ -330,9 +297,7 @@ export default function SuggestionPage() {
               backgroundClip      : 'text',
             }}
           >
-            Unlock Strategic
-            <br />
-            Growth
+          Strategic Growth Unlocked
           </h1>
 
           {/* Sub-headline */}

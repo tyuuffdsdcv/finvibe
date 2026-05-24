@@ -204,6 +204,21 @@ export default function MT5Ecosystem() {
               {ea.num}
             </span>
 
+            {/* Bitcoin orbital illustration */}
+            <motion.div
+              animate={{ y: [0, -10, 0] }}
+              transition={{ duration: 4, repeat: Infinity, ease: 'easeInOut' }}
+              className="absolute right-8 top-1/2 -translate-y-1/2 w-[220px] h-[220px] lg:w-[300px] lg:h-[300px] pointer-events-none select-none opacity-80 group-hover:opacity-100 transition-opacity duration-500"
+            >
+              {/* Lime radial glow behind coin */}
+              <div className="absolute inset-0 rounded-full bg-lime/10 blur-3xl group-hover:bg-lime/20 transition-colors duration-700" />
+              <img
+                src="/images/Max_a_make_the_background___1_-removebg-preview.png"
+                alt=""
+                className="relative w-full h-full object-contain drop-shadow-[0_0_40px_rgba(190,255,0,0.25)] group-hover:drop-shadow-[0_0_60px_rgba(190,255,0,0.45)] transition-all duration-700"
+              />
+            </motion.div>
+
             <div className="relative z-10 h-full flex flex-col justify-between p-8 md:p-10 lg:p-12">
               <div className="flex items-start justify-between">
                 <span className={`font-body text-[10px] uppercase tracking-[0.2em] px-3 py-1 rounded-full ${ea.tagStyle}`}>
