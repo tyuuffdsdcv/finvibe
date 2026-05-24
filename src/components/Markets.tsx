@@ -57,6 +57,7 @@ const MARKETS = [
 export default function Markets() {
   const sectionRef = useRef<HTMLDivElement>(null)
   const trackRef = useRef<HTMLDivElement>(null)
+  const pinRef = useRef<HTMLDivElement>(null)
 
   useEffect(() => {
     const ctx = gsap.context(() => {
@@ -73,27 +74,28 @@ export default function Markets() {
         },
       })
 
-      // Horizontal scroll pin (desktop only)
-      if (window.innerWidth >= 1024 && trackRef.current) {
-        const cards = gsap.utils.toArray<HTMLElement>('.market-card', trackRef.current)
-        const cardWidth = 380
-        const gap = 24
-        const totalScroll = cards.length * (cardWidth + gap) - window.innerWidth + 200
+      // Horizontal scroll pin (lg desktop only)
+      // pinRef (cards container) is h-screen on desktop so the pinned element
+      // always fills the viewport exactly — no cutoff regardless of laptop height
+      if (window.innerWidth >= 1024 && trackRef.current && pinRef.current) {
+        const totalScroll = trackRef.current.scrollWidth - window.innerWidth
 
         gsap.to(trackRef.current, {
           x: -totalScroll,
           ease: 'none',
           scrollTrigger: {
-            trigger: sectionRef.current,
+            trigger: pinRef.current,
             start: 'top top',
-            end: () => `+=${totalScroll + 400}`,
+            end: () => `+=${totalScroll}`,
             pin: true,
             scrub: 1,
             anticipatePin: 1,
+            invalidateOnRefresh: true,
           },
         })
 
         // Cards stagger in
+        const cards = gsap.utils.toArray<HTMLElement>('.market-card', trackRef.current)
         gsap.from(cards, {
           opacity: 0,
           x: 60,
@@ -107,7 +109,7 @@ export default function Markets() {
           },
         })
       } else {
-        // Mobile: vertical stagger
+        // Mobile/tablet: native horizontal scroll (CSS handles it), just animate in
         gsap.from('.market-card', {
           opacity: 0,
           y: 50,
@@ -126,7 +128,7 @@ export default function Markets() {
   }, [])
 
   return (
-    <section ref={sectionRef} id="markets" className="relative bg-navy overflow-hidden">
+    <section ref={sectionRef} id="markets" className="relative bg-navy">
       {/* Section header */}
       <div className="markets-header max-w-[1440px] mx-auto px-6 md:px-12 lg:px-24 pt-24 md:pt-32 pb-16">
         <div className="flex flex-col md:flex-row md:items-end md:justify-between gap-6">
@@ -157,7 +159,12 @@ export default function Markets() {
       </div>
 
       {/* ── Horizontal scroll track ── */}
-      <div className="pb-24 md:pb-32">
+      {/* lg:h-screen makes the pinned element fill the viewport exactly so cards
+          are never clipped on laptop-height screens. lg:overflow-x-hidden clips
+          the GSAP translation; mobile uses overflow-x-auto for native swipe. */}
+      <div ref={pinRef} className="lg:h-screen lg:flex lg:items-center lg:overflow-x-hidden">
+        <div className="w-full pb-24 md:pb-32 lg:pb-0">
+        <div className="overflow-x-auto lg:overflow-x-visible snap-x snap-mandatory lg:snap-none [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
         <div
           ref={trackRef}
           className="markets-track flex gap-6 px-6 md:px-12 lg:px-24 will-change-transform"
@@ -168,7 +175,7 @@ export default function Markets() {
               key={m.id}
               whileHover={{ y: -8 }}
               transition={{ duration: 0.4, ease: [0.76, 0, 0.24, 1] }}
-              className="market-card group relative flex-shrink-0 w-[300px] md:w-[360px] h-[440px] overflow-hidden card-border bg-white/[0.02] cursor-pointer"
+              className="market-card snap-start group relative flex-shrink-0 w-[300px] md:w-[360px] h-[440px] overflow-hidden card-border bg-white/[0.02] cursor-pointer"
             >
               {/* Image */}
               <div className="absolute inset-0">
@@ -212,7 +219,7 @@ export default function Markets() {
           <motion.div
             whileHover={{ y: -8 }}
             transition={{ duration: 0.4 }}
-            className="market-card group relative flex-shrink-0 w-[300px] md:w-[360px] h-[440px] border border-lime/20 bg-lime/5 hover:bg-lime/10 transition-colors duration-500 cursor-pointer flex flex-col items-center justify-center p-8"
+            className="market-card snap-start group relative flex-shrink-0 w-[300px] md:w-[360px] h-[440px] border border-lime/20 bg-lime/5 hover:bg-lime/10 transition-colors duration-500 cursor-pointer flex flex-col items-center justify-center p-8"
           >
             <div className="w-16 h-16 rounded-full border border-lime/30 flex items-center justify-center mb-6 group-hover:border-lime/60 transition-all duration-300">
               <span className="text-lime text-2xl">→</span>
@@ -224,6 +231,8 @@ export default function Markets() {
               Stocks, commodities, metals, indices & more. One powerful platform.
             </p>
           </motion.div>
+        </div>
+        </div>
         </div>
       </div>
     </section>
