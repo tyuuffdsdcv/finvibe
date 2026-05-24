@@ -173,20 +173,25 @@ export function ParticleTextEffect({ words = DEFAULT_WORDS }: ParticleTextEffect
   const nextWord = (word: string, canvas: HTMLCanvasElement) => {
     // const ctx = canvas.getContext("2d")!
 
-    // Create off-screen canvas for text rendering
+    // Render text on a virtual canvas that is at least 1200px wide so the
+    // 100px font always produces enough pixels for the particle sampler,
+    // regardless of actual screen width. Particle positions are then mapped
+    // back to real canvas coordinates.
+    const virtualWidth = Math.max(canvas.width, 1200)
+    const virtualHeight = Math.round(virtualWidth * (canvas.height / canvas.width))
+
     const offscreenCanvas = document.createElement("canvas")
-    offscreenCanvas.width = canvas.width
-    offscreenCanvas.height = canvas.height
+    offscreenCanvas.width = virtualWidth
+    offscreenCanvas.height = virtualHeight
     const offscreenCtx = offscreenCanvas.getContext("2d")!
 
-    // Draw text
     offscreenCtx.fillStyle = "white"
     offscreenCtx.font = "bold 100px Arial"
     offscreenCtx.textAlign = "center"
     offscreenCtx.textBaseline = "middle"
-    offscreenCtx.fillText(word, canvas.width / 2, canvas.height / 2)
+    offscreenCtx.fillText(word, virtualWidth / 2, virtualHeight / 2)
 
-    const imageData = offscreenCtx.getImageData(0, 0, canvas.width, canvas.height)
+    const imageData = offscreenCtx.getImageData(0, 0, virtualWidth, virtualHeight)
     const pixels = imageData.data
 
     const newColor = { r: 206, g: 255, b: 0 }
@@ -194,7 +199,6 @@ export function ParticleTextEffect({ words = DEFAULT_WORDS }: ParticleTextEffect
     const particles = particlesRef.current
     let particleIndex = 0
 
-    // Collect coordinates
     const coordsIndexes: number[] = []
     for (let i = 0; i < pixels.length; i += pixelSteps * 4) {
       coordsIndexes.push(i)
@@ -211,8 +215,10 @@ export function ParticleTextEffect({ words = DEFAULT_WORDS }: ParticleTextEffect
       const alpha = pixels[pixelIndex + 3]
 
       if (alpha > 0) {
-        const x = (pixelIndex / 4) % canvas.width
-        const y = Math.floor(pixelIndex / 4 / canvas.width)
+        const virtualX = (pixelIndex / 4) % virtualWidth
+        const virtualY = Math.floor(pixelIndex / 4 / virtualWidth)
+        const x = (virtualX / virtualWidth) * canvas.width
+        const y = (virtualY / virtualHeight) * canvas.height
 
         let particle: Particle
 
@@ -345,10 +351,17 @@ export function ParticleTextEffect({ words = DEFAULT_WORDS }: ParticleTextEffect
       e.preventDefault()
     }
 
+    const handleResize = () => {
+      canvas.width = window.innerWidth
+      canvas.height = window.innerHeight
+      nextWord(words[0], canvas)
+    }
+
     canvas.addEventListener("mousedown", handleMouseDown)
     canvas.addEventListener("mouseup", handleMouseUp)
     canvas.addEventListener("mousemove", handleMouseMove)
     canvas.addEventListener("contextmenu", handleContextMenu)
+    window.addEventListener("resize", handleResize)
 
     return () => {
       if (animationRef.current) {
@@ -358,6 +371,7 @@ export function ParticleTextEffect({ words = DEFAULT_WORDS }: ParticleTextEffect
       canvas.removeEventListener("mouseup", handleMouseUp)
       canvas.removeEventListener("mousemove", handleMouseMove)
       canvas.removeEventListener("contextmenu", handleContextMenu)
+      window.removeEventListener("resize", handleResize)
     }
   }, [])
 
