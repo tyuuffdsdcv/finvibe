@@ -85,27 +85,27 @@ export default function RegisterSection() {
           >
             {/* Login card */}
             <div className="relative">
-              <div className="absolute -inset-px border border-white/[0.12]" />
-              <div className="relative bg-[#061324] p-8 md:p-10">
+              <div className="absolute -inset-px border border-white/[0.18]" />
+              <div className="relative bg-[#0f2645] p-8 md:p-10">
                 <h2 className="font-heading text-xl uppercase tracking-tight text-white mb-8">
                   Welcome! Please login
                 </h2>
 
                 <form onSubmit={handleLogin} className="space-y-5">
                   <div>
-                    <label className="block font-body text-[11px] uppercase tracking-widest text-white/70 mb-2">Email</label>
+                    <label className="block font-body text-[11px] uppercase tracking-widest text-white/85 mb-2">Email</label>
                     <input
                       type="email"
                       value={form.email}
                       onChange={e => setForm({ ...form, email: e.target.value })}
                       required
                       placeholder="your@email.com"
-                      className="w-full bg-transparent border border-white/[0.15] text-white font-body text-sm px-4 py-3 outline-none focus:border-lime transition-colors duration-300 placeholder:text-white/35"
+                      className="w-full bg-transparent border border-white/[0.3] text-white font-body text-sm px-4 py-3 outline-none focus:border-lime transition-colors duration-300 placeholder:text-white/50"
                     />
                   </div>
 
                   <div>
-                    <label className="block font-body text-[11px] uppercase tracking-widest text-white/70 mb-2">Password</label>
+                    <label className="block font-body text-[11px] uppercase tracking-widest text-white/85 mb-2">Password</label>
                     <div className="relative">
                       <input
                         type={showPass ? 'text' : 'password'}
@@ -113,7 +113,7 @@ export default function RegisterSection() {
                         onChange={e => setForm({ ...form, password: e.target.value })}
                         required
                         placeholder="••••••••"
-                        className="w-full bg-transparent border border-white/[0.15] text-white font-body text-sm px-4 py-3 pr-12 outline-none focus:border-lime transition-colors duration-300 placeholder:text-white/35"
+                        className="w-full bg-transparent border border-white/[0.3] text-white font-body text-sm px-4 py-3 pr-12 outline-none focus:border-lime transition-colors duration-300 placeholder:text-white/50"
                       />
                       <button
                         type="button"
@@ -157,8 +157,8 @@ export default function RegisterSection() {
 
             {/* Registration options */}
             <div className="relative">
-              <div className="absolute -inset-px border border-white/[0.12]" />
-              <div className="relative bg-[#061324] p-8">
+              <div className="absolute -inset-px border border-white/[0.18]" />
+              <div className="relative bg-[#0f2645] p-8">
                 <p className="font-body text-sm text-white/70 mb-6">
                   Not yet registered to{' '}
                   <span className="text-white">finvibescapital</span>?
