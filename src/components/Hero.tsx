@@ -60,20 +60,27 @@ const itemVariants = {
   }),
 }
 
+let loaderDone = false
+
 export default function Hero() {
   const lampControls = useAnimation()
   const contentControls = useAnimation()
 
   useEffect(() => {
+    const startAnimations = () => {
+      lampControls.start({ opacity: 1, width: '30rem', transition: { duration: 0.8, ease: 'easeInOut' } })
+      setTimeout(() => contentControls.start('visible'), 800)
+    }
+
+    if (loaderDone) {
+      startAnimations()
+      return
+    }
+
     const onLoaderExit = () => {
-      // Wait for loader's 800ms fade-out, then open the lamp over 800ms
-      setTimeout(() => {
-        lampControls.start({ opacity: 1, width: '30rem', transition: { duration: 0.8, ease: 'easeInOut' } })
-        // After lamp fully opens, drop the content in
-        setTimeout(() => {
-          contentControls.start('visible')
-        }, 800)
-      }, 800)
+      loaderDone = true
+      // Wait for loader's 800ms fade-out, then open the lamp
+      setTimeout(startAnimations, 800)
     }
 
     window.addEventListener('loader:exit', onLoaderExit)

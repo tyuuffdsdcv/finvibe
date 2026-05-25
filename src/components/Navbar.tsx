@@ -2,6 +2,7 @@
 import { useEffect, useState } from 'react'
 import { motion, AnimatePresence } from 'framer-motion'
 import Link from 'next/link'
+import { usePathname } from 'next/navigation'
 
 const NAV_LINKS = [
   { label: 'Home', href: '/' },
@@ -11,6 +12,8 @@ const NAV_LINKS = [
 ]
 
 export default function Navbar() {
+  const pathname = usePathname()
+  const homeHref = pathname === '/home2' ? '/home2' : '/'
   const [scrolled, setScrolled] = useState(false)
   const [hidden, setHidden] = useState(false)
   const [entered, setEntered] = useState(false)
@@ -47,16 +50,16 @@ export default function Navbar() {
       >
         <div className="max-w-[1440px] mx-auto px-6 md:px-12 lg:px-24 flex items-center justify-between">
           {/* Logo */}
-          <a href="/" className="flex items-center">
+          <Link href={homeHref} className="flex items-center">
             <img src="/logo/Logo _Acid Green-1.svg" alt="FinVibe" className="h-9 w-auto" />
-          </a>
+          </Link>
 
           {/* Desktop links */}
           <div className="hidden md:flex items-center gap-8">
             {NAV_LINKS.map((link) => (
               <Link
                 key={link.label}
-                href={link.href}
+                href={link.label === 'Home' ? homeHref : link.href}
                 className="hover-line font-body text-sm uppercase tracking-widest text-navy/60 hover:text-navy transition-colors duration-300"
               >
                 {link.label}
@@ -106,7 +109,7 @@ export default function Navbar() {
                 transition={{ delay: i * 0.08 }}
               >
                 <Link
-                  href={link.href}
+                  href={link.label === 'Home' ? homeHref : link.href}
                   className="font-heading text-4xl uppercase text-white hover:text-lime transition-colors duration-300"
                   onClick={() => setMenuOpen(false)}
                 >

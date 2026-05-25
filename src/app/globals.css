@@ -36,10 +36,10 @@ body {
 /* ── Custom cursor ───────────────────────────────── */
 @layer base {
   html, body, * {
-    cursor: url('/images/cursor-32.png') 0 0, auto !important;
+    cursor: url('/images/cursor-32.png') 16 16, auto !important;
   }
   canvas {
-    cursor: url('/images/cursor-32.png') 0 0, auto !important;
+    cursor: url('/images/cursor-32.png') 16 16, auto !important;
   }
 }
 

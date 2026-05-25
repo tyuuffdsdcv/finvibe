@@ -11,7 +11,10 @@ const Loader = () => {
   const [exiting, setExiting] = useState(false);
 
   useEffect(() => {
-    if (pathname === '/home2') return;
+    if (pathname === '/home2') {
+      setGone(true);
+      return;
+    }
     const MIN_DISPLAY_MS = 2_200;
     const startTime = Date.now();
 

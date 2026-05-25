@@ -14,8 +14,9 @@ import Footer from '@/components/Footer'
 
 export default function Home2() {
   return (
-    <LockGate>
+    <>
       <Navbar />
+      <LockGate>
       <main>
         <Hero />
         <About />
@@ -29,6 +30,7 @@ export default function Home2() {
         <RiskDisclaimer />
       </main>
       <Footer />
-    </LockGate>
+      </LockGate>
+    </>
   )
 }
