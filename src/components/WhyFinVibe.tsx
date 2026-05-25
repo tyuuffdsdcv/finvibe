@@ -126,7 +126,7 @@ export default function WhyFinVibe() {
 
   useEffect(() => {
     const ctx = gsap.context(() => {
-      // Heading words — play on enter, reverse on leave (matches About.tsx)
+      // Heading words - play on enter, reverse on leave (matches About.tsx)
       gsap.from('.why-heading-word', {
         yPercent: 110,
         stagger: 0.07,
@@ -139,7 +139,7 @@ export default function WhyFinVibe() {
         },
       });
 
-      // Subtitle — scrub in/out (matches About.tsx about-body pattern)
+      // Subtitle - scrub in/out (matches About.tsx about-body pattern)
       gsap.utils.toArray<HTMLElement>('.why-body').forEach((el) => {
         gsap.fromTo(
           el,
@@ -158,7 +158,7 @@ export default function WhyFinVibe() {
         );
       });
 
-      // Step cards — scrub in/out (matches About.tsx about-pillar pattern)
+      // Step cards - scrub in/out (matches About.tsx about-pillar pattern)
       gsap.utils.toArray<HTMLElement>('.why-step').forEach((card) => {
         gsap.fromTo(
           card,

@@ -10,7 +10,7 @@ import RealityCheck from '@/components/platform/RealityCheck'
 import RiskDisclaimer from '@/components/platform/RiskDisclaimer'
 
 export const metadata = {
-  title: 'MT5 Platform — FinVibe Capital',
+  title: 'MT5 Platform - FinVibe Capital',
   description:
     'Experience the next generation of trading with MetaTrader 5. Multi-asset platform, advanced charting, and algorithmic trading all in one powerful terminal.',
 }

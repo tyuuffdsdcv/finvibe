@@ -41,7 +41,7 @@ export default function WhatIsMT5() {
       <div className="max-w-[1440px] mx-auto px-6 md:px-12 lg:px-24">
         <div className="grid grid-cols-1 lg:grid-cols-2 gap-16 lg:gap-28 items-center">
 
-          {/* Left — image slides in from left on scroll */}
+          {/* Left - image slides in from left on scroll */}
           <div className="overflow-hidden">
             <div ref={imageRef} className="relative w-full aspect-square max-w-[560px] mx-auto lg:mx-0">
               <Image
@@ -55,7 +55,7 @@ export default function WhatIsMT5() {
             </div>
           </div>
 
-          {/* Right — static text content */}
+          {/* Right - static text content */}
           <div>
             <p className="font-body text-[11px] uppercase tracking-[0.3em] text-green-600 mb-6">
               The Platform
@@ -83,7 +83,7 @@ export default function WhatIsMT5() {
             <div className="mt-8 mb-8 w-16 h-0.5 bg-green-500" />
 
             <p className="font-body text-gray-600 text-base leading-relaxed mb-4">
-              MetaTrader 5 (MT5) is a multi-asset trading platform developed by MetaQuotes Software — the upgraded
+              MetaTrader 5 (MT5) is a multi-asset trading platform developed by MetaQuotes Software - the upgraded
               successor to MT4, designed for trading Forex, Stocks, Commodities, and Cryptocurrencies from a single
               interface.
             </p>

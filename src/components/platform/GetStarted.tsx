@@ -171,7 +171,7 @@ export default function GetStarted() {
         <div className="gs-steps relative flex flex-col md:flex-row items-center md:items-start justify-center gap-16 md:gap-0">
 
           {/*
-            Electrical track — desktop only.
+            Electrical track - desktop only.
             Spans from center of circle 1 to center of circle 3.
             Each step is flex-1 (33.33%), circle is centered → centers at 16.67%, 50%, 83.33%.
             We position the track from 16.67% to 83.33% at the circle center height.
@@ -194,7 +194,7 @@ export default function GetStarted() {
               }}
             />
 
-            {/* Glowing spark — animated by GSAP */}
+            {/* Glowing spark - animated by GSAP */}
             <div
               ref={sparkRef}
               className="absolute top-1/2 -translate-x-1/2 -translate-y-1/2 opacity-0"
@@ -210,7 +210,7 @@ export default function GetStarted() {
           </div>
 
           {/*
-            Electrical track — mobile only, vertical.
+            Electrical track - mobile only, vertical.
             Runs from center of circle 1 to center of circle 3.
             bottom offset = CIRCLE_PX/2 + approx description block height (~70 px).
           */}
@@ -233,7 +233,7 @@ export default function GetStarted() {
               }}
             />
 
-            {/* Glowing spark — animated by GSAP */}
+            {/* Glowing spark - animated by GSAP */}
             <div
               ref={sparkRefV}
               className="absolute left-1/2 -translate-x-1/2 -translate-y-1/2 opacity-0"

@@ -8,7 +8,7 @@ import { useEffect } from 'react';
 
 gsap.registerPlugin(ScrollTrigger);
 
-// Inline SVG logos — no external files needed
+// Inline SVG logos - no external files needed
 const LOGOS = [
   {
     id: 'mastercard',

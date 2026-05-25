@@ -51,7 +51,7 @@
     stroke="#1d4ed8" stroke-width="4" opacity="0.78"
     transform="rotate(28 250 238)"/>
 
-  <!-- orbiting coin — upper left (~84, 150) -->
+  <!-- orbiting coin - upper left (~84, 150) -->
   <g transform="translate(84,150)">
     <ellipse cx="0" cy="9" rx="20" ry="5.5" fill="#1e3a8a"/>
     <circle r="20" fill="url(#ind-sc)"/>
@@ -60,7 +60,7 @@
       fill="#cbd5e1" font-size="17" font-weight="700" font-family="sans-serif">$</text>
   </g>
 
-  <!-- orbiting coin — lower right (~416, 326) -->
+  <!-- orbiting coin - lower right (~416, 326) -->
   <g transform="translate(416,326)">
     <ellipse cx="0" cy="9" rx="20" ry="5.5" fill="#1e3a8a"/>
     <circle r="20" fill="url(#ind-sc)"/>

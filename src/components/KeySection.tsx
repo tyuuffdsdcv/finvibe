@@ -205,7 +205,7 @@ export default function KeySection() {
             style={{ borderStyle: 'dotted' }}
           />
 
-          {/* The image itself — masked to fade white edges */}
+          {/* The image itself - masked to fade white edges */}
           <div
             className="key-img-inner relative z-10 w-[340px] md:w-[440px] lg:w-[500px] xl:w-[560px]"
             style={{
@@ -218,7 +218,7 @@ export default function KeySection() {
             {/* eslint-disable-next-line @next/next/no-img-element */}
             <img
               src="/images/aa.png"
-              alt="FinVibe — The Key to Strategic Growth"
+              alt="FinVibe - The Key to Strategic Growth"
               className="w-full h-auto select-none pointer-events-none"
             />
           </div>

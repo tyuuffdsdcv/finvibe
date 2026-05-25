@@ -193,7 +193,7 @@ export default function CircuitSection() {
           xmlns="http://www.w3.org/2000/svg"
         >
           <defs>
-            {/* Laser bloom filter — wide soft halo */}
+            {/* Laser bloom filter - wide soft halo */}
             <filter id="laserBloom" x="-60%" y="-600%" width="220%" height="1300%">
               <feGaussianBlur stdDeviation="10" result="blur1" />
               <feGaussianBlur stdDeviation="4" result="blur2" in="SourceGraphic" />

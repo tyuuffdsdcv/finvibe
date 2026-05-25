@@ -45,7 +45,7 @@
     stroke="#9a3412" stroke-width="4" opacity="0.78"
     transform="rotate(28 250 238)"/>
 
-  <!-- orbiting coin — upper left -->
+  <!-- orbiting coin - upper left -->
   <g transform="translate(84,150)">
     <ellipse cx="0" cy="9" rx="20" ry="5.5" fill="#7c2d12"/>
     <circle r="20" fill="url(#tool-sc)"/>
@@ -56,7 +56,7 @@
     <circle cx="0" cy="-1" r="3" fill="#7c2d12"/>
   </g>
 
-  <!-- orbiting coin — lower right -->
+  <!-- orbiting coin - lower right -->
   <g transform="translate(416,326)">
     <ellipse cx="0" cy="9" rx="20" ry="5.5" fill="#7c2d12"/>
     <circle r="20" fill="url(#tool-sc)"/>

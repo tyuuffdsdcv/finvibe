@@ -7,7 +7,7 @@ import MissionValues from '@/components/mission/MissionValues'
 import RiskDisclaimer from '@/components/platform/RiskDisclaimer'
 
 export const metadata: Metadata = {
-  title: 'Mission & Values — FinVibe Capital',
+  title: 'Mission & Values - FinVibe Capital',
   description:
     'Our mission is to empower traders with the tools, speed, and confidence they need to succeed in fast-moving financial markets.',
 }

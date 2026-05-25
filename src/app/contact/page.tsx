@@ -5,7 +5,7 @@ import ContactSection from '@/components/contact/ContactSection'
 import RiskDisclaimer from '@/components/platform/RiskDisclaimer'
 
 export const metadata: Metadata = {
-  title: 'Contact Us — FinVibe Capital',
+  title: 'Contact Us - FinVibe Capital',
   description:
     'Get in touch with FinVibe Capital. Visit us at Rodney Court Building, Rodney Bay, Saint Lucia, or send us a message.',
 }

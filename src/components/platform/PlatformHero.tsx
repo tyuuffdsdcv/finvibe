@@ -129,7 +129,7 @@ export default function PlatformHero() {
               <div className="ph-divider origin-left mt-8 w-20 h-0.5 bg-lime" />
 
               <p className="ph-sub mt-6 text-white/60 font-body text-base md:text-lg leading-relaxed max-w-md">
-                Multi-asset platform, advanced charting, and algorithmic trading — all in one powerful terminal.
+                Multi-asset platform, advanced charting, and algorithmic trading - all in one powerful terminal.
               </p>
 
               <div className="mt-10 flex flex-wrap gap-4">
@@ -150,7 +150,7 @@ export default function PlatformHero() {
               </div>
             </div>
 
-            {/* Right — Terminal mockup */}
+            {/* Right - Terminal mockup */}
             <div className="ph-terminal hidden lg:flex flex-col relative">
               <div className="absolute -inset-6 bg-lime/[0.04] blur-3xl rounded-3xl pointer-events-none" />
 
@@ -193,7 +193,7 @@ export default function PlatformHero() {
                 {/* Candlestick chart */}
                 <div className="px-5 pt-4 pb-2">
                   <div className="flex items-center justify-between mb-2">
-                    <span className="font-body text-[9px] text-white/45 uppercase tracking-widest">Price Chart — H1</span>
+                    <span className="font-body text-[9px] text-white/45 uppercase tracking-widest">Price Chart - H1</span>
                     <span className="font-body text-[9px] text-lime/70 uppercase tracking-widest">21 TF</span>
                   </div>
                   <div className="flex items-end gap-[3px] h-20">
@@ -243,7 +243,7 @@ export default function PlatformHero() {
                 </div>
               </div>
 
-              {/* Floating cards — overlap the terminal card */}
+              {/* Floating cards - overlap the terminal card */}
               <motion.div
                 animate={{ y: [0, -8, 0] }}
                 transition={{ duration: 3.5, repeat: Infinity, ease: 'easeInOut' }}

@@ -11,7 +11,7 @@ export default function CTA() {
 
   useEffect(() => {
     const ctx = gsap.context(() => {
-      // Heading words — play on enter, reverse on leave
+      // Heading words - play on enter, reverse on leave
       gsap.from('.cta-word', {
         yPercent: 110,
         stagger: 0.07,
@@ -24,7 +24,7 @@ export default function CTA() {
         },
       })
 
-      // Sub + buttons — scrub in/out
+      // Sub + buttons - scrub in/out
       gsap.utils.toArray<HTMLElement>('.cta-sub, .cta-buttons').forEach((el) => {
         gsap.fromTo(
           el,

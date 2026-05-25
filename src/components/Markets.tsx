@@ -76,7 +76,7 @@ export default function Markets() {
 
       // Horizontal scroll pin (lg desktop only)
       // pinRef (cards container) is h-screen on desktop so the pinned element
-      // always fills the viewport exactly — no cutoff regardless of laptop height
+      // always fills the viewport exactly - no cutoff regardless of laptop height
       if (window.innerWidth >= 1024 && trackRef.current && pinRef.current) {
         const totalScroll = trackRef.current.scrollWidth - window.innerWidth
 

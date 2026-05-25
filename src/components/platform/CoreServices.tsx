@@ -80,7 +80,7 @@ export default function CoreServices() {
 
       // Horizontal scroll pin (lg desktop only)
       // pinRef is h-screen on desktop so the pinned element always fills the
-      // viewport exactly — no card cutoff on laptop-height screens.
+      // viewport exactly - no card cutoff on laptop-height screens.
       if (window.innerWidth >= 1024 && trackRef.current && pinRef.current) {
         const totalScroll = trackRef.current.scrollWidth - window.innerWidth
 
@@ -132,7 +132,7 @@ export default function CoreServices() {
 
   return (
     <section ref={sectionRef} id="core-services" className="relative bg-navy">
-      {/* Header — scrolls normally, not part of the pin */}
+      {/* Header - scrolls normally, not part of the pin */}
       <div className="cs-header max-w-[1440px] mx-auto px-6 md:px-12 lg:px-24 pt-24 md:pt-32 pb-16">
         <div className="flex flex-col md:flex-row md:items-end md:justify-between gap-6">
           <div>
@@ -165,7 +165,7 @@ export default function CoreServices() {
         />
       </div>
 
-      {/* Cards pin container — lg:h-screen fills the viewport exactly when pinned
+      {/* Cards pin container - lg:h-screen fills the viewport exactly when pinned
           so cards are never clipped on shorter laptop screens.
           lg:overflow-x-hidden clips the GSAP translation.
           Mobile uses overflow-x-auto on the inner wrapper for native swipe. */}

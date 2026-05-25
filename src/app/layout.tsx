@@ -19,7 +19,7 @@ const dm = DM_Sans({
 })
 
 export const metadata: Metadata = {
-  title: 'FinVibe — Unlock Strategic Growth',
+  title: 'FinVibe - Unlock Strategic Growth',
   description:
     'Not just a brokerage. A premium growth ecosystem built for modern investors who value strategy, insights, and results.',
 }

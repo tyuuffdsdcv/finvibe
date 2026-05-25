@@ -8,7 +8,7 @@ export default function MissionHero() {
   return (
     <section className="relative w-full h-screen min-h-[680px] overflow-hidden bg-navy flex items-center justify-center">
 
-      {/* MagicRings — full-section background, pointer events on so mouse follow works */}
+      {/* MagicRings - full-section background, pointer events on so mouse follow works */}
       <div className="absolute inset-0">
         <MagicRings
           color="#ceff00"

@@ -50,7 +50,7 @@
     stroke="#6b21a8" stroke-width="4" opacity="0.78"
     transform="rotate(28 250 238)"/>
 
-  <!-- orbiting coin — upper left -->
+  <!-- orbiting coin - upper left -->
   <g transform="translate(84,150)">
     <ellipse cx="0" cy="9" rx="20" ry="5.5" fill="#4a1d96"/>
     <circle r="20" fill="url(#sig-sc)"/>
@@ -60,7 +60,7 @@
     <path d="M -7,3 A 7,7 0 0,1 7,3" stroke="#e9d5ff" stroke-width="2.5" fill="none" stroke-linecap="round"/>
   </g>
 
-  <!-- orbiting coin — lower right -->
+  <!-- orbiting coin - lower right -->
   <g transform="translate(416,326)">
     <ellipse cx="0" cy="9" rx="20" ry="5.5" fill="#4a1d96"/>
     <circle r="20" fill="url(#sig-sc)"/>

@@ -91,7 +91,7 @@ export default function MT5Ecosystem() {
         scrollTrigger: { trigger: '.eco-header', start: 'top 82%' },
       })
 
-      // Each card scrubs in/out with scroll — same pattern as WhatIsMT5 image
+      // Each card scrubs in/out with scroll - same pattern as WhatIsMT5 image
       gsap.utils.toArray<HTMLElement>('.eco-card').forEach((card, i) => {
         gsap.fromTo(
           card,
@@ -198,7 +198,7 @@ export default function MT5Ecosystem() {
       <div className="eco-bento relative max-w-[1440px] mx-auto px-6 md:px-12 lg:px-24 pb-28 md:pb-40">
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4 md:gap-5">
 
-          {/* Large card — EA (col-span-2, row-span-2) */}
+          {/* Large card - EA (col-span-2, row-span-2) */}
           <motion.div
             whileHover={{ y: -6 }}
             transition={{ duration: 0.4, ease: [0.76, 0, 0.24, 1] }}
@@ -253,7 +253,7 @@ export default function MT5Ecosystem() {
             </div>
           </motion.div>
 
-          {/* Cards 02 & 03 — right column, rows 1-2 */}
+          {/* Cards 02 & 03 - right column, rows 1-2 */}
           {rest.slice(0, 2).map((p) => (
             <motion.div
               key={p.id}
@@ -302,7 +302,7 @@ export default function MT5Ecosystem() {
           ))}
 
           {/* Row 3: Card 04 + CTA side by side */}
-          {/* Scripts card — col-span-1 */}
+          {/* Scripts card - col-span-1 */}
           <motion.div
             whileHover={{ y: -6 }}
             transition={{ duration: 0.4, ease: [0.76, 0, 0.24, 1] }}
@@ -347,7 +347,7 @@ export default function MT5Ecosystem() {
             </div>
           </motion.div>
 
-          {/* CTA — col-span-2, same row as Scripts */}
+          {/* CTA - col-span-2, same row as Scripts */}
           <motion.div
             whileHover={{ scale: 1.015 }}
             transition={{ duration: 0.4, ease: [0.76, 0, 0.24, 1] }}

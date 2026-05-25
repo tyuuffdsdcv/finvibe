@@ -132,7 +132,7 @@ export default function WhyMT5() {
       {/* ── TIMELINE ───────────────────────────────────────────── */}
       <div className="wmt-timeline relative max-w-[1440px] mx-auto px-6 md:px-12 lg:px-24 pb-28 md:pb-40">
 
-        {/* Vertical progress spine — desktop only */}
+        {/* Vertical progress spine - desktop only */}
         <div className="absolute left-6 md:left-12 lg:left-24 top-0 bottom-0 w-px bg-white/[0.06] hidden lg:block">
           <div ref={spineRef} className="absolute top-0 left-0 w-full bg-lime" style={{ height: '100%', transform: 'scaleY(0)', transformOrigin: 'top' }} />
         </div>
@@ -147,11 +147,11 @@ export default function WhyMT5() {
 
               {isLeft ? (
                 <>
-                  {/* Card — left */}
+                  {/* Card - left */}
                   <div className="adv-card lg:pr-16 xl:pr-24">
                     <AdvCard a={a} />
                   </div>
-                  {/* Ghost number — right */}
+                  {/* Ghost number - right */}
                   <div className="adv-ghost hidden lg:flex items-center justify-end w-[260px] xl:w-[320px]">
                     <span className="font-heading text-[clamp(5rem,10vw,9rem)] leading-none text-white/[0.05] select-none tabular-nums">
                       {a.num}
@@ -160,13 +160,13 @@ export default function WhyMT5() {
                 </>
               ) : (
                 <>
-                  {/* Ghost number — left (only on very wide screens to keep layout clean) */}
+                  {/* Ghost number - left (only on very wide screens to keep layout clean) */}
                   <div className="adv-ghost hidden xl:flex items-center justify-start absolute left-16 top-1/2 -translate-y-1/2 pointer-events-none">
                     <span className="font-heading text-[clamp(5rem,8vw,8rem)] leading-none text-white/[0.04] select-none tabular-nums">
                       {a.num}
                     </span>
                   </div>
-                  {/* Card — fills full width, offset on xl */}
+                  {/* Card - fills full width, offset on xl */}
                   <div className="adv-card lg:col-span-2 xl:col-span-1 xl:col-start-1 xl:pl-64">
                     <AdvCard a={a} />
                   </div>

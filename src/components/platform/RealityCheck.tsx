@@ -11,7 +11,7 @@ const ITEMS = [
     num: '01',
 
     title: 'Reality Check',
-    desc: 'MT5 is just a platform — it does NOT make you money automatically',
+    desc: 'MT5 is just a platform - it does NOT make you money automatically',
     color: 'from-blue-400/20 to-blue-600/5',
     accent: '#60a5fa',
   },
@@ -74,7 +74,7 @@ export default function RealityCheck() {
         scrollTrigger: { trigger: '.rc-header', start: 'top 72%' },
       })
 
-      // Cards — alternating scrub: top-row from left, bottom-row from right
+      // Cards - alternating scrub: top-row from left, bottom-row from right
       gsap.utils.toArray<HTMLElement>('.rc-card').forEach((card, i) => {
         const fromLeft = i % 2 === 0
         gsap.fromTo(

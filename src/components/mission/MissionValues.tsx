@@ -104,7 +104,7 @@ export default function MissionValues() {
           scrollTrigger: { trigger: '.mv-divider', start: 'top 90%', end: 'top 65%', scrub: 1 } }
       )
 
-      // Cards — each animates in as it scrolls into view
+      // Cards - each animates in as it scrolls into view
       gsap.utils.toArray<HTMLElement>('.mv-card').forEach((card) => {
         gsap.fromTo(card,
           { y: 90, opacity: 0 },

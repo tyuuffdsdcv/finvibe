@@ -97,7 +97,7 @@ export default function Hero() {
 
       {/* ── Content ── */}
       <div className="relative z-30 h-full flex flex-col items-center justify-center px-6 md:px-12 lg:px-24 text-center -translate-y-16 lg:translate-y-4 2xl:-translate-y-16">
-        {/* Headline words — each word is its own staggered item */}
+        {/* Headline words - each word is its own staggered item */}
         <div className="space-y-0">
           {HEADLINE.map((word, i) => (
             <motion.div
@@ -135,7 +135,7 @@ export default function Hero() {
           variants={itemVariants}
           className="mt-6 text-white/50 text-base md:text-lg font-body leading-relaxed max-w-md"
         >
-          You deserve the best. Make your move — invest in a secure future today.
+          You deserve the best. Make your move - invest in a secure future today.
         </motion.p>
 
         <motion.div

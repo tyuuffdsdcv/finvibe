@@ -96,7 +96,7 @@ export default function SuggestionPage() {
   const contentY         = useTransform(p, [0.76, 0.92], [70, 0])
 
   return (
-    // Outer container — gives GSAP the scroll range; no height needed, pin spacer handles it
+    // Outer container - gives GSAP the scroll range; no height needed, pin spacer handles it
     <div ref={containerRef} style={{ background: '#000d38' }}>
 
       {/* GSAP pins this div to the viewport while user scrolls through 400vh */}
@@ -180,7 +180,7 @@ export default function SuggestionPage() {
               </svg>
             </motion.div>
 
-            {/* Key — zIndex 0 keeps it behind the lock body (zIndex 1) */}
+            {/* Key - zIndex 0 keeps it behind the lock body (zIndex 1) */}
             <motion.div
               style={{
                 position      : 'absolute',
@@ -204,7 +204,7 @@ export default function SuggestionPage() {
               </svg>
             </motion.div>
 
-            {/* Body — zIndex 1 ensures it always paints above the key */}
+            {/* Body - zIndex 1 ensures it always paints above the key */}
             <div style={{ marginTop: -6, position: 'relative', zIndex: 1 }}>
               <svg width="100" height="80" viewBox="0 0 100 80" fill="none">
                 <rect x="2" y="2" width="96" height="76" rx="14" fill="#000820" stroke="#ceff00" strokeWidth="3.5" />

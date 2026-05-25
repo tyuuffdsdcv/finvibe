@@ -86,7 +86,7 @@ export default function MissionBuilt() {
     <section ref={sectionRef} className="relative bg-white overflow-hidden py-24 lg:py-0 lg:min-h-screen lg:flex lg:items-center">
       <div className="absolute top-0 right-0 w-[600px] h-[600px] rounded-full bg-lime/[0.08] blur-[120px] pointer-events-none" />
 
-      {/* Desktop full-bleed right image — absolute, same as original */}
+      {/* Desktop full-bleed right image - absolute, same as original */}
       <div className="mb-panel hidden lg:block absolute top-0 right-0 w-[48%] h-full pointer-events-none">
         <Image
           src="/images/guys_.png"
@@ -117,10 +117,10 @@ export default function MissionBuilt() {
           <div className="mb-divider origin-left mt-6 w-full h-px bg-navy/[0.1]" />
         </div>
 
-        {/* Content — constrained to left half on desktop */}
+        {/* Content - constrained to left half on desktop */}
         <div className="lg:max-w-[52%]">
           <p className="mb-intro font-body text-navy/55 text-base leading-relaxed mb-12">
-            At our core, we believe that trading should be accessible, fair, and efficient for everyone —
+            At our core, we believe that trading should be accessible, fair, and efficient for everyone -
             from beginners to experienced professionals.
           </p>
 

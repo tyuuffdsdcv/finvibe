@@ -5,7 +5,7 @@ import RegisterSection from '@/components/register/RegisterSection'
 import RiskDisclaimer from '@/components/platform/RiskDisclaimer'
 
 export const metadata: Metadata = {
-  title: 'Register — FinVibe Capital',
+  title: 'Register - FinVibe Capital',
   description:
     'Login or open a real or demo trading account with FinVibe Capital.',
 }

@@ -128,7 +128,7 @@ body {
 }
 .hover-line:hover::after { width: 100%; }
 
-/* ── Hyperspeed mask — vertical-only on mobile, 4-way on lg ─ */
+/* ── Hyperspeed mask - vertical-only on mobile, 4-way on lg ─ */
 .hyperspeed-mask {
   mask-image:
     linear-gradient(to top,    black 70%, transparent 100%),

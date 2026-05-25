@@ -54,11 +54,11 @@ export default function DebugCSS() {
     Object.entries(utilities).forEach(([k, v]) =>
       console.log(`%c${k}%c → ${v}`, 'color:#7c7c7c', v.includes('❌') ? 'color:red' : 'color:white')
     )
-    console.log(allUtilsOk ? '%c✅ Tailwind generating classes' : '%c❌ Tailwind NOT generating classes — check @source in globals.css', 'color:' + (allUtilsOk ? 'lime' : 'red'))
+    console.log(allUtilsOk ? '%c✅ Tailwind generating classes' : '%c❌ Tailwind NOT generating classes - check @source in globals.css', 'color:' + (allUtilsOk ? 'lime' : 'red'))
     console.groupEnd()
 
     if (!allVarsOk || !allUtilsOk) {
-      console.warn('[DebugCSS] Issues detected — see groups above')
+      console.warn('[DebugCSS] Issues detected - see groups above')
     }
   }, [])
 
