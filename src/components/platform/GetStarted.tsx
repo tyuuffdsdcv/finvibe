@@ -3,6 +3,7 @@ import { useEffect, useRef } from 'react'
 import { motion } from 'framer-motion'
 import gsap from 'gsap'
 import { ScrollTrigger } from 'gsap/ScrollTrigger'
+import Grainient from './Grainient'
 
 gsap.registerPlugin(ScrollTrigger)
 
@@ -116,7 +117,35 @@ export default function GetStarted() {
   }, [])
 
   return (
-    <section ref={sectionRef} id="get-started" className="relative bg-white py-28 md:py-40 overflow-hidden">
+    <section ref={sectionRef} id="get-started" className="relative py-28 md:py-40 overflow-hidden">
+
+      {/* Grainient background */}
+      <div className="absolute inset-0 z-0">
+        <Grainient
+          color1="#FF9FFC"
+          color2="#5227FF"
+          color3="#B497CF"
+          timeSpeed={0.25}
+          colorBalance={0}
+          warpStrength={1}
+          warpFrequency={5}
+          warpSpeed={2}
+          warpAmplitude={50}
+          blendAngle={0}
+          blendSoftness={0.05}
+          rotationAmount={500}
+          noiseScale={2}
+          grainAmount={0.1}
+          grainScale={2}
+          grainAnimated={false}
+          contrast={1.5}
+          gamma={1}
+          saturation={1}
+          centerX={0}
+          centerY={0}
+          zoom={0.9}
+        />
+      </div>
 
       <div className="relative z-10 max-w-[1440px] mx-auto px-6 md:px-12 lg:px-24">
 
