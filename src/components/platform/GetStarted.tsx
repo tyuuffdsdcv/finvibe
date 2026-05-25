@@ -3,7 +3,6 @@ import { useEffect, useRef } from 'react'
 import { motion } from 'framer-motion'
 import gsap from 'gsap'
 import { ScrollTrigger } from 'gsap/ScrollTrigger'
-import Galaxy from './Galaxy'
 
 gsap.registerPlugin(ScrollTrigger)
 
@@ -118,26 +117,6 @@ export default function GetStarted() {
 
   return (
     <section ref={sectionRef} id="get-started" className="relative bg-white py-28 md:py-40 overflow-hidden">
-
-      {/* Galaxy background */}
-      <div className="absolute inset-0 z-0">
-        <div className="absolute inset-0 bg-white/70 z-10 pointer-events-none" />
-        <Galaxy
-          mouseRepulsion
-          mouseInteraction
-          density={1}
-          glowIntensity={0.3}
-          saturation={0}
-          hueShift={140}
-          twinkleIntensity={0.3}
-          rotationSpeed={0.1}
-          repulsionStrength={2}
-          autoCenterRepulsion={0}
-          starSpeed={0.5}
-          speed={1}
-          transparent={true}
-        />
-      </div>
 
       <div className="relative z-10 max-w-[1440px] mx-auto px-6 md:px-12 lg:px-24">
 
