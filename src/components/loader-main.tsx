@@ -1,14 +1,17 @@
 'use client'
 import React, { useEffect, useState } from 'react';
+import { usePathname } from 'next/navigation';
 import { ParticleTextEffect } from './new-hero';
 
 const LOADER_WORDS = ["YOUR TRADES MATTER"];
 
 const Loader = () => {
+  const pathname = usePathname();
   const [gone, setGone] = useState(false);
   const [exiting, setExiting] = useState(false);
 
   useEffect(() => {
+    if (pathname === '/home2') return;
     const MIN_DISPLAY_MS = 2_200;
     const startTime = Date.now();
 
@@ -30,6 +33,7 @@ const Loader = () => {
     return () => window.removeEventListener('load', startExit);
   }, []);
 
+  if (pathname === '/home2') return null;
   if (gone) return null;
 
   return (
