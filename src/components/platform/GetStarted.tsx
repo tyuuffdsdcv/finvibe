@@ -124,26 +124,26 @@ export default function GetStarted() {
         <Grainient
           color1="#ffffff"
           color2="#ceff00"
-          color3="#eef0f8"
-          timeSpeed={0.18}
-          colorBalance={0.3}
-          warpStrength={0.6}
-          warpFrequency={4}
-          warpSpeed={1.5}
-          warpAmplitude={70}
-          blendAngle={15}
-          blendSoftness={0.12}
-          rotationAmount={300}
-          noiseScale={1.8}
-          grainAmount={0.055}
-          grainScale={2.5}
+          color3="#9ecc00"
+          timeSpeed={0.1}
+          colorBalance={0.5}
+          warpStrength={0.3}
+          warpFrequency={2}
+          warpSpeed={1.0}
+          warpAmplitude={40}
+          blendAngle={90}
+          blendSoftness={0.15}
+          rotationAmount={0}
+          noiseScale={1.2}
+          grainAmount={0.04}
+          grainScale={3}
           grainAnimated={false}
-          contrast={1.15}
-          gamma={1.1}
-          saturation={0.45}
+          contrast={1.1}
+          gamma={1.05}
+          saturation={0.6}
           centerX={0}
-          centerY={0}
-          zoom={1.0}
+          centerY={0.6}
+          zoom={1.2}
         />
       </div>
 
