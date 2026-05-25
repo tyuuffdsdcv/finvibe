@@ -33,6 +33,11 @@ body {
   overflow-x: hidden;
 }
 
+/* ── Custom cursor ───────────────────────────────── */
+*, *::before, *::after {
+  cursor: url('/images/cursor-32.png') 0 0, auto !important;
+}
+
 ::selection { background: #ceff00; color: #000d38; }
 
 ::-webkit-scrollbar { width: 3px; }
