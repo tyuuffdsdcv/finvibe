@@ -1,5 +1,6 @@
+import LockGate from '@/components/LockGate'
 import Navbar from '@/components/Navbar'
-import Hero from '@/components/Hero'
+import Hero from '@/components/old-hero'
 import About from '@/components/About'
 import Markets from '@/components/Markets'
 import Pricing from '@/components/Pricing'
@@ -15,19 +16,21 @@ export default function Home() {
   return (
     <>
       <Navbar />
-      <main>
-        <Hero />
-        <About />
-        <Markets />
-        <Pricing />
-        <KeySection />
-        <CircuitSection />
-        <WhyFinVibe />
-        <Partners />
-        <CTA />
-        <RiskDisclaimer />
-      </main>
-      <Footer />
+      <LockGate>
+        <main>
+          <Hero />
+          <About />
+          <Markets />
+          <Pricing />
+          <KeySection />
+          <CircuitSection />
+          <WhyFinVibe />
+          <Partners />
+          <CTA />
+          <RiskDisclaimer />
+        </main>
+        <Footer />
+      </LockGate>
     </>
   )
 }
