@@ -284,24 +284,26 @@ export default function Pricing() {
 
               {/* CTAs */}
               <div className="pc-row mt-auto flex flex-col gap-2.5">
-                <button
-                  className={`w-full py-3 font-heading text-xs uppercase tracking-widest transition-all duration-300 ${
+                <a
+                  href="/register"
+                  className={`w-full py-3 font-heading text-xs uppercase tracking-widest transition-all duration-300 text-center ${
                     plan.highlighted
                       ? 'bg-lime text-navy hover:bg-lime/90'
                       : 'border border-white/20 text-white hover:bg-white hover:text-navy'
                   }`}
                 >
                   Get Started
-                </button>
-                <button
-                  className={`w-full py-3 font-heading text-xs uppercase tracking-widest transition-all duration-300 ${
+                </a>
+                <a
+                  href="/contact"
+                  className={`w-full py-3 font-heading text-xs uppercase tracking-widest transition-all duration-300 text-center ${
                     plan.highlighted
                       ? 'border border-white/20 text-white hover:bg-white/10'
                       : 'border border-white/10 text-white/50 hover:text-white hover:border-white/30'
                   }`}
                 >
                   Contact Now
-                </button>
+                </a>
               </div>
             </div>
           ))}

@@ -4,19 +4,44 @@ import Link from 'next/link'
 const NAV_COLS = [
   {
     title: 'Markets',
-    links: ['Forex', 'Shares', 'Indices', 'Commodities', 'Metals'],
+    links: [
+      { label: 'Forex',        href: '/platform' },
+      { label: 'Shares',       href: '/platform' },
+      { label: 'Indices',      href: '/platform' },
+      { label: 'Commodities',  href: '/platform' },
+      { label: 'Metals',       href: '/platform' },
+    ],
   },
   {
     title: 'Platform',
-    links: ['MetaTrader 5', 'WebTrader', 'Mobile App', 'Copy Trading', 'API Access'],
+    links: [
+      { label: 'MetaTrader 5', href: '/platform' },
+      { label: 'WebTrader',    href: '/platform' },
+      { label: 'Mobile App',   href: '/platform' },
+      { label: 'Copy Trading', href: '/platform' },
+      { label: 'API Access',   href: '/platform' },
+    ],
   },
   {
     title: 'Company',
-    links: ['About Us', 'Mission & Vision', 'Why FinVibe', 'Careers', 'Press', 'Legal'],
+    links: [
+      { label: 'About Us',        href: '/mission' },
+      { label: 'Mission & Vision',href: '/mission' },
+      { label: 'Why FinVibe',     href: '/#why' },
+      { label: 'Careers',         href: '#' },
+      { label: 'Press',           href: '#' },
+      { label: 'Legal',           href: '#' },
+    ],
   },
   {
     title: 'Support',
-    links: ['Help Center', 'Contact Us', 'Live Chat', 'Education', 'Blog'],
+    links: [
+      { label: 'Help Center', href: '/contact' },
+      { label: 'Contact Us',  href: '/contact' },
+      { label: 'Live Chat',   href: '/contact' },
+      { label: 'Education',   href: '#' },
+      { label: 'Blog',        href: '#' },
+    ],
   },
 ]
 
@@ -37,7 +62,7 @@ export default function Footer() {
 
           {/* Brand col */}
           <div className="col-span-2">
-            <a href="#" className="flex items-center mb-5">
+            <a href="/" className="flex items-center mb-5">
               <img src="/logo/Logo _Acid Green-1.svg" alt="FinVibe" className="h-9 w-auto" />
             </a>
             <p className="font-body text-sm text-black/40 leading-relaxed mb-6 max-w-xs">
@@ -64,12 +89,12 @@ export default function Footer() {
               </h4>
               <ul className="space-y-3">
                 {col.links.map((link) => (
-                  <li key={link}>
+                  <li key={link.label}>
                     <a
-                      href="#"
+                      href={link.href}
                       className="font-body text-sm text-black/35 hover:text-navy transition-colors duration-300"
                     >
-                      {link}
+                      {link.label}
                     </a>
                   </li>
                 ))}

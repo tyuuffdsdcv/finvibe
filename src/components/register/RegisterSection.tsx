@@ -165,14 +165,14 @@ export default function RegisterSection() {
                 </p>
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                   <a
-                    href="#"
+                    href="/register"
                     className="group flex items-center justify-center gap-2 bg-navy text-white font-heading text-[11px] uppercase tracking-widest px-6 py-4 hover:bg-navy/80 transition-all duration-300"
                   >
                     Open Real Account
                     <span className="transform group-hover:translate-x-1 transition-transform duration-300">→</span>
                   </a>
                   <a
-                    href="#"
+                    href="/register"
                     className="group flex items-center justify-center gap-2 border border-white/30 text-white/70 font-heading text-[11px] uppercase tracking-widest px-6 py-4 hover:border-white hover:text-white transition-all duration-300"
                   >
                     Open Demo Account

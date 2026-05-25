@@ -139,7 +139,7 @@ export default function CTA() {
 
         <div className="cta-buttons flex flex-wrap gap-4 mb-24">
           <motion.a
-            href="#"
+            href="/register"
             whileHover={{ scale: 1.02 }}
             whileTap={{ scale: 0.98 }}
             className="group flex items-center gap-3 bg-lime text-navy font-heading text-[11px] uppercase tracking-[0.2em] px-10 py-5 hover:bg-white transition-colors duration-300 text-lg"
@@ -148,7 +148,7 @@ export default function CTA() {
             <span className="transform group-hover:translate-x-1 transition-transform duration-300">→</span>
           </motion.a>
           <motion.a
-            href="#"
+            href="/platform"
             whileHover={{ scale: 1.02 }}
             whileTap={{ scale: 0.98 }}
             className="group flex items-center gap-3 border border-white/20 text-white font-heading text-[11px] uppercase tracking-[0.2em] px-10 py-5 hover:border-lime/40 hover:text-lime transition-all duration-300"

@@ -153,14 +153,14 @@ export default function Hero() {
           className="mt-10 flex flex-wrap justify-center gap-4"
         >
           <a
-            href="#contact"
+            href="/contact"
             className="group flex items-center gap-3 bg-lime text-navy font-heading text-[11px] uppercase tracking-[0.2em] px-8 py-4 hover:bg-white transition-colors duration-300"
           >
             Contact Now
             <span className="transform group-hover:translate-x-1 transition-transform duration-300">→</span>
           </a>
           <a
-            href="#register"
+            href="/register"
             className="group flex items-center gap-3 border border-white/40 text-white font-heading text-[11px] uppercase tracking-[0.2em] px-8 py-4 hover:border-lime/60 hover:text-lime transition-all duration-300"
           >
             Register

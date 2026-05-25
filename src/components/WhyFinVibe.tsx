@@ -247,7 +247,7 @@ export default function WhyFinVibe() {
       {/* ── CTA ── */}
       <div className="why-body relative z-10 max-w-[1440px] mx-auto px-6 md:px-12 lg:px-24 mt-16 flex justify-center">
         <motion.a
-          href="#contact"
+          href="/register"
           whileHover={{ scale: 1.04 }}
           transition={{ duration: 0.25 }}
           className="inline-flex items-center gap-3 bg-lime text-navy font-heading text-[13px] uppercase tracking-widest px-8 py-4 hover:bg-lime/90 transition-colors duration-300"

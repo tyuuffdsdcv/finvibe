@@ -175,7 +175,7 @@ export default function KeySection() {
           {/* CTA */}
           <div className="key-body">
             <motion.a
-              href="#mt5"
+              href="/platform"
               whileHover={{ x: 6 }}
               transition={{ duration: 0.3 }}
               className="inline-flex items-center gap-3 border border-lime/40 text-lime font-heading text-[11px] uppercase tracking-widest px-6 py-3 hover:bg-lime hover:text-navy transition-colors duration-300"
