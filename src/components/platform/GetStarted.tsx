@@ -122,28 +122,28 @@ export default function GetStarted() {
       {/* Grainient background */}
       <div className="absolute inset-0 z-0">
         <Grainient
-          color1="#FF9FFC"
-          color2="#5227FF"
-          color3="#B497CF"
-          timeSpeed={0.25}
-          colorBalance={0}
-          warpStrength={1}
-          warpFrequency={5}
-          warpSpeed={2}
-          warpAmplitude={50}
-          blendAngle={0}
-          blendSoftness={0.05}
-          rotationAmount={500}
-          noiseScale={2}
-          grainAmount={0.1}
-          grainScale={2}
+          color1="#ffffff"
+          color2="#ceff00"
+          color3="#eef0f8"
+          timeSpeed={0.18}
+          colorBalance={0.3}
+          warpStrength={0.6}
+          warpFrequency={4}
+          warpSpeed={1.5}
+          warpAmplitude={70}
+          blendAngle={15}
+          blendSoftness={0.12}
+          rotationAmount={300}
+          noiseScale={1.8}
+          grainAmount={0.055}
+          grainScale={2.5}
           grainAnimated={false}
-          contrast={1.5}
-          gamma={1}
-          saturation={1}
+          contrast={1.15}
+          gamma={1.1}
+          saturation={0.45}
           centerX={0}
           centerY={0}
-          zoom={0.9}
+          zoom={1.0}
         />
       </div>
 
@@ -151,7 +151,7 @@ export default function GetStarted() {
 
         {/* Header */}
         <div className="gs-header text-center mb-16 md:mb-24">
-          <p className="font-body text-[11px] uppercase tracking-[0.3em] text-navy/50 mb-6">Quick Start</p>
+          <p className="font-body text-[11px] uppercase tracking-[0.3em] text-navy/70 mb-6">Quick Start</p>
           <div>
             {['START TRADING', 'IN 3 STEPS'].map(line => (
               <div key={line} className="overflow-hidden">
@@ -190,7 +190,7 @@ export default function GetStarted() {
             <div
               className="absolute inset-0"
               style={{
-                backgroundImage: 'repeating-linear-gradient(90deg, rgba(0,13,56,0.2) 0px, rgba(0,13,56,0.2) 5px, transparent 5px, transparent 10px)',
+                backgroundImage: 'repeating-linear-gradient(90deg, rgba(0,13,56,0.35) 0px, rgba(0,13,56,0.35) 5px, transparent 5px, transparent 10px)',
               }}
             />
 
@@ -229,7 +229,7 @@ export default function GetStarted() {
             <div
               className="absolute inset-0"
               style={{
-                backgroundImage: 'repeating-linear-gradient(180deg, rgba(0,13,56,0.2) 0px, rgba(0,13,56,0.2) 5px, transparent 5px, transparent 10px)',
+                backgroundImage: 'repeating-linear-gradient(180deg, rgba(0,13,56,0.35) 0px, rgba(0,13,56,0.35) 5px, transparent 5px, transparent 10px)',
               }}
             />
 
@@ -255,11 +255,11 @@ export default function GetStarted() {
               <motion.div
                 whileHover={{ y: -6 }}
                 transition={{ duration: 0.35, ease: [0.76, 0, 0.24, 1] }}
-                className="group relative w-52 h-52 rounded-full border border-navy/20 bg-white flex flex-col items-center justify-center shadow-sm hover:border-navy/50 hover:shadow-md transition-all duration-300"
+                className="group relative w-52 h-52 rounded-full border border-navy/30 bg-white/95 flex flex-col items-center justify-center shadow-lg hover:border-navy/60 hover:shadow-xl transition-all duration-300"
               >
                 {/* Spinning dashed ring */}
                 <div
-                  className="absolute inset-[-10px] rounded-full border border-dashed border-navy/15 animate-spin-slow pointer-events-none"
+                  className="absolute inset-[-10px] rounded-full border border-dashed border-navy/25 animate-spin-slow pointer-events-none"
                   style={{ animationDuration: `${9 + i * 3}s` }}
                 />
                 <span className="mb-3"><step.Icon /></span>
@@ -269,7 +269,7 @@ export default function GetStarted() {
               </motion.div>
 
               {/* Description */}
-              <p className="font-body text-sm font-bold text-black leading-relaxed mt-6 max-w-[160px] relative z-10 px-2">{step.desc}</p>
+              <p className="font-body text-sm font-bold text-navy leading-relaxed mt-6 max-w-[160px] relative z-10 px-2">{step.desc}</p>
             </div>
           ))}
         </div>
