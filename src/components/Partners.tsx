@@ -26,7 +26,7 @@ const LOGOS = [
     label: 'Visa',
     svg: (
       <svg viewBox="0 0 80 28" fill="none" xmlns="http://www.w3.org/2000/svg" className="h-5 md:h-8 w-auto">
-        <text x="0" y="24" fontFamily="Arial, sans-serif" fontWeight="800" fontSize="30" fill="#1A1F71" letterSpacing="-1">VISA</text>
+        <text x="0" y="24" fontFamily="Arial, sans-serif" fontWeight="800" fontSize="30" fill="white" letterSpacing="-1">VISA</text>
       </svg>
     ),
   },
@@ -105,27 +105,27 @@ export default function Partners() {
   }, []);
 
   return (
-    <section ref={sectionRef} id="partners" className="relative bg-white overflow-hidden py-24 md:py-32">
+    <section ref={sectionRef} id="partners" className="relative bg-navy overflow-hidden py-24 md:py-32">
       {/* Subtle dot texture */}
       <div className="absolute inset-0 bg-dot opacity-10 pointer-events-none" />
 
       {/* ── Header ── */}
       <div className="partners-header max-w-[1440px] mx-auto px-6 md:px-12 lg:px-24 mb-16 text-center">
-        <p className="partners-body font-body text-[11px] uppercase tracking-[0.3em] text-navy/70 mb-6">
+        <p className="partners-body font-body text-[11px] uppercase tracking-[0.3em] text-white/70 mb-6">
           Ecosystem
         </p>
 
         <div className="overflow-hidden mb-6">
           {['Our Trusted Partners'].map((w) => (
             <div key={w} className="inline-block clip-line overflow-hidden">
-              <span className="partners-heading-word block font-heading text-[clamp(2.2rem,5vw,5rem)] leading-[0.95] tracking-tight uppercase text-navy">
+              <span className="partners-heading-word block font-heading text-[clamp(2.2rem,5vw,5rem)] leading-[0.95] tracking-tight uppercase text-white">
                 {w}
               </span>
             </div>
           ))}
         </div>
 
-        <p className="partners-body font-body text-navy/50 text-base leading-relaxed max-w-xl mx-auto">
+        <p className="partners-body font-body text-white/50 text-base leading-relaxed max-w-xl mx-auto">
           Our expanding network of partners reflects the trust, innovation, and value we deliver every single day.
         </p>
 
@@ -134,16 +134,16 @@ export default function Partners() {
           whileInView={{ scaleX: 1 }}
           transition={{ duration: 1 }}
           viewport={{ once: true }}
-          className="origin-left mt-10 w-full h-px bg-navy/[0.06]"
+          className="origin-left mt-10 w-full h-px bg-white/[0.06]"
         />
       </div>
 
       {/* ── Marquee ── */}
       <div className="partners-body relative w-full overflow-hidden">
         {/* Left fade */}
-        <div className="absolute left-0 top-0 bottom-0 w-16 md:w-64 z-10 bg-gradient-to-r from-white via-white/80 to-transparent pointer-events-none" />
+        <div className="absolute left-0 top-0 bottom-0 w-16 md:w-64 z-10 bg-gradient-to-r from-navy via-navy/80 to-transparent pointer-events-none" />
         {/* Right fade */}
-        <div className="absolute right-0 top-0 bottom-0 w-16 md:w-64 z-10 bg-gradient-to-l from-white via-white/80 to-transparent pointer-events-none" />
+        <div className="absolute right-0 top-0 bottom-0 w-16 md:w-64 z-10 bg-gradient-to-l from-navy via-navy/80 to-transparent pointer-events-none" />
 
         <motion.div
           className="flex items-center gap-8 md:gap-16 w-max"

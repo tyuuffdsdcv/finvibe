@@ -85,27 +85,27 @@ export default function RegisterSection() {
           >
             {/* Login card */}
             <div className="relative">
-              <div className="absolute -inset-px border border-navy/[0.12]" />
-              <div className="relative bg-white p-8 md:p-10">
-                <h2 className="font-heading text-xl uppercase tracking-tight text-navy mb-8">
+              <div className="absolute -inset-px border border-white/[0.12]" />
+              <div className="relative bg-[#061324] p-8 md:p-10">
+                <h2 className="font-heading text-xl uppercase tracking-tight text-white mb-8">
                   Welcome! Please login
                 </h2>
 
                 <form onSubmit={handleLogin} className="space-y-5">
                   <div>
-                    <label className="block font-body text-[11px] uppercase tracking-widest text-navy/70 mb-2">Email</label>
+                    <label className="block font-body text-[11px] uppercase tracking-widest text-white/70 mb-2">Email</label>
                     <input
                       type="email"
                       value={form.email}
                       onChange={e => setForm({ ...form, email: e.target.value })}
                       required
                       placeholder="your@email.com"
-                      className="w-full bg-transparent border border-navy/[0.25] text-navy font-body text-sm px-4 py-3 outline-none focus:border-lime transition-colors duration-300 placeholder:text-navy/35"
+                      className="w-full bg-transparent border border-white/[0.15] text-white font-body text-sm px-4 py-3 outline-none focus:border-lime transition-colors duration-300 placeholder:text-white/35"
                     />
                   </div>
 
                   <div>
-                    <label className="block font-body text-[11px] uppercase tracking-widest text-navy/70 mb-2">Password</label>
+                    <label className="block font-body text-[11px] uppercase tracking-widest text-white/70 mb-2">Password</label>
                     <div className="relative">
                       <input
                         type={showPass ? 'text' : 'password'}
@@ -113,12 +113,12 @@ export default function RegisterSection() {
                         onChange={e => setForm({ ...form, password: e.target.value })}
                         required
                         placeholder="••••••••"
-                        className="w-full bg-transparent border border-navy/[0.25] text-navy font-body text-sm px-4 py-3 pr-12 outline-none focus:border-lime transition-colors duration-300 placeholder:text-navy/35"
+                        className="w-full bg-transparent border border-white/[0.15] text-white font-body text-sm px-4 py-3 pr-12 outline-none focus:border-lime transition-colors duration-300 placeholder:text-white/35"
                       />
                       <button
                         type="button"
                         onClick={() => setShowPass(!showPass)}
-                        className="absolute right-3 top-1/2 -translate-y-1/2 text-navy/50 hover:text-navy/80 transition-colors duration-300"
+                        className="absolute right-3 top-1/2 -translate-y-1/2 text-white/50 hover:text-white/80 transition-colors duration-300"
                         aria-label={showPass ? 'Hide password' : 'Show password'}
                       >
                         {showPass ? (
@@ -138,7 +138,7 @@ export default function RegisterSection() {
                   <div className="flex justify-end">
                     <a
                       href="#"
-                      className="font-body text-[11px] uppercase tracking-widest text-navy/60 hover:text-lime transition-colors duration-300"
+                      className="font-body text-[11px] uppercase tracking-widest text-white/60 hover:text-lime transition-colors duration-300"
                     >
                       Forgot your password?
                     </a>
@@ -157,11 +157,11 @@ export default function RegisterSection() {
 
             {/* Registration options */}
             <div className="relative">
-              <div className="absolute -inset-px border border-navy/[0.12]" />
-              <div className="relative bg-white p-8">
-                <p className="font-body text-sm text-navy/70 mb-6">
+              <div className="absolute -inset-px border border-white/[0.12]" />
+              <div className="relative bg-[#061324] p-8">
+                <p className="font-body text-sm text-white/70 mb-6">
                   Not yet registered to{' '}
-                  <span className="text-navy">finvibescapital</span>?
+                  <span className="text-white">finvibescapital</span>?
                 </p>
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                   <a
@@ -173,7 +173,7 @@ export default function RegisterSection() {
                   </a>
                   <a
                     href="#"
-                    className="group flex items-center justify-center gap-2 border border-navy/30 text-navy/70 font-heading text-[11px] uppercase tracking-widest px-6 py-4 hover:border-navy hover:text-navy transition-all duration-300"
+                    className="group flex items-center justify-center gap-2 border border-white/30 text-white/70 font-heading text-[11px] uppercase tracking-widest px-6 py-4 hover:border-white hover:text-white transition-all duration-300"
                   >
                     Open Demo Account
                     <span className="transform group-hover:translate-x-1 transition-transform duration-300">→</span>

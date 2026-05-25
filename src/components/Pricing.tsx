@@ -156,17 +156,17 @@ export default function Pricing() {
   }, [])
 
   return (
-    <section ref={sectionRef} className="relative bg-white overflow-hidden">
+    <section ref={sectionRef} className="relative bg-navy overflow-hidden">
 
       {/* Ambient glow */}
-      <div className="absolute top-0 left-0 w-[500px] h-[500px] rounded-full bg-navy/[0.04] blur-[120px] pointer-events-none" />
+      <div className="absolute top-0 left-0 w-[500px] h-[500px] rounded-full bg-white/[0.04] blur-[120px] pointer-events-none" />
 
       <div className="w-full max-w-[1440px] mx-auto px-6 md:px-12 lg:px-24 py-20 md:py-24 lg:py-32 min-h-screen flex flex-col justify-center">
 
         {/* Header */}
         <div className="mb-10 md:mb-14 flex flex-col lg:flex-row lg:items-end gap-6 lg:gap-8 lg:justify-between">
           <div className="flex-1">
-            <p className="pc-label font-body text-[11px] uppercase tracking-[0.3em] text-navy/50 mb-5">
+            <p className="pc-label font-body text-[11px] uppercase tracking-[0.3em] text-white/50 mb-5">
               Account Types
             </p>
 
@@ -174,7 +174,7 @@ export default function Pricing() {
               <div className="overflow-hidden mb-2">
                 {['Choose', 'Your', 'Account', 'Type'].map((w) => (
                   <div key={w} className="inline-block overflow-hidden mr-[0.25em] last:mr-0">
-                    <span className="block font-heading text-[clamp(2rem,4vw,4rem)] leading-[0.95] tracking-tight text-navy">
+                    <span className="block font-heading text-[clamp(2rem,4vw,4rem)] leading-[0.95] tracking-tight text-white">
                       {w}
                     </span>
                   </div>
@@ -183,7 +183,7 @@ export default function Pricing() {
               <div className="overflow-hidden">
                 {['the', 'Power', 'is', 'in', 'Your', 'Hands!'].map((w, i) => (
                   <div key={`${w}-${i}`} className="inline-block overflow-hidden mr-[0.25em] last:mr-0">
-                    <span className="pc-word block font-heading text-[clamp(2rem,4vw,4rem)] leading-[0.95] tracking-tight text-navy/50">
+                    <span className="pc-word block font-heading text-[clamp(2rem,4vw,4rem)] leading-[0.95] tracking-tight text-white/50">
                       {w}
                     </span>
                   </div>
@@ -191,9 +191,9 @@ export default function Pricing() {
               </div>
             </div>
 
-            <div className="pc-divider origin-left w-full h-px bg-navy/[0.1] mb-4" />
+            <div className="pc-divider origin-left w-full h-px bg-white/[0.1] mb-4" />
 
-            <p className="pc-sub font-body text-navy/50 text-sm md:text-base max-w-xl">
+            <p className="pc-sub font-body text-white/50 text-sm md:text-base max-w-xl">
               From beginners to seasoned traders, we&apos;ve got you covered with account options
               that offer exciting opportunities for financial growth.
             </p>
@@ -216,8 +216,8 @@ export default function Pricing() {
               key={plan.name}
               className={`pc-card relative border flex flex-col p-6 md:p-7 lg:p-8 ${
                 plan.highlighted
-                  ? 'bg-navy border-navy shadow-2xl'
-                  : 'bg-white border-navy/10'
+                  ? 'bg-navy border-lime/30 shadow-2xl'
+                  : 'bg-white/[0.04] border-white/[0.1]'
               }`}
             >
               {plan.highlighted && (
@@ -230,41 +230,41 @@ export default function Pricing() {
 
               {/* Name */}
               <div className="pc-row mb-6">
-                <div className={`w-7 h-0.5 mb-3 ${plan.highlighted ? 'bg-lime' : 'bg-navy/20'}`} />
-                <h3 className={`font-heading text-xl md:text-2xl uppercase tracking-wide ${plan.highlighted ? 'text-white' : 'text-navy'}`}>
+                <div className={`w-7 h-0.5 mb-3 ${plan.highlighted ? 'bg-lime' : 'bg-white/20'}`} />
+                <h3 className={`font-heading text-xl md:text-2xl uppercase tracking-wide ${plan.highlighted ? 'text-white' : 'text-white'}`}>
                   {plan.name}
                 </h3>
               </div>
 
               {/* Deposit */}
               <div className="pc-row mb-6">
-                <div className={`font-body text-[10px] uppercase tracking-widest mb-1 ${plan.highlighted ? 'text-white/40' : 'text-navy/35'}`}>
+                <div className={`font-body text-[10px] uppercase tracking-widest mb-1 ${plan.highlighted ? 'text-white/40' : 'text-white/35'}`}>
                   {plan.depositLabel}
                 </div>
-                <div className={`font-heading text-[clamp(1.8rem,3.5vw,2.6rem)] leading-none ${plan.highlighted ? 'text-lime' : 'text-navy'}`}>
+                <div className={`font-heading text-[clamp(1.8rem,3.5vw,2.6rem)] leading-none ${plan.highlighted ? 'text-lime' : 'text-lime'}`}>
                   {plan.deposit}
                 </div>
               </div>
 
               {/* Stats rows */}
               {(plan.commission || plan.leverage || plan.tradeSize) && (
-                <div className={`divide-y mb-6 ${plan.highlighted ? 'divide-white/[0.08]' : 'divide-navy/[0.07]'}`}>
+                <div className={`divide-y mb-6 ${plan.highlighted ? 'divide-white/[0.08]' : 'divide-white/[0.07]'}`}>
                   {plan.commission && (
                     <div className="pc-row flex justify-between py-2.5">
-                      <span className={`font-body text-xs ${plan.highlighted ? 'text-white/50' : 'text-navy/45'}`}>Commission</span>
-                      <span className={`font-heading text-xs ${plan.highlighted ? 'text-white' : 'text-navy'}`}>{plan.commission}</span>
+                      <span className={`font-body text-xs ${plan.highlighted ? 'text-white/50' : 'text-white/45'}`}>Commission</span>
+                      <span className={`font-heading text-xs ${plan.highlighted ? 'text-white' : 'text-white'}`}>{plan.commission}</span>
                     </div>
                   )}
                   {plan.leverage && (
                     <div className="pc-row flex justify-between py-2.5">
-                      <span className={`font-body text-xs ${plan.highlighted ? 'text-white/50' : 'text-navy/45'}`}>Leverage</span>
-                      <span className={`font-heading text-xs ${plan.highlighted ? 'text-white' : 'text-navy'}`}>{plan.leverage}</span>
+                      <span className={`font-body text-xs ${plan.highlighted ? 'text-white/50' : 'text-white/45'}`}>Leverage</span>
+                      <span className={`font-heading text-xs ${plan.highlighted ? 'text-white' : 'text-white'}`}>{plan.leverage}</span>
                     </div>
                   )}
                   {plan.tradeSize && (
                     <div className="pc-row flex justify-between py-2.5">
-                      <span className={`font-body text-xs ${plan.highlighted ? 'text-white/50' : 'text-navy/45'}`}>Trade Size</span>
-                      <span className={`font-heading text-xs ${plan.highlighted ? 'text-white' : 'text-navy'}`}>{plan.tradeSize}</span>
+                      <span className={`font-body text-xs ${plan.highlighted ? 'text-white/50' : 'text-white/45'}`}>Trade Size</span>
+                      <span className={`font-heading text-xs ${plan.highlighted ? 'text-white' : 'text-white'}`}>{plan.tradeSize}</span>
                     </div>
                   )}
                 </div>
@@ -275,8 +275,8 @@ export default function Pricing() {
                 <ul className="space-y-2.5 mb-6 flex-1">
                   {plan.features.map((f) => (
                     <li key={f} className="pc-row flex items-start gap-2.5">
-                      <span className={`mt-1 w-1.5 h-1.5 rounded-full shrink-0 ${plan.highlighted ? 'bg-lime' : 'bg-navy/30'}`} />
-                      <span className={`font-body text-xs leading-relaxed ${plan.highlighted ? 'text-white/60' : 'text-navy/55'}`}>{f}</span>
+                      <span className={`mt-1 w-1.5 h-1.5 rounded-full shrink-0 ${plan.highlighted ? 'bg-lime' : 'bg-white/30'}`} />
+                      <span className={`font-body text-xs leading-relaxed ${plan.highlighted ? 'text-white/60' : 'text-white/55'}`}>{f}</span>
                     </li>
                   ))}
                 </ul>
@@ -288,7 +288,7 @@ export default function Pricing() {
                   className={`w-full py-3 font-heading text-xs uppercase tracking-widest transition-all duration-300 ${
                     plan.highlighted
                       ? 'bg-lime text-navy hover:bg-lime/90'
-                      : 'border border-navy/20 text-navy hover:bg-navy hover:text-white'
+                      : 'border border-white/20 text-white hover:bg-white hover:text-navy'
                   }`}
                 >
                   Get Started
@@ -297,7 +297,7 @@ export default function Pricing() {
                   className={`w-full py-3 font-heading text-xs uppercase tracking-widest transition-all duration-300 ${
                     plan.highlighted
                       ? 'border border-white/20 text-white hover:bg-white/10'
-                      : 'border border-navy/10 text-navy/50 hover:text-navy hover:border-navy/30'
+                      : 'border border-white/10 text-white/50 hover:text-white hover:border-white/30'
                   }`}
                 >
                   Contact Now

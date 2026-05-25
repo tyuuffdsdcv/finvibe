@@ -146,8 +146,8 @@ export default function CircuitSection() {
   }, [])
 
   return (
-    <section ref={sectionRef} className="relative bg-white overflow-hidden py-20 md:py-32">
-      <div className="absolute inset-0 bg-grid opacity-[0.06] pointer-events-none" />
+    <section ref={sectionRef} className="relative bg-navy overflow-hidden py-20 md:py-32">
+      <div className="absolute inset-0 bg-grid opacity-[0.12] pointer-events-none" />
 
       {/* Header */}
       <div className="max-w-[1440px] mx-auto px-6 md:px-12 lg:px-24 text-center mb-12 md:mb-20">
@@ -156,7 +156,7 @@ export default function CircuitSection() {
         <div className="circ-heading overflow-hidden mb-10 md:mb-14">
           {['Unlock', 'Deepest', 'Liquidity', 'for', 'Powerful', 'Growth'].map((w, i) => (
             <div key={i} className="overflow-hidden inline-block mr-[0.3em] last:mr-0">
-              <span className="circ-word inline-block font-heading text-[clamp(2.2rem,4.5vw,5rem)] leading-[0.95] tracking-tight text-navy">
+              <span className="circ-word inline-block font-heading text-[clamp(2.2rem,4.5vw,5rem)] leading-[0.95] tracking-tight text-white">
                 {w}
               </span>
             </div>
@@ -164,19 +164,19 @@ export default function CircuitSection() {
         </div>
 
         {/* Stats */}
-        <div className="grid grid-cols-2 md:grid-cols-4 gap-px bg-navy/[0.08]">
+        <div className="grid grid-cols-2 md:grid-cols-4 gap-px bg-white/[0.08]">
           {[
             { value: '100', label: 'Products' },
             { value: '0', label: 'Spread From' },
             { value: '1:100', label: 'Leverage' },
             { value: '24/5', label: 'Trading Hours' },
           ].map(({ value, label }) => (
-            <div key={label} className="circ-stat group bg-white px-8 py-10 hover:bg-navy/[0.025] transition-colors duration-500 cursor-default">
+            <div key={label} className="circ-stat group bg-navy px-8 py-10 hover:bg-white/[0.04] transition-colors duration-500 cursor-default">
               <div className="w-8 h-[3px] bg-lime mb-6 mx-auto" />
-              <div className="font-heading text-[clamp(2.4rem,4vw,3.8rem)] leading-none text-navy tracking-tight tabular-nums">
+              <div className="font-heading text-[clamp(2.4rem,4vw,3.8rem)] leading-none text-white tracking-tight tabular-nums">
                 {value}
               </div>
-              <div className="mt-3 font-body text-[10px] uppercase tracking-[0.3em] text-navy/40">
+              <div className="mt-3 font-body text-[10px] uppercase tracking-[0.3em] text-white/40">
                 {label}
               </div>
             </div>

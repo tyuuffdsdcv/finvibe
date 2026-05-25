@@ -137,13 +137,13 @@ export default function MT5Ecosystem() {
     <section
       ref={sectionRef}
       id="mt5-ecosystem"
-      className="relative bg-white overflow-hidden"
+      className="relative bg-navy overflow-hidden"
     >
       {/* Dot grid background */}
       <div
         className="absolute inset-0 pointer-events-none"
         style={{
-          backgroundImage: 'radial-gradient(circle, #d4d4d4 1px, transparent 1px)',
+          backgroundImage: 'radial-gradient(circle, rgba(255,255,255,0.12) 1px, transparent 1px)',
           backgroundSize: '28px 28px',
           opacity: 0.45,
         }}
@@ -158,7 +158,7 @@ export default function MT5Ecosystem() {
           <div>
             <div className="flex items-center gap-2 mb-6">
               <span className="w-1.5 h-1.5 rounded-full bg-lime inline-block" />
-              <p className="font-body text-[11px] uppercase tracking-[0.3em] text-neutral-500">
+              <p className="font-body text-[11px] uppercase tracking-[0.3em] text-white/50">
                 MT5 Marketplace
               </p>
             </div>
@@ -166,7 +166,7 @@ export default function MT5Ecosystem() {
               {['ECOSYSTEM', 'PRODUCTS'].map(w => (
                 <div key={w} className="overflow-hidden">
                   <div className="inline-block overflow-hidden mr-[0.25em]">
-                    <span className="eco-word block font-heading text-[clamp(2.4rem,5vw,5.2rem)] leading-[0.88] tracking-tight uppercase text-neutral-900">
+                    <span className="eco-word block font-heading text-[clamp(2.4rem,5vw,5.2rem)] leading-[0.88] tracking-tight uppercase text-white">
                       {w}
                     </span>
                   </div>
@@ -176,10 +176,10 @@ export default function MT5Ecosystem() {
           </div>
 
           <div className="flex flex-col items-start md:items-end gap-5">
-            <p className="max-w-xs text-neutral-500 font-body text-sm leading-relaxed md:text-right">
+            <p className="max-w-xs text-white/50 font-body text-sm leading-relaxed md:text-right">
               Explore the marketplace of tools, indicators, and automation solutions within the MT5 platform.
             </p>
-            <span className="font-body text-xs uppercase tracking-[0.2em] text-neutral-400 border border-neutral-200 px-4 py-2">
+            <span className="font-body text-xs uppercase tracking-[0.2em] text-white/40 border border-white/20 px-4 py-2">
               4 Product Categories
             </span>
           </div>
@@ -190,7 +190,7 @@ export default function MT5Ecosystem() {
           whileInView={{ scaleX: 1 }}
           transition={{ duration: 1, ease: [0.76, 0, 0.24, 1] }}
           viewport={{ once: true }}
-          className="origin-left mt-12 w-full h-px bg-neutral-300"
+          className="origin-left mt-12 w-full h-px bg-white/[0.1]"
         />
       </div>
 
@@ -351,27 +351,27 @@ export default function MT5Ecosystem() {
           <motion.div
             whileHover={{ scale: 1.015 }}
             transition={{ duration: 0.4, ease: [0.76, 0, 0.24, 1] }}
-            className="eco-cta group lg:col-span-2 relative border border-neutral-900 bg-neutral-900 overflow-hidden cursor-pointer min-h-[220px] flex items-center"
+            className="eco-cta group lg:col-span-2 relative border border-lime bg-lime overflow-hidden cursor-pointer min-h-[220px] flex items-center"
           >
-            <div className="absolute inset-0 bg-gradient-to-r from-transparent via-white/[0.03] to-transparent -translate-x-full group-hover:translate-x-full transition-transform duration-1000 ease-in-out" />
-            <div className="absolute right-0 top-0 w-[400px] h-full bg-gradient-to-l from-lime/[0.08] to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-500" />
+            <div className="absolute inset-0 bg-gradient-to-r from-transparent via-white/[0.15] to-transparent -translate-x-full group-hover:translate-x-full transition-transform duration-700 ease-in-out" />
+            <div className="absolute right-0 top-0 w-[400px] h-full bg-gradient-to-l from-navy/[0.08] to-transparent" />
 
             <div className="relative z-10 w-full flex flex-col sm:flex-row items-center justify-between px-10 md:px-12 py-10 gap-6">
               <div>
-                <p className="font-body text-[11px] uppercase tracking-[0.3em] text-white/40 mb-2">
+                <p className="font-body text-[11px] uppercase tracking-[0.3em] text-navy/50 mb-2">
                   Explore Everything
                 </p>
-                <h3 className="font-heading text-2xl md:text-3xl uppercase tracking-tight text-white">
+                <h3 className="font-heading text-2xl md:text-3xl uppercase tracking-tight text-navy">
                   Discover the MQL5 Market
                 </h3>
               </div>
 
               <div className="flex items-center gap-5 flex-shrink-0">
-                <span className="font-body text-sm text-white/50 hidden md:block">
+                <span className="font-body text-sm text-navy/60 hidden md:block">
                   Thousands of tools, indicators &amp; EAs
                 </span>
-                <div className="w-14 h-14 rounded-full border border-white/20 flex items-center justify-center group-hover:border-lime group-hover:bg-lime/10 transition-all duration-400">
-                  <span className="text-white group-hover:text-lime group-hover:translate-x-0.5 transition-all duration-300 text-lg">→</span>
+                <div className="w-14 h-14 rounded-full border border-navy/30 flex items-center justify-center group-hover:border-navy group-hover:bg-navy/10 transition-all duration-300">
+                  <span className="text-navy group-hover:translate-x-0.5 transition-all duration-300 text-lg">→</span>
                 </div>
               </div>
             </div>

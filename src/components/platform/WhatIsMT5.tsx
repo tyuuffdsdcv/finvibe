@@ -36,7 +36,7 @@ export default function WhatIsMT5() {
     <section
       ref={sectionRef}
       id="what-is-mt5"
-      className="relative bg-white py-28 md:py-40"
+      className="relative bg-navy py-28 md:py-40"
     >
       <div className="max-w-[1440px] mx-auto px-6 md:px-12 lg:px-24">
         <div className="grid grid-cols-1 lg:grid-cols-2 gap-16 lg:gap-28 items-center">
@@ -57,7 +57,7 @@ export default function WhatIsMT5() {
 
           {/* Right - static text content */}
           <div>
-            <p className="font-body text-[11px] uppercase tracking-[0.3em] text-green-600 mb-6">
+            <p className="font-body text-[11px] uppercase tracking-[0.3em] text-lime/70 mb-6">
               The Platform
             </p>
 
@@ -71,7 +71,7 @@ export default function WhatIsMT5() {
                   <span
                     key={w}
                     className={`inline-block mr-[0.25em] font-heading text-[clamp(2.4rem,4.5vw,4.8rem)] leading-[0.9] tracking-tight uppercase ${
-                      dark ? 'text-gray-900' : 'text-green-500'
+                      dark ? 'text-white' : 'text-lime'
                     }`}
                   >
                     {w}
@@ -80,14 +80,14 @@ export default function WhatIsMT5() {
               </div>
             ))}
 
-            <div className="mt-8 mb-8 w-16 h-0.5 bg-green-500" />
+            <div className="mt-8 mb-8 w-16 h-0.5 bg-lime" />
 
-            <p className="font-body text-gray-600 text-base leading-relaxed mb-4">
+            <p className="font-body text-white/60 text-base leading-relaxed mb-4">
               MetaTrader 5 (MT5) is a multi-asset trading platform developed by MetaQuotes Software - the upgraded
               successor to MT4, designed for trading Forex, Stocks, Commodities, and Cryptocurrencies from a single
               interface.
             </p>
-            <p className="font-body text-gray-500 text-sm leading-relaxed">
+            <p className="font-body text-white/50 text-sm leading-relaxed">
               Whether you are a beginner or professional trader, MT5 provides the tools you need for technical
               analysis, automated trading, and portfolio management.
             </p>
@@ -102,14 +102,12 @@ export default function WhatIsMT5() {
                 <div
                   key={item.label}
                   className="flex flex-col items-center gap-2 rounded-2xl px-4 py-5
-                    bg-white/60 backdrop-blur-md
-                    border border-white/80
-                    shadow-[0_4px_24px_rgba(0,0,0,0.07),inset_0_1px_0_rgba(255,255,255,0.9)]
-                    hover:shadow-[0_8px_32px_rgba(0,0,0,0.12),inset_0_1px_0_rgba(255,255,255,0.9)]
-                    hover:border-green-200 transition-shadow duration-300 cursor-default"
+                    bg-white/[0.04] backdrop-blur-md
+                    border border-white/[0.08]
+                    hover:border-lime/30 transition-all duration-300 cursor-default"
                 >
                   <span className="text-2xl">{item.icon}</span>
-                  <span className="font-heading text-[10px] uppercase tracking-wider text-gray-600 text-center leading-tight">
+                  <span className="font-heading text-[10px] uppercase tracking-wider text-white/60 text-center leading-tight">
                     {item.label}
                   </span>
                 </div>

@@ -3,13 +3,128 @@ import { useEffect, useRef } from 'react'
 import { motion } from 'framer-motion'
 import gsap from 'gsap'
 import { ScrollTrigger } from 'gsap/ScrollTrigger'
-import Grainient from './Grainient'
 
 gsap.registerPlugin(ScrollTrigger)
 
+function ParticleBg() {
+  const canvasRef = useRef<HTMLCanvasElement>(null)
+
+  useEffect(() => {
+    const canvas = canvasRef.current
+    if (!canvas) return
+    const ctx = canvas.getContext('2d')
+    if (!ctx) return
+
+    let W = canvas.offsetWidth
+    let H = canvas.offsetHeight
+    canvas.width = W
+    canvas.height = H
+
+    const mouse = { x: W / 2, y: H / 2 }
+    const COUNT = 90
+
+    type Particle = {
+      x: number; y: number; vx: number; vy: number
+      r: number; alpha: number; baseAlpha: number
+    }
+
+    const particles: Particle[] = Array.from({ length: COUNT }, () => ({
+      x: Math.random() * W,
+      y: Math.random() * H,
+      vx: (Math.random() - 0.5) * 0.4,
+      vy: (Math.random() - 0.5) * 0.4,
+      r: Math.random() * 1.8 + 0.6,
+      alpha: Math.random() * 0.4 + 0.1,
+      baseAlpha: Math.random() * 0.4 + 0.1,
+    }))
+
+    const onMouseMove = (e: MouseEvent) => {
+      const rect = canvas.getBoundingClientRect()
+      mouse.x = e.clientX - rect.left
+      mouse.y = e.clientY - rect.top
+    }
+    canvas.addEventListener('mousemove', onMouseMove)
+
+    let raf: number
+    const LIME = '206,255,0'
+    const CONNECT_DIST = 100
+    const REPEL_DIST = 90
+
+    const draw = () => {
+      ctx.clearRect(0, 0, W, H)
+
+      for (const p of particles) {
+        const dx = mouse.x - p.x
+        const dy = mouse.y - p.y
+        const dist = Math.sqrt(dx * dx + dy * dy)
+
+        if (dist < REPEL_DIST) {
+          const force = (REPEL_DIST - dist) / REPEL_DIST
+          p.vx -= (dx / dist) * force * 0.6
+          p.vy -= (dy / dist) * force * 0.6
+          p.alpha = Math.min(p.baseAlpha + force * 0.5, 0.9)
+        } else {
+          p.alpha += (p.baseAlpha - p.alpha) * 0.04
+        }
+
+        p.vx *= 0.98
+        p.vy *= 0.98
+        p.x += p.vx
+        p.y += p.vy
+
+        if (p.x < 0) p.x = W
+        if (p.x > W) p.x = 0
+        if (p.y < 0) p.y = H
+        if (p.y > H) p.y = 0
+
+        ctx.beginPath()
+        ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2)
+        ctx.fillStyle = `rgba(${LIME},${p.alpha})`
+        ctx.fill()
+      }
+
+      for (let i = 0; i < particles.length; i++) {
+        for (let j = i + 1; j < particles.length; j++) {
+          const a = particles[i], b = particles[j]
+          const dx = a.x - b.x, dy = a.y - b.y
+          const d = Math.sqrt(dx * dx + dy * dy)
+          if (d < CONNECT_DIST) {
+            const opacity = (1 - d / CONNECT_DIST) * 0.18
+            ctx.beginPath()
+            ctx.moveTo(a.x, a.y)
+            ctx.lineTo(b.x, b.y)
+            ctx.strokeStyle = `rgba(${LIME},${opacity})`
+            ctx.lineWidth = 0.6
+            ctx.stroke()
+          }
+        }
+      }
+
+      raf = requestAnimationFrame(draw)
+    }
+    draw()
+
+    const onResize = () => {
+      W = canvas.offsetWidth
+      H = canvas.offsetHeight
+      canvas.width = W
+      canvas.height = H
+    }
+    window.addEventListener('resize', onResize)
+
+    return () => {
+      cancelAnimationFrame(raf)
+      canvas.removeEventListener('mousemove', onMouseMove)
+      window.removeEventListener('resize', onResize)
+    }
+  }, [])
+
+  return <canvas ref={canvasRef} className="absolute inset-0 w-full h-full" />
+}
+
 function IconRegister() {
   return (
-    <svg width="36" height="36" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" className="text-navy">
+    <svg width="36" height="36" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" className="text-lime">
       <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/>
       <polyline points="14 2 14 8 20 8"/>
       <line x1="16" y1="13" x2="8" y2="13"/>
@@ -21,7 +136,7 @@ function IconRegister() {
 
 function IconFund() {
   return (
-    <svg width="36" height="36" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" className="text-navy">
+    <svg width="36" height="36" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" className="text-lime">
       <rect x="1" y="4" width="22" height="16" rx="2" ry="2"/>
       <line x1="1" y1="10" x2="23" y2="10"/>
     </svg>
@@ -30,7 +145,7 @@ function IconFund() {
 
 function IconTrade() {
   return (
-    <svg width="36" height="36" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" className="text-navy">
+    <svg width="36" height="36" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" className="text-lime">
       <polyline points="22 7 13.5 15.5 8.5 10.5 2 17"/>
       <polyline points="16 7 22 7 22 13"/>
     </svg>
@@ -117,47 +232,24 @@ export default function GetStarted() {
   }, [])
 
   return (
-    <section ref={sectionRef} id="get-started" className="relative py-28 md:py-40 overflow-hidden">
+    <section ref={sectionRef} id="get-started" className="relative bg-navy py-28 md:py-40 overflow-hidden">
 
-      {/* Grainient background */}
-      <div className="absolute inset-0 z-0">
-        <Grainient
-          color1="#ffffff"
-          color2="#ceff00"
-          color3="#9ecc00"
-          timeSpeed={0.1}
-          colorBalance={0.5}
-          warpStrength={0.3}
-          warpFrequency={2}
-          warpSpeed={1.0}
-          warpAmplitude={40}
-          blendAngle={90}
-          blendSoftness={0.15}
-          rotationAmount={0}
-          noiseScale={1.2}
-          grainAmount={0.04}
-          grainScale={3}
-          grainAnimated={false}
-          contrast={1.1}
-          gamma={1.05}
-          saturation={0.6}
-          centerX={0}
-          centerY={0.6}
-          zoom={1.2}
-        />
-      </div>
+      {/* Interactive particle background */}
+      <ParticleBg />
+      {/* Soft center glow behind steps */}
+      <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[600px] h-[600px] rounded-full bg-lime/[0.05] blur-[120px] pointer-events-none" />
 
-      <div className="relative z-10 max-w-[1440px] mx-auto px-6 md:px-12 lg:px-24">
+      <div className="relative max-w-[1440px] mx-auto px-6 md:px-12 lg:px-24">
 
         {/* Header */}
         <div className="gs-header text-center mb-16 md:mb-24">
-          <p className="font-body text-[11px] uppercase tracking-[0.3em] text-navy/70 mb-6">Quick Start</p>
+          <p className="font-body text-[11px] uppercase tracking-[0.3em] text-white/70 mb-6">Quick Start</p>
           <div>
             {['START TRADING', 'IN 3 STEPS'].map(line => (
               <div key={line} className="overflow-hidden">
                 {line.split(' ').map(w => (
                   <div key={w} className="inline-block clip-line overflow-hidden mr-[0.25em]">
-                    <span className="gs-word block font-heading text-[clamp(2.4rem,5vw,5.2rem)] leading-[0.9] tracking-tight uppercase text-navy">
+                    <span className="gs-word block font-heading text-[clamp(2.4rem,5vw,5.2rem)] leading-[0.9] tracking-tight uppercase text-white">
                       {w}
                     </span>
                   </div>
@@ -190,7 +282,7 @@ export default function GetStarted() {
             <div
               className="absolute inset-0"
               style={{
-                backgroundImage: 'repeating-linear-gradient(90deg, rgba(0,13,56,0.35) 0px, rgba(0,13,56,0.35) 5px, transparent 5px, transparent 10px)',
+                backgroundImage: 'repeating-linear-gradient(90deg, rgba(206,255,0,0.35) 0px, rgba(206,255,0,0.35) 5px, transparent 5px, transparent 10px)',
               }}
             />
 
@@ -202,8 +294,8 @@ export default function GetStarted() {
                 width: 48,
                 height: 6,
                 borderRadius: 9999,
-                background: 'radial-gradient(ellipse at center, #000d38 0%, rgba(0,13,56,0.6) 50%, transparent 100%)',
-                boxShadow: '0 0 12px 4px rgba(0,13,56,0.35), 0 0 24px 8px rgba(0,13,56,0.15)',
+                background: 'radial-gradient(ellipse at center, #ceff00 0%, rgba(206,255,0,0.6) 50%, transparent 100%)',
+                boxShadow: '0 0 12px 4px rgba(206,255,0,0.5), 0 0 24px 8px rgba(206,255,0,0.2)',
                 filter: 'blur(1px)',
               }}
             />
@@ -229,7 +321,7 @@ export default function GetStarted() {
             <div
               className="absolute inset-0"
               style={{
-                backgroundImage: 'repeating-linear-gradient(180deg, rgba(0,13,56,0.35) 0px, rgba(0,13,56,0.35) 5px, transparent 5px, transparent 10px)',
+                backgroundImage: 'repeating-linear-gradient(180deg, rgba(206,255,0,0.35) 0px, rgba(206,255,0,0.35) 5px, transparent 5px, transparent 10px)',
               }}
             />
 
@@ -241,8 +333,8 @@ export default function GetStarted() {
                 width: 6,
                 height: 48,
                 borderRadius: 9999,
-                background: 'radial-gradient(ellipse at center, #000d38 0%, rgba(0,13,56,0.6) 50%, transparent 100%)',
-                boxShadow: '0 0 12px 4px rgba(0,13,56,0.35), 0 0 24px 8px rgba(0,13,56,0.15)',
+                background: 'radial-gradient(ellipse at center, #ceff00 0%, rgba(206,255,0,0.6) 50%, transparent 100%)',
+                boxShadow: '0 0 12px 4px rgba(206,255,0,0.5), 0 0 24px 8px rgba(206,255,0,0.2)',
                 filter: 'blur(1px)',
               }}
             />
@@ -255,21 +347,21 @@ export default function GetStarted() {
               <motion.div
                 whileHover={{ y: -6 }}
                 transition={{ duration: 0.35, ease: [0.76, 0, 0.24, 1] }}
-                className="group relative w-52 h-52 rounded-full border border-navy/30 bg-white/95 flex flex-col items-center justify-center shadow-lg hover:border-navy/60 hover:shadow-xl transition-all duration-300"
+                className="group relative w-52 h-52 rounded-full border border-lime/30 bg-[#061324] flex flex-col items-center justify-center hover:border-lime hover:bg-[#0a1e38] transition-all duration-300 shadow-[0_0_40px_rgba(206,255,0,0.08)]"
               >
                 {/* Spinning dashed ring */}
                 <div
-                  className="absolute inset-[-10px] rounded-full border border-dashed border-navy/25 animate-spin-slow pointer-events-none"
+                  className="absolute inset-[-10px] rounded-full border border-dashed border-white/20 animate-spin-slow pointer-events-none"
                   style={{ animationDuration: `${9 + i * 3}s` }}
                 />
                 <span className="mb-3"><step.Icon /></span>
-                <h3 className="font-heading text-base uppercase tracking-tight text-navy group-hover:text-navy/60 transition-colors duration-300">
+                <h3 className="font-heading text-base uppercase tracking-tight text-white group-hover:text-white/60 transition-colors duration-300">
                   {step.title}
                 </h3>
               </motion.div>
 
               {/* Description */}
-              <p className="font-body text-sm font-bold text-navy leading-relaxed mt-6 max-w-[160px] relative z-10 px-2">{step.desc}</p>
+              <p className="font-body text-sm font-bold text-white/70 leading-relaxed mt-6 max-w-[160px] relative z-10 px-2">{step.desc}</p>
             </div>
           ))}
         </div>

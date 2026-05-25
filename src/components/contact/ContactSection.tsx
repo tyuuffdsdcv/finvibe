@@ -91,15 +91,15 @@ function AnimatedInput({
   const active = focused || hasValue
 
   const baseClass =
-    'w-full bg-transparent text-navy font-body text-sm pt-6 pb-2 px-4 outline-none resize-none peer'
+    'w-full bg-transparent text-white font-body text-sm pt-6 pb-2 px-4 outline-none resize-none peer'
   const wrapClass =
-    'relative border border-navy/[0.25] transition-all duration-300 ' +
-    (focused ? 'border-lime shadow-[0_0_0_1px_rgba(163,230,53,0.25)]' : 'hover:border-navy/40')
+    'relative border border-white/[0.15] transition-all duration-300 ' +
+    (focused ? 'border-lime shadow-[0_0_0_1px_rgba(163,230,53,0.25)]' : 'hover:border-white/30')
 
   return (
     <div className={wrapClass}>
       <motion.label
-        animate={active ? { y: -10, scale: 0.75, color: 'rgba(163,230,53,1)' } : { y: 0, scale: 1, color: 'rgba(10,22,40,0.7)' }}
+        animate={active ? { y: -10, scale: 0.75, color: 'rgba(163,230,53,1)' } : { y: 0, scale: 1, color: 'rgba(255,255,255,0.5)' }}
         transition={{ duration: 0.2 }}
         className="absolute left-4 top-4 font-body text-[11px] uppercase tracking-widest origin-left pointer-events-none"
       >
@@ -114,7 +114,7 @@ function AnimatedInput({
           placeholder={focused ? placeholder : ''}
           onFocus={() => setFocused(true)}
           onBlur={() => setFocused(false)}
-          className={baseClass + ' placeholder:text-navy/25'}
+          className={baseClass + ' placeholder:text-white/25'}
         />
       ) : (
         <input
@@ -125,7 +125,7 @@ function AnimatedInput({
           placeholder={focused ? placeholder : ''}
           onFocus={() => setFocused(true)}
           onBlur={() => setFocused(false)}
-          className={baseClass + ' placeholder:text-navy/25'}
+          className={baseClass + ' placeholder:text-white/25'}
         />
       )}
       {/* scan line on focus */}
@@ -309,7 +309,7 @@ export default function ContactSection() {
                   transition={{ duration: 3, repeat: Infinity, ease: 'easeInOut' }}
                 />
               </div>
-              <div className="absolute -inset-px border border-navy/[0.12]" />
+              <div className="absolute -inset-px border border-white/[0.12]" />
 
               {/* Corner marks */}
               {[
@@ -330,14 +330,14 @@ export default function ContactSection() {
                 </motion.div>
               ))}
 
-              <div className="relative bg-white p-8 md:p-10">
+              <div className="relative bg-[#061324] p-8 md:p-10">
                 <div className="flex items-center gap-3 mb-8">
                   <motion.div
-                    className="w-2 h-2 rounded-full bg-navy"
+                    className="w-2 h-2 rounded-full bg-lime"
                     animate={{ scale: [1, 1.4, 1], opacity: [1, 0.5, 1] }}
                     transition={{ duration: 1.8, repeat: Infinity }}
                   />
-                  <h2 className="font-heading text-xl uppercase tracking-tight text-navy">Send a Message</h2>
+                  <h2 className="font-heading text-xl uppercase tracking-tight text-white">Send a Message</h2>
                 </div>
 
                 <AnimatePresence mode="wait">
@@ -372,7 +372,7 @@ export default function ContactSection() {
                         initial={{ opacity: 0, y: 10 }}
                         animate={{ opacity: 1, y: 0 }}
                         transition={{ delay: 0.4 }}
-                        className="font-body text-sm text-navy/50"
+                        className="font-body text-sm text-white/50"
                       >
                         We&apos;ll get back to you within 24 hours.
                       </motion.p>
