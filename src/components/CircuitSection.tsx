@@ -107,6 +107,7 @@ export default function CircuitSection() {
         scrollTrigger: {
           trigger: '.circ-heading',
           start: 'top 82%',
+          end: 'bottom 20%',
           toggleActions: 'play none none reverse',
         },
       })
@@ -142,7 +143,9 @@ export default function CircuitSection() {
 
     }, sectionRef)
 
-    return () => ctx.revert()
+    // Re-measure after full page renders (new sections changed page height)
+    const id = setTimeout(() => ScrollTrigger.refresh(), 300)
+    return () => { clearTimeout(id); ctx.revert() }
   }, [])
 
   return (
