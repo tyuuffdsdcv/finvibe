@@ -42,11 +42,28 @@ function upgradeImageUrl(url: string): string {
   if (url.includes('ichef.bbci.co.uk')) {
     return url.replace(/\/standard\/\d+\//, '/standard/800/')
   }
-  // Guardian: ?width=140&... with signed param — strip query string, CDN serves full-size
-  if (url.includes('i.guim.co.uk')) {
-    return url.split('?')[0]
-  }
   return url
+}
+
+async function fetchOgImage(articleUrl: string): Promise<string> {
+  try {
+    const controller = new AbortController()
+    const t = setTimeout(() => controller.abort(), 3000)
+    const res = await fetch(articleUrl, {
+      headers: { 'User-Agent': 'Mozilla/5.0 (compatible; NewsBot/1.0)' },
+      signal: controller.signal,
+    })
+    clearTimeout(t)
+    if (!res.ok) return ''
+    const html = await res.text()
+    // og:image can have content before or after property attr
+    const m =
+      html.match(/<meta[^>]+property=["']og:image["'][^>]+content=["']([^"']+)["']/) ??
+      html.match(/<meta[^>]+content=["']([^"']+)["'][^>]+property=["']og:image["']/)
+    return m?.[1] ?? ''
+  } catch {
+    return ''
+  }
 }
 
 function parseItems(xml: string) {
@@ -89,7 +106,23 @@ export async function GET() {
       if (!res.ok) continue
 
       const xml = await res.text()
-      const items = parseItems(xml)
+      const parsed = parseItems(xml)
+      if (parsed.length === 0) continue
+
+      // Fetch full-size OG images in parallel (RSS thumbnails are often tiny)
+      const items = await Promise.all(
+        parsed.map(async (item) => {
+          const needsUpgrade =
+            !item.image ||
+            item.image.includes('width=140') ||
+            item.image.includes('width=240')
+          if (needsUpgrade) {
+            const og = await fetchOgImage(item.link)
+            return { ...item, image: og || item.image }
+          }
+          return item
+        })
+      )
 
       if (items.length > 0) return NextResponse.json({ items })
     } catch {
