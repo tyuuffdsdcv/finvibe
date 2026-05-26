@@ -1,0 +1,137 @@
+'use client'
+
+import { useEffect, useRef } from 'react'
+
+export default function LiveRates() {
+  const containerRef = useRef<HTMLDivElement>(null)
+
+  useEffect(() => {
+    if (!containerRef.current) return
+
+    // Clean any previous instance
+    containerRef.current.innerHTML = ''
+
+    const wrapper = document.createElement('div')
+    wrapper.className = 'tradingview-widget-container'
+    wrapper.style.width = '100%'
+    wrapper.style.height = '100%'
+
+    const widgetDiv = document.createElement('div')
+    widgetDiv.className = 'tradingview-widget-container__widget'
+    wrapper.appendChild(widgetDiv)
+
+    const script = document.createElement('script')
+    script.src =
+      'https://s3.tradingview.com/external-embedding/embed-widget-market-overview.js'
+    script.type = 'text/javascript'
+    script.async = true
+    script.innerHTML = JSON.stringify({
+      colorTheme: 'dark',
+      dateRange: '1D',
+      showChart: true,
+      locale: 'en',
+      isTransparent: true,
+      showSymbolLogo: true,
+      showFloatingTooltip: false,
+      width: '100%',
+      height: '580',
+      tabs: [
+        {
+          title: 'Forex',
+          symbols: [
+            { s: 'FX:EURUSD', d: 'EUR / USD' },
+            { s: 'FX:GBPUSD', d: 'GBP / USD' },
+            { s: 'FX:USDJPY', d: 'USD / JPY' },
+            { s: 'FX:USDCHF', d: 'USD / CHF' },
+            { s: 'FX:AUDUSD', d: 'AUD / USD' },
+            { s: 'FX:USDCAD', d: 'USD / CAD' },
+          ],
+          originalTitle: 'Forex',
+        },
+        {
+          title: 'Indices',
+          symbols: [
+            { s: 'FOREXCOM:SPXUSD', d: 'S&P 500' },
+            { s: 'FOREXCOM:NSXUSD', d: 'Nasdaq 100' },
+            { s: 'FOREXCOM:DJI', d: 'Dow Jones' },
+            { s: 'INDEX:DEU40', d: 'DAX Index' },
+            { s: 'INDEX:NKY', d: 'Nikkei 225' },
+            { s: 'INDEX:UKX', d: 'FTSE 100' },
+          ],
+          originalTitle: 'Indices',
+        },
+        {
+          title: 'Commodities',
+          symbols: [
+            { s: 'COMEX:GC1!', d: 'Gold' },
+            { s: 'COMEX:SI1!', d: 'Silver' },
+            { s: 'NYMEX:CL1!', d: 'Crude Oil WTI' },
+            { s: 'NYMEX:NG1!', d: 'Natural Gas' },
+          ],
+          originalTitle: 'Commodities',
+        },
+        {
+          title: 'Crypto',
+          symbols: [
+            { s: 'BINANCE:BTCUSDT', d: 'Bitcoin' },
+            { s: 'BINANCE:ETHUSDT', d: 'Ethereum' },
+            { s: 'BINANCE:SOLUSDT', d: 'Solana' },
+            { s: 'BINANCE:BNBUSDT', d: 'BNB' },
+          ],
+          originalTitle: 'Crypto',
+        },
+      ],
+    })
+
+    wrapper.appendChild(script)
+    containerRef.current.appendChild(wrapper)
+  }, [])
+
+  return (
+    <section className="relative w-full bg-[#000d38] py-20 overflow-hidden">
+      {/* subtle grid background */}
+      <div className="absolute inset-0 bg-grid opacity-[0.04] pointer-events-none" />
+
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        {/* heading */}
+        <div className="mb-10">
+          <p className="text-[#ceff00] text-sm font-semibold tracking-[0.2em] uppercase mb-3">
+            Real-Time Data
+          </p>
+          <h2
+            className="text-4xl md:text-5xl font-bold text-white"
+            style={{ fontFamily: 'var(--font-syne)' }}
+          >
+            Live Market Rates
+          </h2>
+          <p
+            className="mt-4 text-[#7c7c7c] text-base max-w-xl"
+            style={{ fontFamily: 'var(--font-dm)' }}
+          >
+            Monitor real-time prices across Forex, Indices, Commodities, and
+            Crypto — all in one place.
+          </p>
+        </div>
+
+        {/* widget container */}
+        <div
+          className="relative rounded-2xl overflow-hidden border border-white/10"
+          style={{ background: 'rgba(255,255,255,0.03)' }}
+        >
+          {/* lime accent top bar */}
+          <div className="absolute top-0 left-0 right-0 h-[2px] bg-gradient-to-r from-transparent via-[#ceff00] to-transparent" />
+
+          <div ref={containerRef} className="w-full min-h-[580px]" />
+        </div>
+
+        {/* powered-by note */}
+        <p
+          className="mt-4 text-right text-[#7c7c7c] text-xs"
+          style={{ fontFamily: 'var(--font-dm)' }}
+        >
+          Powered by TradingView
+        </p>
+      </div>
+    </section>
+  )
+}

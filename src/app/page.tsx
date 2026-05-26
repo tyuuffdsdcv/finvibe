@@ -3,10 +3,12 @@ import Navbar from '@/components/Navbar'
 import Hero from '@/components/old-hero'
 import About from '@/components/About'
 import Markets from '@/components/Markets'
+import LiveRates from '@/components/LiveRates'
 import Pricing from '@/components/Pricing'
 import KeySection from '@/components/KeySection'
 import CircuitSection from '@/components/CircuitSection'
 import WhyFinVibe from '@/components/WhyFinVibe'
+import ReutersNews from '@/components/ReutersNews'
 import Partners from '@/components/Partners'
 import CTA from '@/components/CTA'
 import RiskDisclaimer from '@/components/platform/RiskDisclaimer'
@@ -21,10 +23,12 @@ export default function Home() {
           <Hero />
           <About />
           <Markets />
+          <LiveRates />
           <Pricing />
           <KeySection />
           <CircuitSection />
           <WhyFinVibe />
+          <ReutersNews />
           <Partners />
           <CTA />
           <RiskDisclaimer />
