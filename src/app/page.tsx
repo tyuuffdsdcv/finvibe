@@ -21,17 +21,17 @@ export default function Home() {
       <LockGate>
         <main>
           <Hero />
+          <LiveRates />
           <About />
           <Markets />
-          <LiveRates />
           <Pricing />
           <KeySection />
           <CircuitSection />
           <WhyFinVibe />
-          <ReutersNews />
           <Partners />
           <CTA />
           <RiskDisclaimer />
+          <ReutersNews />
         </main>
         <Footer />
       </LockGate>
