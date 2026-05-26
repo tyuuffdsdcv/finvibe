@@ -36,6 +36,19 @@ function stripHtml(html: string): string {
   return decoded.replace(/<[^>]+>/g, ' ').replace(/\s+/g, ' ').trim()
 }
 
+function upgradeImageUrl(url: string): string {
+  if (!url) return url
+  // BBC: path contains /standard/240/ — bump to /standard/800/
+  if (url.includes('ichef.bbci.co.uk')) {
+    return url.replace(/\/standard\/\d+\//, '/standard/800/')
+  }
+  // Guardian: ?width=140&... with signed param — strip query string, CDN serves full-size
+  if (url.includes('i.guim.co.uk')) {
+    return url.split('?')[0]
+  }
+  return url
+}
+
 function parseItems(xml: string) {
   const items: { title: string; link: string; pubDate: string; description: string; image: string }[] = []
 
@@ -56,7 +69,7 @@ function parseItems(xml: string) {
       extractAttr(block, 'content', 'url') ||
       extractAttr(block, 'enclosure', 'url') ||
       (() => { const m = block.match(/<img[^>]+src=["']([^"']+)["']/i); return m?.[1] ?? '' })()
-    const image = rawImage.replace(/&amp;/g, '&')
+    const image = upgradeImageUrl(rawImage.replace(/&amp;/g, '&'))
 
     if (title && link) items.push({ title, link, pubDate, description, image })
     if (items.length >= 9) break
@@ -66,31 +79,23 @@ function parseItems(xml: string) {
 }
 
 export async function GET() {
-  const errors: string[] = []
-
   for (const url of FEEDS) {
     try {
       const res = await fetch(url, {
         headers: { 'User-Agent': 'Mozilla/5.0 (compatible; NewsBot/1.0)' },
+        next: { revalidate: 300 },
       })
 
-      if (!res.ok) {
-        errors.push(`${url} → HTTP ${res.status}`)
-        continue
-      }
+      if (!res.ok) continue
 
       const xml = await res.text()
       const items = parseItems(xml)
 
-      if (items.length > 0) {
-        return NextResponse.json({ items })
-      }
-
-      errors.push(`${url} → 0 items parsed`)
-    } catch (err) {
-      errors.push(`${url} → ${String(err)}`)
+      if (items.length > 0) return NextResponse.json({ items })
+    } catch {
+      // try next feed
     }
   }
 
-  return NextResponse.json({ items: [], errors }, { status: 502 })
+  return NextResponse.json({ items: [] }, { status: 502 })
 }
