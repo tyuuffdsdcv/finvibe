@@ -295,14 +295,14 @@ export default function Pricing() {
                   Get Started
                 </a>
                 <a
-                  href="/contact"
+                  href="/register"
                   className={`w-full py-3 font-heading text-xs uppercase tracking-widest transition-all duration-300 text-center ${
                     plan.highlighted
                       ? 'border border-white/20 text-white hover:bg-white/10'
                       : 'border border-white/10 text-white/50 hover:text-white hover:border-white/30'
                   }`}
                 >
-                  Contact Now
+                  Register Now
                 </a>
               </div>
             </div>
