@@ -30,8 +30,8 @@ export default function Home() {
           <WhyFinVibe />
           <Partners />
           <CTA />
-          <RiskDisclaimer />
           <ReutersNews />
+          <RiskDisclaimer />
         </main>
         <Footer />
       </LockGate>
