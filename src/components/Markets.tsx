@@ -214,23 +214,6 @@ export default function Markets() {
               <div className="absolute bottom-0 left-0 w-0 group-hover:w-full h-0.5 bg-lime transition-all duration-500 ease-out" />
             </motion.div>
           ))}
-
-          {/* Final CTA card */}
-          <motion.div
-            whileHover={{ y: -8 }}
-            transition={{ duration: 0.4 }}
-            className="market-card snap-start group relative flex-shrink-0 w-[300px] md:w-[360px] h-[440px] border border-lime/20 bg-lime/5 hover:bg-lime/10 transition-colors duration-500 cursor-pointer flex flex-col items-center justify-center p-8"
-          >
-            <div className="w-16 h-16 rounded-full border border-lime/30 flex items-center justify-center mb-6 group-hover:border-lime/60 transition-all duration-300">
-              <span className="text-lime text-2xl">→</span>
-            </div>
-            <h3 className="font-heading text-2xl uppercase text-white text-center mb-4">
-              View All Markets
-            </h3>
-            <p className="font-body text-sm text-white/40 text-center leading-relaxed">
-              Stocks, commodities, metals, indices & more. One powerful platform.
-            </p>
-          </motion.div>
         </div>
         </div>
         </div>
