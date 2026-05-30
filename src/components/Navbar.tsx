@@ -66,13 +66,15 @@ export default function Navbar() {
 
           {/* CTA */}
           <div className="hidden md:flex items-center gap-4">
-            <Link
-              href="/register"
+            <a
+              href="https://my.finvibescapital.com/login"
+              target="_blank"
+              rel="noopener noreferrer"
               className="group flex items-center gap-2 bg-lime text-navy font-heading text-xs uppercase tracking-widest px-6 py-3 hover:bg-white transition-colors duration-300"
             >
               Register Now
               <span className="transform group-hover:translate-x-1 transition-transform duration-300">→</span>
-            </Link>
+            </a>
           </div>
 
           {/* Mobile hamburger */}
@@ -119,13 +121,15 @@ export default function Navbar() {
               animate={{ opacity: 1, y: 0 }}
               transition={{ delay: 0.4 }}
             >
-              <Link
-                href="/register"
+              <a
+                href="https://my.finvibescapital.com/login"
+                target="_blank"
+                rel="noopener noreferrer"
                 className="mt-4 bg-lime text-navy font-heading text-sm uppercase tracking-widest px-8 py-4 inline-block"
                 onClick={() => setMenuOpen(false)}
               >
                 Register Now →
-              </Link>
+              </a>
             </motion.div>
           </motion.div>
         )}

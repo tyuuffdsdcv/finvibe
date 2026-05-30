@@ -139,7 +139,9 @@ export default function CTA() {
 
         <div className="cta-buttons flex flex-wrap gap-4 mb-24">
           <motion.a
-            href="/register"
+            href="https://my.finvibescapital.com/login"
+            target="_blank"
+            rel="noopener noreferrer"
             whileHover={{ scale: 1.02 }}
             whileTap={{ scale: 0.98 }}
             className="group flex items-center gap-3 bg-lime text-navy font-heading text-[11px] uppercase tracking-[0.2em] px-10 py-5 hover:bg-white transition-colors duration-300 text-lg"

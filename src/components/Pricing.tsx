@@ -285,7 +285,9 @@ export default function Pricing() {
               {/* CTAs */}
               <div className="pc-row mt-auto flex flex-col gap-2.5">
                 <a
-                  href="/register"
+                  href="https://my.finvibescapital.com/login"
+                  target="_blank"
+                  rel="noopener noreferrer"
                   className={`w-full py-3 font-heading text-xs uppercase tracking-widest transition-all duration-300 text-center ${
                     plan.highlighted
                       ? 'bg-lime text-navy hover:bg-lime/90'

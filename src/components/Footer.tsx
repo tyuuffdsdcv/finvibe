@@ -164,13 +164,15 @@ export default function Footer() {
               Open your account in minutes. No hidden fees.
             </p>
           </div>
-          <Link
-            href="/register"
+          <a
+            href="https://my.finvibescapital.com/login"
+            target="_blank"
+            rel="noopener noreferrer"
             className="group flex items-center gap-2 bg-lime text-navy font-heading text-xs uppercase tracking-widest px-7 py-3.5 hover:bg-navy hover:text-lime transition-colors duration-300 flex-shrink-0"
           >
             Register Now
             <span className="transform group-hover:translate-x-1 transition-transform duration-300">→</span>
-          </Link>
+          </a>
         </div>
       </div>
 
