@@ -167,12 +167,11 @@ export default function CircuitSection() {
         </div>
 
         {/* Stats */}
-        <div className="grid grid-cols-2 md:grid-cols-4 gap-px bg-white/[0.08]">
+        <div className="grid grid-cols-1 md:grid-cols-3 gap-px bg-white/[0.08]">
           {[
-            { value: '100', label: 'Products' },
-            { value: '0', label: 'Spread From' },
-            { value: '1:100', label: 'Leverage' },
-            { value: '24/5', label: 'Trading Hours' },
+            { value: '1000+', label: 'Products' },
+            { value: '0', label: 'Spreads As Low As' },
+            { value: '1:500', label: 'Leverage Up To' },
           ].map(({ value, label }) => (
             <div key={label} className="circ-stat group bg-navy px-8 py-10 hover:bg-white/[0.04] transition-colors duration-500 cursor-default">
               <div className="w-8 h-[3px] bg-lime mb-6 mx-auto" />
