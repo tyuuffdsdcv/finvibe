@@ -87,17 +87,6 @@ export default function Hero() {
       {/* ── Content ── */}
       <div className="relative z-10 h-full flex flex-col max-w-[1440px] mx-auto px-6 md:px-12 lg:px-24">
 
-        {/* Top badges */}
-        <div className="hero-badge flex justify-between items-start pt-32 md:pt-36">
-          <div className="flex items-center gap-2 border border-lime/30 rounded-full px-4 py-1.5 text-[11px] text-lime font-body uppercase tracking-[0.2em] backdrop-blur-sm">
-            <span className="w-1.5 h-1.5 rounded-full bg-lime animate-pulse" />
-            Live Markets · Dubai 2024
-          </div>
-          <div className="hidden md:block text-[11px] text-white/30 font-body uppercase tracking-[0.3em]">
-            finvibe.com
-          </div>
-        </div>
-
         {/* Main grid */}
         <div className="flex-1 flex items-center">
           <div className="w-full grid grid-cols-1 lg:grid-cols-[1.1fr_0.9fr] gap-12 xl:gap-16 2xl:gap-20 items-center">
