@@ -160,9 +160,9 @@ export default function CTA() {
         {/* Contact info */}
         <div className="pt-10 border-t border-white/[0.06] grid grid-cols-1 md:grid-cols-3 gap-8">
           {[
-            { label: 'Office', value: 'Office 505, Single Business Tower, Business Bay, Dubai' },
-            { label: 'Phone', value: '+971 50 9283890' },
-            { label: 'Email', value: 'info@finvibe.com' },
+            { label: 'Address', value: 'Ground Floor, Rodney Court Building, Rodney Bay, Gros Islet, Saint Lucia' },
+            { label: 'Phone', value: '(758) 731-0235' },
+            { label: 'Email', value: 'info@finvibescapital.com' },
           ].map((c) => (
             <div key={c.label}>
               <div className="font-body text-[11px] uppercase tracking-[0.25em] text-lime/50 mb-2">{c.label}</div>
