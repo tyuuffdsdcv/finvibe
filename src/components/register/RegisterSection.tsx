@@ -1,14 +1,57 @@
 'use client'
-import { useState } from 'react'
-import { motion } from 'framer-motion'
-import Link from 'next/link'
+import { useRef, useState } from 'react'
+import { motion, AnimatePresence } from 'framer-motion'
+
+
+type View = 'login' | 'register' | 'done'
 
 export default function RegisterSection() {
   const [form, setForm] = useState({ email: '', password: '' })
   const [showPass, setShowPass] = useState(false)
 
+  const [view, setView] = useState<View>('login')
+  const [accountType, setAccountType] = useState<'real' | 'demo'>('real')
+  const [regForm, setRegForm] = useState({ firstName: '', lastName: '', email: '', phone: '', country: '' })
+  const [submitting, setSubmitting] = useState(false)
+  const [regError, setRegError] = useState<string | null>(null)
+  const loadTimeRef = useRef<number>(Date.now())
+
   const handleLogin = (e: React.FormEvent) => {
     e.preventDefault()
+  }
+
+  const openRegister = (type: 'real' | 'demo') => {
+    setAccountType(type)
+    setRegError(null)
+    setRegForm({ firstName: '', lastName: '', email: '', phone: '', country: '' })
+    loadTimeRef.current = Date.now()
+    setView('register')
+  }
+
+  const handleRegister = async (e: React.FormEvent<HTMLFormElement>) => {
+    e.preventDefault()
+    setRegError(null)
+    setSubmitting(true)
+    const honey = (e.currentTarget.elements.namedItem('_hp') as HTMLInputElement)?.value ?? ''
+    try {
+      const res = await fetch('/api/register', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          ...regForm,
+          accountType,
+          elapsed: Date.now() - loadTimeRef.current,
+          honey,
+        }),
+      })
+      const data = await res.json()
+      if (!res.ok) { setRegError(data?.error || 'Something went wrong.'); return }
+      setView('done')
+    } catch {
+      setRegError('Network error. Please try again.')
+    } finally {
+      setSubmitting(false)
+    }
   }
 
   return (
@@ -155,32 +198,182 @@ export default function RegisterSection() {
               </div>
             </div>
 
-            {/* Registration options */}
-            <div className="relative">
-              <div className="absolute -inset-px border border-white/[0.18]" />
-              <div className="relative bg-[#0f2645] p-8">
-                <p className="font-body text-sm text-white/70 mb-6">
-                  Not yet registered to{' '}
-                  <span className="text-white">finvibescapital</span>?
-                </p>
-                <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-                  <a
-                    href="/register"
-                    className="group flex items-center justify-center gap-2 bg-navy text-white font-heading text-[11px] uppercase tracking-widest px-6 py-4 hover:bg-navy/80 transition-all duration-300"
-                  >
-                    Open Real Account
-                    <span className="transform group-hover:translate-x-1 transition-transform duration-300">→</span>
-                  </a>
-                  <a
-                    href="/register"
-                    className="group flex items-center justify-center gap-2 border border-white/30 text-white/70 font-heading text-[11px] uppercase tracking-widest px-6 py-4 hover:border-white hover:text-white transition-all duration-300"
-                  >
-                    Open Demo Account
-                    <span className="transform group-hover:translate-x-1 transition-transform duration-300">→</span>
-                  </a>
-                </div>
-              </div>
-            </div>
+            {/* Registration panel */}
+            <AnimatePresence mode="wait">
+              {view === 'login' && (
+                <motion.div
+                  key="open-btns"
+                  initial={{ opacity: 0, y: 10 }}
+                  animate={{ opacity: 1, y: 0 }}
+                  exit={{ opacity: 0, y: -10 }}
+                  transition={{ duration: 0.35 }}
+                  className="relative"
+                >
+                  <div className="absolute -inset-px border border-white/[0.18]" />
+                  <div className="relative bg-[#0f2645] p-8">
+                    <p className="font-body text-sm text-white/70 mb-6">
+                      Not yet registered to{' '}
+                      <span className="text-white">finvibescapital</span>?
+                    </p>
+                    <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                      <button
+                        onClick={() => openRegister('real')}
+                        className="group flex items-center justify-center gap-2 bg-lime text-navy font-heading text-[11px] uppercase tracking-widest px-6 py-4 hover:bg-white transition-colors duration-300"
+                      >
+                        Open Real Account
+                        <span className="transform group-hover:translate-x-1 transition-transform duration-300">→</span>
+                      </button>
+                      <button
+                        onClick={() => openRegister('demo')}
+                        className="group flex items-center justify-center gap-2 border border-white/30 text-white/70 font-heading text-[11px] uppercase tracking-widest px-6 py-4 hover:border-white hover:text-white transition-all duration-300"
+                      >
+                        Open Demo Account
+                        <span className="transform group-hover:translate-x-1 transition-transform duration-300">→</span>
+                      </button>
+                    </div>
+                  </div>
+                </motion.div>
+              )}
+
+              {view === 'register' && (
+                <motion.div
+                  key="register-form"
+                  initial={{ opacity: 0, y: 10 }}
+                  animate={{ opacity: 1, y: 0 }}
+                  exit={{ opacity: 0, y: -10 }}
+                  transition={{ duration: 0.35 }}
+                  className="relative"
+                >
+                  <div className="absolute -inset-px border border-lime/40" />
+                  <div className="relative bg-[#0f2645] p-8">
+                    <div className="flex items-center justify-between mb-6">
+                      <div>
+                        <p className="font-body text-[10px] uppercase tracking-widest text-lime/60 mb-1">
+                          {accountType === 'real' ? 'Real Account' : 'Demo Account'}
+                        </p>
+                        <h3 className="font-heading text-lg uppercase tracking-tight text-white">Create Account</h3>
+                      </div>
+                      <button
+                        onClick={() => setView('login')}
+                        className="font-body text-[11px] uppercase tracking-widest text-white/40 hover:text-white transition-colors duration-300"
+                      >
+                        ← Back
+                      </button>
+                    </div>
+
+                    <form onSubmit={handleRegister} className="space-y-4">
+                      {/* Honeypot */}
+                      <input name="_hp" type="text" tabIndex={-1} autoComplete="off" aria-hidden="true"
+                        style={{ position: 'absolute', left: '-9999px', opacity: 0, height: 0, width: 0 }} />
+
+                      <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                        <div>
+                          <label className="block font-body text-[11px] uppercase tracking-widest text-white/60 mb-2">First Name *</label>
+                          <input
+                            type="text"
+                            value={regForm.firstName}
+                            onChange={e => setRegForm({ ...regForm, firstName: e.target.value })}
+                            required
+                            placeholder="John"
+                            className="w-full bg-transparent border border-white/[0.2] text-white font-body text-sm px-4 py-3 outline-none focus:border-lime transition-colors duration-300 placeholder:text-white/30"
+                          />
+                        </div>
+                        <div>
+                          <label className="block font-body text-[11px] uppercase tracking-widest text-white/60 mb-2">Last Name</label>
+                          <input
+                            type="text"
+                            value={regForm.lastName}
+                            onChange={e => setRegForm({ ...regForm, lastName: e.target.value })}
+                            placeholder="Doe"
+                            className="w-full bg-transparent border border-white/[0.2] text-white font-body text-sm px-4 py-3 outline-none focus:border-lime transition-colors duration-300 placeholder:text-white/30"
+                          />
+                        </div>
+                      </div>
+
+                      <div>
+                        <label className="block font-body text-[11px] uppercase tracking-widest text-white/60 mb-2">Email *</label>
+                        <input
+                          type="email"
+                          value={regForm.email}
+                          onChange={e => setRegForm({ ...regForm, email: e.target.value })}
+                          required
+                          placeholder="john@example.com"
+                          className="w-full bg-transparent border border-white/[0.2] text-white font-body text-sm px-4 py-3 outline-none focus:border-lime transition-colors duration-300 placeholder:text-white/30"
+                        />
+                      </div>
+
+                      <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                        <div>
+                          <label className="block font-body text-[11px] uppercase tracking-widest text-white/60 mb-2">Phone</label>
+                          <input
+                            type="tel"
+                            value={regForm.phone}
+                            onChange={e => setRegForm({ ...regForm, phone: e.target.value })}
+                            placeholder="+1 (758) 000-0000"
+                            className="w-full bg-transparent border border-white/[0.2] text-white font-body text-sm px-4 py-3 outline-none focus:border-lime transition-colors duration-300 placeholder:text-white/30"
+                          />
+                        </div>
+                        <div>
+                          <label className="block font-body text-[11px] uppercase tracking-widest text-white/60 mb-2">Country</label>
+                          <input
+                            type="text"
+                            value={regForm.country}
+                            onChange={e => setRegForm({ ...regForm, country: e.target.value })}
+                            placeholder="Saint Lucia"
+                            className="w-full bg-transparent border border-white/[0.2] text-white font-body text-sm px-4 py-3 outline-none focus:border-lime transition-colors duration-300 placeholder:text-white/30"
+                          />
+                        </div>
+                      </div>
+
+                      {regError && (
+                        <p role="alert" className="font-body text-sm text-red-400">{regError}</p>
+                      )}
+
+                      <button
+                        type="submit"
+                        disabled={submitting}
+                        className="group w-full flex items-center justify-center gap-3 bg-lime text-navy font-heading text-xs uppercase tracking-widest px-8 py-4 hover:bg-white transition-colors duration-300 disabled:opacity-60 disabled:cursor-not-allowed"
+                      >
+                        {submitting ? 'Submitting…' : `Open ${accountType === 'real' ? 'Real' : 'Demo'} Account`}
+                        {!submitting && (
+                          <span className="transform group-hover:translate-x-1 transition-transform duration-300">→</span>
+                        )}
+                      </button>
+                    </form>
+                  </div>
+                </motion.div>
+              )}
+
+              {view === 'done' && (
+                <motion.div
+                  key="done"
+                  initial={{ opacity: 0, scale: 0.95 }}
+                  animate={{ opacity: 1, scale: 1 }}
+                  transition={{ duration: 0.5, ease: [0.16, 1, 0.3, 1] }}
+                  className="relative"
+                >
+                  <div className="absolute -inset-px border border-lime/40" />
+                  <div className="relative bg-[#0f2645] p-10 text-center">
+                    <div className="w-14 h-14 rounded-full bg-lime/20 border border-lime/40 flex items-center justify-center mx-auto mb-5">
+                      <svg className="w-6 h-6 fill-lime" viewBox="0 0 24 24">
+                        <path d="M9 16.17L4.83 12l-1.42 1.41L9 19 21 7l-1.41-1.41L9 16.17z" />
+                      </svg>
+                    </div>
+                    <p className="font-heading text-base uppercase text-lime mb-2">Request Received</p>
+                    <p className="font-body text-sm text-white/50 mb-6">
+                      Our team will contact you within 24 hours to complete your{' '}
+                      {accountType === 'real' ? 'real' : 'demo'} account setup.
+                    </p>
+                    <button
+                      onClick={() => setView('login')}
+                      className="font-body text-[11px] uppercase tracking-widest text-white/40 hover:text-lime transition-colors duration-300"
+                    >
+                      ← Back to Login
+                    </button>
+                  </div>
+                </motion.div>
+              )}
+            </AnimatePresence>
           </motion.div>
         </div>
       </div>

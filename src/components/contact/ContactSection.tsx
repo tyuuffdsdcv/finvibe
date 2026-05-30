@@ -143,13 +143,36 @@ function AnimatedInput({
 export default function ContactSection() {
   const [form, setForm] = useState({ firstName: '', lastName: '', phone: '', email: '', message: '' })
   const [sent, setSent] = useState(false)
+  const [submitting, setSubmitting] = useState(false)
+  const [error, setError] = useState<string | null>(null)
   const [hoverInfo, setHoverInfo] = useState<number | null>(null)
   const sectionRef = useRef<HTMLElement>(null)
+  const loadTimeRef = useRef<number>(Date.now())
   const inView = useInView(sectionRef, { once: true, margin: '-80px' })
 
-  const handleSubmit = (e: React.FormEvent) => {
+  const handleSubmit = async (e: React.FormEvent<HTMLFormElement>) => {
     e.preventDefault()
-    setSent(true)
+    setError(null)
+    setSubmitting(true)
+    const honey = (e.currentTarget.elements.namedItem('_hp') as HTMLInputElement)?.value ?? ''
+    try {
+      const res = await fetch('/api/contact', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          ...form,
+          elapsed: Date.now() - loadTimeRef.current,
+          honey,
+        }),
+      })
+      const data = await res.json()
+      if (!res.ok) { setError(data?.error || 'Something went wrong.'); return }
+      setSent(true)
+    } catch {
+      setError('Network error. Please try again.')
+    } finally {
+      setSubmitting(false)
+    }
   }
 
   const containerVariants = {
@@ -386,6 +409,9 @@ export default function ContactSection() {
                       animate={{ opacity: 1 }}
                       exit={{ opacity: 0 }}
                     >
+                      {/* Honeypot — invisible to humans, filled by bots */}
+                      <input name="_hp" type="text" tabIndex={-1} autoComplete="off" aria-hidden="true"
+                        style={{ position: 'absolute', left: '-9999px', opacity: 0, height: 0, width: 0 }} />
                       <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                         <AnimatedInput
                           label="First Name"
@@ -426,11 +452,16 @@ export default function ContactSection() {
                         rows={5}
                       />
 
+                      {error && (
+                        <p role="alert" className="font-body text-sm text-red-400">{error}</p>
+                      )}
+
                       <motion.button
                         type="submit"
-                        whileHover={{ scale: 1.01 }}
-                        whileTap={{ scale: 0.98 }}
-                        className="group relative w-full flex items-center justify-center gap-3 bg-lime text-navy font-heading text-xs uppercase tracking-widest px-8 py-4 overflow-hidden"
+                        disabled={submitting}
+                        whileHover={{ scale: submitting ? 1 : 1.01 }}
+                        whileTap={{ scale: submitting ? 1 : 0.98 }}
+                        className="group relative w-full flex items-center justify-center gap-3 bg-lime text-navy font-heading text-xs uppercase tracking-widest px-8 py-4 overflow-hidden disabled:opacity-60 disabled:cursor-not-allowed"
                       >
                         {/* Shimmer sweep */}
                         <motion.span
@@ -439,14 +470,16 @@ export default function ContactSection() {
                           whileHover={{ x: '150%' }}
                           transition={{ duration: 0.5, ease: 'easeInOut' }}
                         />
-                        <span className="relative">Send Message</span>
-                        <motion.span
-                          className="relative"
-                          animate={{ x: [0, 4, 0] }}
-                          transition={{ duration: 1.5, repeat: Infinity, ease: 'easeInOut' }}
-                        >
-                          →
-                        </motion.span>
+                        <span className="relative">{submitting ? 'Sending…' : 'Send Message'}</span>
+                        {!submitting && (
+                          <motion.span
+                            className="relative"
+                            animate={{ x: [0, 4, 0] }}
+                            transition={{ duration: 1.5, repeat: Infinity, ease: 'easeInOut' }}
+                          >
+                            →
+                          </motion.span>
+                        )}
                       </motion.button>
                     </motion.form>
                   )}
