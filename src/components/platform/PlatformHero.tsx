@@ -120,7 +120,7 @@ export default function PlatformHero() {
             {/* Right - Platform demo video */}
             <div className="ph-terminal hidden lg:flex flex-col relative">
               <div className="absolute -inset-6 bg-lime/[0.04] blur-3xl rounded-3xl pointer-events-none" />
-              <div className="relative z-10 border border-lime/20 rounded-2xl overflow-hidden shadow-[0_0_80px_rgba(206,255,0,0.08)]">
+              <div className="relative z-10 overflow-hidden" style={{ maskImage: 'radial-gradient(ellipse 90% 85% at 50% 50%, black 40%, transparent 100%)', WebkitMaskImage: 'radial-gradient(ellipse 90% 85% at 50% 50%, black 40%, transparent 100%)' }}>
                 <video
                   src="/platform-demo.mp4"
                   autoPlay
