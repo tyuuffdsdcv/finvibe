@@ -232,7 +232,7 @@ export default function Pricing() {
           {PLANS.map((plan) => (
             <div
               key={plan.name}
-              className={`pc-card relative border flex flex-col p-6 md:p-7 lg:p-8 ${
+              className={`pc-card relative border flex flex-col p-6 md:p-7 lg:p-8 transition-transform duration-300 hover:scale-[1.04] hover:z-10 ${
                 plan.highlighted
                   ? 'bg-navy border-lime/30 shadow-2xl'
                   : 'bg-white/[0.04] border-white/[0.1]'
@@ -249,7 +249,7 @@ export default function Pricing() {
               {/* Name */}
               <div className="pc-row mb-6">
                 <div className={`w-7 h-0.5 mb-3 ${plan.highlighted ? 'bg-lime' : 'bg-white/20'}`} />
-                <h3 className={`font-heading text-xl md:text-2xl uppercase tracking-wide ${plan.highlighted ? 'text-white' : 'text-white'}`}>
+                <h3 className="font-heading text-xl md:text-2xl tracking-wide text-white whitespace-nowrap truncate">
                   {plan.name}
                 </h3>
               </div>
