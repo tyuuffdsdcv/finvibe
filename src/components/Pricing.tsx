@@ -7,33 +7,51 @@ gsap.registerPlugin(ScrollTrigger)
 
 const PLANS = [
   {
-    name: 'Standard',
+    name: 'Standard STP',
     deposit: '$100',
     depositLabel: 'Minimum Deposit',
-    commission: '0°',
-    leverage: 'up to 1:500',
-    tradeSize: 'from 0.01',
+    spreads: 'Standard',
+    commission: '0',
+    leverage: 'Dynamic',
+    tradeSize: 'From 0.01',
+    swap: null,
     features: [],
     highlighted: false,
   },
   {
-    name: 'Advance',
-    deposit: '$1,000',
+    name: 'Advance VIP',
+    deposit: '$25,000',
     depositLabel: 'Minimum Deposit',
-    commission: '0°',
-    leverage: 'up to 1:300',
-    tradeSize: 'from 0.01',
-    features: ['Ideal for high-volume traders', 'No dealing desk intervention'],
+    spreads: 'Tight',
+    commission: '0',
+    leverage: 'Dynamic',
+    tradeSize: 'From 0.01',
+    swap: null,
+    features: [],
     highlighted: true,
   },
   {
-    name: 'Ultimate',
-    deposit: '$5,000+',
-    depositLabel: 'Deposits Above',
-    commission: null,
-    leverage: null,
-    tradeSize: null,
-    features: ['Meta Trader 5 Platform', 'Phone Web Desk', 'Fund Your Avenue'],
+    name: 'RAW Account',
+    deposit: '$50,000',
+    depositLabel: 'Minimum Deposit',
+    spreads: 'Ultra-Low',
+    commission: 'Minimal',
+    leverage: 'Dynamic',
+    tradeSize: 'From 0.01',
+    swap: null,
+    features: [],
+    highlighted: false,
+  },
+  {
+    name: 'Standard Islamic',
+    deposit: '$100',
+    depositLabel: 'Minimum Deposit',
+    spreads: 'Standard',
+    commission: '0',
+    leverage: 'Up to 1:500',
+    tradeSize: 'From 0.01',
+    swap: 'Free For 14 Days',
+    features: [],
     highlighted: false,
   },
 ]
@@ -210,7 +228,7 @@ export default function Pricing() {
         </div>
 
         {/* Cards */}
-        <div className="pc-cards grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5 lg:gap-7">
+        <div className="pc-cards grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 gap-5 lg:gap-7">
           {PLANS.map((plan) => (
             <div
               key={plan.name}
@@ -247,8 +265,14 @@ export default function Pricing() {
               </div>
 
               {/* Stats rows */}
-              {(plan.commission || plan.leverage || plan.tradeSize) && (
+              {(plan.spreads || plan.commission || plan.leverage || plan.tradeSize || plan.swap) && (
                 <div className={`divide-y mb-6 ${plan.highlighted ? 'divide-white/[0.08]' : 'divide-white/[0.07]'}`}>
+                  {plan.spreads && (
+                    <div className="pc-row flex justify-between py-2.5">
+                      <span className={`font-body text-xs ${plan.highlighted ? 'text-white/50' : 'text-white/45'}`}>Spreads</span>
+                      <span className={`font-heading text-xs ${plan.highlighted ? 'text-white' : 'text-white'}`}>{plan.spreads}</span>
+                    </div>
+                  )}
                   {plan.commission && (
                     <div className="pc-row flex justify-between py-2.5">
                       <span className={`font-body text-xs ${plan.highlighted ? 'text-white/50' : 'text-white/45'}`}>Commission</span>
@@ -265,6 +289,12 @@ export default function Pricing() {
                     <div className="pc-row flex justify-between py-2.5">
                       <span className={`font-body text-xs ${plan.highlighted ? 'text-white/50' : 'text-white/45'}`}>Trade Size</span>
                       <span className={`font-heading text-xs ${plan.highlighted ? 'text-white' : 'text-white'}`}>{plan.tradeSize}</span>
+                    </div>
+                  )}
+                  {plan.swap && (
+                    <div className="pc-row flex justify-between py-2.5">
+                      <span className={`font-body text-xs ${plan.highlighted ? 'text-white/50' : 'text-white/45'}`}>Swap</span>
+                      <span className={`font-heading text-xs ${plan.highlighted ? 'text-white' : 'text-white'}`}>{plan.swap}</span>
                     </div>
                   )}
                 </div>
