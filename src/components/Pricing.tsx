@@ -179,7 +179,7 @@ export default function Pricing() {
       {/* Ambient glow */}
       <div className="absolute top-0 left-0 w-[500px] h-[500px] rounded-full bg-white/[0.04] blur-[120px] pointer-events-none" />
 
-      <div className="w-full max-w-[1440px] mx-auto px-6 md:px-12 lg:px-24 py-20 md:py-24 lg:py-32 min-h-screen flex flex-col justify-center">
+      <div className="w-full mx-auto px-6 md:px-12 lg:px-24 py-20 md:py-24 lg:py-32 min-h-screen flex flex-col justify-center">
 
         {/* Header */}
         <div className="mb-10 md:mb-14 flex flex-col lg:flex-row lg:items-end gap-6 lg:gap-8 lg:justify-between">
@@ -228,7 +228,7 @@ export default function Pricing() {
         </div>
 
         {/* Cards */}
-        <div className="pc-cards grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 gap-5 lg:gap-7">
+        <div className="px-[15%] pc-cards grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 gap-5 lg:gap-7">
           {PLANS.map((plan) => (
             <div
               key={plan.name}
