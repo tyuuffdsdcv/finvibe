@@ -1,0 +1,50 @@
+{
+  "contact": {
+    "meta": {
+      "title": "Contact Us - FinVibe Capital",
+      "description": "Get in touch with FinVibe Capital. Visit us at Rodney Court Building, Rodney Bay, Saint Lucia, or send us a message."
+    },
+    "ticker": "FinVibe Capital · Get In Touch · Contact Us · We Reply Within 24h · ",
+    "eyebrow": "Get In Touch",
+    "heading": {
+      "main": "CONTACT ",
+      "accent": "US"
+    },
+    "subtext": "Have questions about our platform or services? Reach out and our team will respond within 24 hours.",
+    "info": [
+      {
+        "label": "Address",
+        "value": "Ground Floor, Rodney Court Building, Rodney Bay, Gros Islet, Saint Lucia",
+        "href": null
+      },
+      {
+        "label": "Phone",
+        "value": "(758) 731-0235",
+        "href": "tel:+17587310235"
+      },
+      {
+        "label": "Email",
+        "value": "info@finvibescapital.com",
+        "href": "mailto:info@finvibescapital.com"
+      }
+    ],
+    "signature": "FinVibe Capital",
+    "form": {
+      "heading": "Send a Message",
+      "fields": {
+        "firstName": { "label": "First Name", "placeholder": "John" },
+        "lastName": { "label": "Last Name", "placeholder": "Doe" },
+        "phone": { "label": "Phone Number", "placeholder": "+1 (758) 000-0000" },
+        "email": { "label": "Email", "placeholder": "john@example.com" },
+        "message": { "label": "Message", "placeholder": "How can we help you?" }
+      },
+      "submitIdle": "Send Message",
+      "submitBusy": "Sending…",
+      "errorNetwork": "Network error. Please try again.",
+      "success": {
+        "heading": "Message Sent",
+        "body": "We’ll get back to you within 24 hours."
+      }
+    }
+  }
+}

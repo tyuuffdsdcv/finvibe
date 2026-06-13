@@ -1,39 +1,23 @@
 'use client'
 import { useState, useRef, useEffect } from 'react'
 import { motion, useInView, useMotionValue, useSpring, AnimatePresence } from 'framer-motion'
+import t from '@/data/text.json'
 
-const INFO = [
-  {
-    icon: (
-      <svg className="w-5 h-5 fill-lime" viewBox="0 0 24 24">
-        <path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5c-1.38 0-2.5-1.12-2.5-2.5s1.12-2.5 2.5-2.5 2.5 1.12 2.5 2.5-1.12 2.5-2.5 2.5z" />
-      </svg>
-    ),
-    label: 'Address',
-    value: 'Ground Floor, Rodney Court Building, Rodney Bay, Gros Islet, Saint Lucia',
-    href: null,
-  },
-  {
-    icon: (
-      <svg className="w-5 h-5 fill-lime" viewBox="0 0 24 24">
-        <path d="M6.62 10.79c1.44 2.83 3.76 5.14 6.59 6.59l2.2-2.2c.27-.27.67-.36 1.02-.24 1.12.37 2.33.57 3.57.57.55 0 1 .45 1 1V20c0 .55-.45 1-1 1-9.39 0-17-7.61-17-17 0-.55.45-1 1-1h3.5c.55 0 1 .45 1 1 0 1.25.2 2.45.57 3.57.11.35.03.74-.25 1.02l-2.2 2.2z" />
-      </svg>
-    ),
-    label: 'Phone',
-    value: '(758) 731-0235',
-    href: 'tel:+17587310235',
-  },
-  {
-    icon: (
-      <svg className="w-5 h-5 fill-lime" viewBox="0 0 24 24">
-        <path d="M20 4H4c-1.1 0-1.99.9-1.99 2L2 18c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zm0 4l-8 5-8-5V6l8 5 8-5v2z" />
-      </svg>
-    ),
-    label: 'Email',
-    value: 'info@finvibescapital.com',
-    href: 'mailto:info@finvibescapital.com',
-  },
+const c = t.contact
+
+const INFO_ICONS = [
+  <svg key="address" className="w-5 h-5 fill-lime" viewBox="0 0 24 24">
+    <path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5c-1.38 0-2.5-1.12-2.5-2.5s1.12-2.5 2.5-2.5 2.5 1.12 2.5 2.5-1.12 2.5-2.5 2.5z" />
+  </svg>,
+  <svg key="phone" className="w-5 h-5 fill-lime" viewBox="0 0 24 24">
+    <path d="M6.62 10.79c1.44 2.83 3.76 5.14 6.59 6.59l2.2-2.2c.27-.27.67-.36 1.02-.24 1.12.37 2.33.57 3.57.57.55 0 1 .45 1 1V20c0 .55-.45 1-1 1-9.39 0-17-7.61-17-17 0-.55.45-1 1-1h3.5c.55 0 1 .45 1 1 0 1.25.2 2.45.57 3.57.11.35.03.74-.25 1.02l-2.2 2.2z" />
+  </svg>,
+  <svg key="email" className="w-5 h-5 fill-lime" viewBox="0 0 24 24">
+    <path d="M20 4H4c-1.1 0-1.99.9-1.99 2L2 18c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zm0 4l-8 5-8-5V6l8 5 8-5v2z" />
+  </svg>,
 ]
+
+const INFO = c.info.map((item, i) => ({ ...item, icon: INFO_ICONS[i] }))
 
 function FloatingOrb({ className }: { className: string }) {
   return (
@@ -169,7 +153,7 @@ export default function ContactSection() {
       if (!res.ok) { setError(data?.error || 'Something went wrong.'); return }
       setSent(true)
     } catch {
-      setError('Network error. Please try again.')
+      setError(c.form.errorNetwork)
     } finally {
       setSubmitting(false)
     }
@@ -202,7 +186,7 @@ export default function ContactSection() {
         >
           {[...Array(6)].map((_, i) => (
             <span key={i} className="font-body text-[9px] uppercase tracking-[0.4em] text-lime/25 py-1">
-              FinVibe Capital · Get In Touch · Contact Us · We Reply Within 24h ·&nbsp;
+              {c.ticker}
             </span>
           ))}
         </motion.div>
@@ -218,14 +202,14 @@ export default function ContactSection() {
           className="mb-20"
         >
           <motion.p variants={itemVariants} className="font-body text-[11px] uppercase tracking-[0.3em] text-lime/70 mb-5">
-            Get In Touch
+            {c.eyebrow}
           </motion.p>
           <div className="overflow-hidden">
             <motion.h1
               variants={{ hidden: { y: '100%' }, visible: { y: 0, transition: { duration: 0.9, ease: [0.76, 0, 0.24, 1] } } }}
               className="font-heading text-[clamp(2.5rem,6vw,7rem)] leading-[0.88] tracking-tight uppercase text-white"
             >
-              CONTACT <span className="text-lime">US</span>
+              {c.heading.main}<span className="text-lime">{c.heading.accent}</span>
             </motion.h1>
           </div>
           <motion.div
@@ -245,7 +229,7 @@ export default function ContactSection() {
             animate={inView ? 'visible' : 'hidden'}
           >
             <motion.p variants={itemVariants} className="font-body text-white/45 text-base leading-relaxed mb-14 max-w-md">
-              Have questions about our platform or services? Reach out and our team will respond within 24 hours.
+              {c.subtext}
             </motion.p>
 
             <div className="space-y-4">
@@ -313,7 +297,7 @@ export default function ContactSection() {
                 animate={inView ? { width: 48 } : {}}
                 transition={{ delay: 0.8, duration: 0.6 }}
               />
-              <span className="font-body text-[10px] uppercase tracking-[0.35em] text-white/20">FinVibe Capital</span>
+              <span className="font-body text-[10px] uppercase tracking-[0.35em] text-white/20">{c.signature}</span>
             </motion.div>
           </motion.div>
 
@@ -360,7 +344,7 @@ export default function ContactSection() {
                     animate={{ scale: [1, 1.4, 1], opacity: [1, 0.5, 1] }}
                     transition={{ duration: 1.8, repeat: Infinity }}
                   />
-                  <h2 className="font-heading text-xl uppercase tracking-tight text-white">Send a Message</h2>
+                  <h2 className="font-heading text-xl uppercase tracking-tight text-white">{c.form.heading}</h2>
                 </div>
 
                 <AnimatePresence mode="wait">
@@ -389,7 +373,7 @@ export default function ContactSection() {
                         transition={{ delay: 0.3 }}
                         className="font-heading text-lg uppercase text-lime mb-2"
                       >
-                        Message Sent
+                        {c.form.success.heading}
                       </motion.p>
                       <motion.p
                         initial={{ opacity: 0, y: 10 }}
@@ -397,7 +381,7 @@ export default function ContactSection() {
                         transition={{ delay: 0.4 }}
                         className="font-body text-sm text-white/50"
                       >
-                        We&apos;ll get back to you within 24 hours.
+                        {c.form.success.body}
                       </motion.p>
                     </motion.div>
                   ) : (
@@ -414,40 +398,40 @@ export default function ContactSection() {
                         style={{ position: 'absolute', left: '-9999px', opacity: 0, height: 0, width: 0 }} />
                       <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                         <AnimatedInput
-                          label="First Name"
+                          label={c.form.fields.firstName.label}
                           value={form.firstName}
                           onChange={e => setForm({ ...form, firstName: e.target.value })}
-                          placeholder="John"
+                          placeholder={c.form.fields.firstName.placeholder}
                           required
                         />
                         <AnimatedInput
-                          label="Last Name"
+                          label={c.form.fields.lastName.label}
                           value={form.lastName}
                           onChange={e => setForm({ ...form, lastName: e.target.value })}
-                          placeholder="Doe"
+                          placeholder={c.form.fields.lastName.placeholder}
                           required
                         />
                       </div>
                       <AnimatedInput
-                        label="Phone Number"
+                        label={c.form.fields.phone.label}
                         type="tel"
                         value={form.phone}
                         onChange={e => setForm({ ...form, phone: e.target.value })}
-                        placeholder="+1 (758) 000-0000"
+                        placeholder={c.form.fields.phone.placeholder}
                       />
                       <AnimatedInput
-                        label="Email"
+                        label={c.form.fields.email.label}
                         type="email"
                         value={form.email}
                         onChange={e => setForm({ ...form, email: e.target.value })}
-                        placeholder="john@example.com"
+                        placeholder={c.form.fields.email.placeholder}
                         required
                       />
                       <AnimatedInput
-                        label="Message"
+                        label={c.form.fields.message.label}
                         value={form.message}
                         onChange={e => setForm({ ...form, message: e.target.value })}
-                        placeholder="How can we help you?"
+                        placeholder={c.form.fields.message.placeholder}
                         required
                         rows={5}
                       />
@@ -470,7 +454,7 @@ export default function ContactSection() {
                           whileHover={{ x: '150%' }}
                           transition={{ duration: 0.5, ease: 'easeInOut' }}
                         />
-                        <span className="relative">{submitting ? 'Sending…' : 'Send Message'}</span>
+                        <span className="relative">{submitting ? c.form.submitBusy : c.form.submitIdle}</span>
                         {!submitting && (
                           <motion.span
                             className="relative"

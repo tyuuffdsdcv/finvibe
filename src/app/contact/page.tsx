@@ -3,11 +3,11 @@ import Navbar from '@/components/Navbar'
 import Footer from '@/components/Footer'
 import ContactSection from '@/components/contact/ContactSection'
 import RiskDisclaimer from '@/components/platform/RiskDisclaimer'
+import t from '@/data/text.json'
 
 export const metadata: Metadata = {
-  title: 'Contact Us - FinVibe Capital',
-  description:
-    'Get in touch with FinVibe Capital. Visit us at Rodney Court Building, Rodney Bay, Saint Lucia, or send us a message.',
+  title: t.contact.meta.title,
+  description: t.contact.meta.description,
 }
 
 export default function ContactPage() {
