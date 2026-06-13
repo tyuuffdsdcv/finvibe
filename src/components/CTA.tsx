@@ -3,8 +3,12 @@ import { useEffect, useRef } from 'react'
 import { motion } from 'framer-motion'
 import gsap from 'gsap'
 import { ScrollTrigger } from 'gsap/ScrollTrigger'
+import t from '@/data/text.json'
 
 gsap.registerPlugin(ScrollTrigger)
+
+const cta = t.cta
+const ctaContact = t.contact.info
 
 export default function CTA() {
   const sectionRef = useRef<HTMLDivElement>(null)
@@ -112,18 +116,18 @@ export default function CTA() {
         >
           <div className="w-6 h-px bg-lime" />
           <span className="font-body text-[11px] uppercase tracking-[0.3em] text-lime/70">
-            Your Move
+            {cta.tag}
           </span>
         </motion.div>
 
         {/* Headline */}
         <div className="cta-headline mb-10">
-          {[['YOUR'], ['MONEY,'], ['OUR', 'MISSION']].map((line, li) => (
+          {cta.heading.lines.map((line, li) => (
             <div key={li} className="flex flex-wrap gap-x-[0.25em]">
               {line.map((word) => (
                 <div key={word} className="overflow-hidden">
                   <span className="cta-word block font-heading text-[clamp(3.5rem,9vw,9.5rem)] leading-[0.88] tracking-tighter uppercase text-white">
-                    {word === 'MISSION' ? (
+                    {word === cta.heading.accent ? (
                       <span className="text-lime">{word}</span>
                     ) : word}
                   </span>
@@ -134,38 +138,34 @@ export default function CTA() {
         </div>
 
         <p className="cta-sub mb-12 text-white/40 font-body text-lg leading-relaxed max-w-lg">
-          You deserve the best. Trade with ultra-low commissions, lightning-fast execution, and the security of a globally trusted broker. Make your move today.
+          {cta.subtext}
         </p>
 
         <div className="cta-buttons flex flex-wrap gap-4 mb-24">
           <motion.a
-            href="https://my.finvibescapital.com/login"
+            href={cta.buttons[0].href}
             target="_blank"
             rel="noopener noreferrer"
             whileHover={{ scale: 1.02 }}
             whileTap={{ scale: 0.98 }}
             className="group flex items-center gap-3 bg-lime text-navy font-heading text-[11px] uppercase tracking-[0.2em] px-10 py-5 hover:bg-white transition-colors duration-300 text-lg"
           >
-            Start Trading Now
+            {cta.buttons[0].label}
             <span className="transform group-hover:translate-x-1 transition-transform duration-300">→</span>
           </motion.a>
           <motion.a
-            href="/platform"
+            href={cta.buttons[1].href}
             whileHover={{ scale: 1.02 }}
             whileTap={{ scale: 0.98 }}
             className="group flex items-center gap-3 border border-white/20 text-white font-heading text-[11px] uppercase tracking-[0.2em] px-10 py-5 hover:border-lime/40 hover:text-lime transition-all duration-300"
           >
-            Explore Markets
+            {cta.buttons[1].label}
           </motion.a>
         </div>
 
         {/* Contact info */}
         <div className="pt-10 border-t border-white/[0.06] grid grid-cols-1 md:grid-cols-3 gap-8">
-          {[
-            { label: 'Address', value: 'Ground Floor, Rodney Court Building, Rodney Bay, Gros Islet, Saint Lucia' },
-            { label: 'Phone', value: '(758) 731-0235' },
-            { label: 'Email', value: 'info@finvibescapital.com' },
-          ].map((c) => (
+          {ctaContact.map((c) => (
             <div key={c.label}>
               <div className="font-body text-[11px] uppercase tracking-[0.25em] text-lime/50 mb-2">{c.label}</div>
               <div className="font-body text-white/60 text-sm">{c.value}</div>

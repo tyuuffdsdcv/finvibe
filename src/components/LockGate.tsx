@@ -1,6 +1,9 @@
 'use client'
 import { useState, useEffect, useRef, useCallback } from 'react'
 import { motion, AnimatePresence } from 'framer-motion'
+import t from '@/data/text.json'
+
+const lg = t.lockGate
 
 type Phase = 'locked' | 'turning' | 'open'
 
@@ -345,7 +348,7 @@ export default function LockGate({ children }: { children: React.ReactNode }) {
                   marginBottom: 18,
                 }}
               >
-                ✦ &nbsp; FinVibe &nbsp; ✦
+                {lg.brand}
               </motion.div>
 
               <div style={{
@@ -360,7 +363,7 @@ export default function LockGate({ children }: { children: React.ReactNode }) {
                 backgroundClip: 'text',
                 transition: 'background-image 0.1s',
               }}>
-                UNLOCK
+                {lg.headline}
               </div>
 
               <div style={{
@@ -373,7 +376,7 @@ export default function LockGate({ children }: { children: React.ReactNode }) {
                 marginTop: 12,
                 transition: 'color 0.1s',
               }}>
-                Strategic Growth
+                {lg.subheadline}
               </div>
             </motion.div>
 
@@ -407,10 +410,10 @@ export default function LockGate({ children }: { children: React.ReactNode }) {
                 }}
               >
                 {phase === 'turning'
-                  ? '✦  Unlocking...'
+                  ? lg.hints.turning
                   : proximity > 0.55
-                  ? '✦  Insert key...'
-                  : 'Move your key to the lock'}
+                  ? lg.hints.near
+                  : lg.hints.default}
               </motion.p>
             </motion.div>
           </motion.div>
@@ -450,7 +453,7 @@ export default function LockGate({ children }: { children: React.ReactNode }) {
                 filter: 'drop-shadow(0 0 48px rgba(206,255,0,0.6))',
               }}
             >
-              UNLOCKED
+              {lg.unlocked.headline}
             </motion.div>
             <motion.div
               initial={{ opacity: 0, y: 8 }}
@@ -466,7 +469,7 @@ export default function LockGate({ children }: { children: React.ReactNode }) {
                 marginTop: 14,
               }}
             >
-              Strategic Growth
+              {lg.unlocked.subheadline}
             </motion.div>
           </motion.div>
         )}

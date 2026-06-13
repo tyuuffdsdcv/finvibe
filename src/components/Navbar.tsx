@@ -2,13 +2,9 @@
 import { useEffect, useState } from 'react'
 import { motion, AnimatePresence } from 'framer-motion'
 import Link from 'next/link'
+import t from '@/data/text.json'
 
-const NAV_LINKS = [
-  { label: 'Home', href: '/' },
-  { label: 'Mission & Vision', href: '/mission' },
-  { label: 'Platform', href: '/platform' },
-  { label: 'Contact Us', href: '/contact' },
-]
+const { links: NAV_LINKS, cta: NAV_CTA } = t.navbar
 
 export default function Navbar() {
   const [scrolled, setScrolled] = useState(false)
@@ -72,7 +68,7 @@ export default function Navbar() {
               rel="noopener noreferrer"
               className="group flex items-center gap-2 bg-lime text-navy font-heading text-xs uppercase tracking-widest px-6 py-3 hover:bg-white transition-colors duration-300"
             >
-              Register Now
+              {NAV_CTA}
               <span className="transform group-hover:translate-x-1 transition-transform duration-300">→</span>
             </a>
           </div>
@@ -128,7 +124,7 @@ export default function Navbar() {
                 className="mt-4 bg-lime text-navy font-heading text-sm uppercase tracking-widest px-8 py-4 inline-block"
                 onClick={() => setMenuOpen(false)}
               >
-                Register Now →
+                {NAV_CTA} →
               </a>
             </motion.div>
           </motion.div>

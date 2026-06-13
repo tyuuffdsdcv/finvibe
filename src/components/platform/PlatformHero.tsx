@@ -3,10 +3,12 @@ import { useEffect, useRef } from 'react'
 import gsap from 'gsap'
 import { ScrollTrigger } from 'gsap/ScrollTrigger'
 import GradientBlinds from './GradientBlinds'
+import t from '@/data/text.json'
 
 gsap.registerPlugin(ScrollTrigger)
 
-const HEADLINE = ['EXPERIENCE', 'NEXT-GEN', 'TRADING']
+const ph = t.platform.hero
+const HEADLINE = ph.headline
 
 const BLINDS_COLORS = ['#0a0f1a', '#ceff00', '#0a3020', '#0a0f1a']
 
@@ -96,7 +98,7 @@ export default function PlatformHero() {
               <div className="ph-divider origin-left mt-8 w-20 h-0.5 bg-lime" />
 
               <p className="ph-sub mt-6 text-white/60 font-body text-base md:text-lg leading-relaxed max-w-md">
-                Multi-asset platform, advanced charting, and algorithmic trading - all in one powerful terminal.
+                {ph.subtext}
               </p>
 
               <div className="mt-10 flex flex-wrap gap-4">
@@ -104,14 +106,14 @@ export default function PlatformHero() {
                   href="#what-is-mt5"
                   className="ph-cta group flex items-center gap-3 bg-lime text-navy font-heading text-[11px] uppercase tracking-[0.2em] px-8 py-4 hover:bg-white transition-colors duration-300"
                 >
-                  Explore MT5
+                  {ph.cta1}
                   <span className="transform group-hover:translate-x-1 transition-transform duration-300">→</span>
                 </a>
                 <a
                   href="#core-services"
                   className="ph-cta group flex items-center gap-3 border border-white/30 text-white font-heading text-[11px] uppercase tracking-[0.2em] px-8 py-4 hover:border-lime/60 hover:text-lime transition-all duration-300"
                 >
-                  Core Features
+                  {ph.cta2}
                   <span className="transform group-hover:translate-x-1 transition-transform duration-300">→</span>
                 </a>
               </div>

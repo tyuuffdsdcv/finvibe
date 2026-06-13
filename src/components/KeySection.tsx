@@ -3,12 +3,12 @@ import { useEffect, useRef } from 'react'
 import { motion } from 'framer-motion'
 import gsap from 'gsap'
 import { ScrollTrigger } from 'gsap/ScrollTrigger'
+import t from '@/data/text.json'
 
 gsap.registerPlugin(ScrollTrigger)
 
-const TAGLINES = [
-  'EXPERIENCE', 'MAGICAL', 'TRADING', 'WITH MT5',
-]
+const k = t.keySection
+const TAGLINES = k.taglines
 
 export default function KeySection() {
   const sectionRef = useRef<HTMLDivElement>(null)
@@ -166,10 +166,7 @@ export default function KeySection() {
 
           {/* Body copy */}
           <p className="key-body font-body text-white/45 text-base leading-relaxed max-w-md mb-10">
-            Trade on desktop and mobile with 80+ indicators and real-time analytics. Access
-            transparent market depth, multiple markets from one platform, and execute instantly
-            with one-click orders. You also get customizable charts to match your personal
-            trading style every day.
+            {k.body}
           </p>
 
           {/* MT5 Download buttons */}
@@ -184,7 +181,7 @@ export default function KeySection() {
               <svg className="w-3.5 h-3.5" viewBox="0 0 24 24" fill="currentColor">
                 <path d="M18.71 19.5c-.83 1.24-1.71 2.45-3.05 2.47-1.34.03-1.77-.79-3.29-.79-1.53 0-2 .77-3.27.82-1.31.05-2.3-1.32-3.14-2.53C4.25 17 2.94 12.45 4.7 9.39c.87-1.52 2.43-2.48 4.12-2.51 1.28-.02 2.5.87 3.29.87.78 0 2.26-1.07 3.8-.91.65.03 2.47.26 3.64 1.98-.09.06-2.17 1.28-2.15 3.81.03 3.02 2.65 4.03 2.68 4.04-.03.07-.42 1.44-1.38 2.83M13 3.5c.73-.83 1.94-1.46 2.94-1.5.13 1.17-.34 2.35-1.04 3.19-.69.85-1.83 1.51-2.95 1.42-.15-1.15.41-2.35 1.05-3.11z"/>
               </svg>
-              Mac OS
+              {k.downloads[0].label}
             </a>
             {/* Android */}
             <a
@@ -196,7 +193,7 @@ export default function KeySection() {
               <svg className="w-3.5 h-3.5" viewBox="0 0 24 24" fill="currentColor">
                 <path d="M17.523 15.341a.92.92 0 01-.92-.92V9.26a.92.92 0 011.84 0v5.161a.92.92 0 01-.92.92zm-11.046 0a.92.92 0 01-.92-.92V9.26a.92.92 0 011.84 0v5.161a.92.92 0 01-.92.92zM8.343 5.038l-.963-1.668a.2.2 0 00-.274-.073.2.2 0 00-.073.274l.976 1.692A5.99 5.99 0 0012 4.44c1.44 0 2.754.508 3.791 1.35l.976-1.693a.2.2 0 00-.073-.273.2.2 0 00-.274.073l-.963 1.668A5.96 5.96 0 0012 4.44a5.96 5.96 0 00-3.657 1.198zM9.6 7.32a.48.48 0 110-.96.48.48 0 010 .96zm4.8 0a.48.48 0 110-.96.48.48 0 010 .96zM6.48 8.16h11.04v8.64a.96.96 0 01-.96.96H7.44a.96.96 0 01-.96-.96V8.16z"/>
               </svg>
-              Android
+              {k.downloads[1].label}
             </a>
             {/* Windows Desktop */}
             <a
@@ -208,7 +205,7 @@ export default function KeySection() {
               <svg className="w-3.5 h-3.5" viewBox="0 0 24 24" fill="currentColor">
                 <path d="M0 3.449L9.75 2.1v9.451H0m10.949-9.602L24 0v11.4H10.949M0 12.6h9.75v9.451L0 20.699M10.949 12.6H24V24l-12.9-1.801"/>
               </svg>
-              Windows
+              {k.downloads[2].label}
             </a>
           </div>
 
@@ -258,7 +255,7 @@ export default function KeySection() {
             className="absolute bottom-8 right-0 md:right-4 max-w-[200px] bg-navy/70 border border-lime/15 p-5 backdrop-blur-md"
           >
             <p className="font-body text-xs text-white/50 leading-relaxed italic">
-              &ldquo;The key that unlocks strategic financial growth.&rdquo;
+              &ldquo;{k.quote}&rdquo;
             </p>
           </motion.div>
 

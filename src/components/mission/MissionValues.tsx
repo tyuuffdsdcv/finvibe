@@ -2,75 +2,43 @@
 import { useEffect, useRef } from 'react'
 import gsap from 'gsap'
 import { ScrollTrigger } from 'gsap/ScrollTrigger'
+import t from '@/data/text.json'
 
 gsap.registerPlugin(ScrollTrigger)
 
-interface Value {
-  num: string
-  title: string
-  body: string
-  paths: { d: string; opacity?: number }[]
-}
+const mv = t.mission.values
 
-const VALUES: Value[] = [
-  {
-    num: '01',
-    title: 'Transparency',
-    body: 'No hidden fees, no confusing conditions. Just fair pricing, tight spreads, and full clarity on every trade.',
-    paths: [
-      { d: 'M20 6 C12.268 6 6 12.268 6 20 C6 27.732 12.268 34 20 34 C27.732 34 34 27.732 34 20 C34 12.268 27.732 6 20 6 Z' },
-      { d: 'M20 14 C16.686 14 14 16.686 14 20 C14 23.314 16.686 26 20 26 C23.314 26 26 23.314 26 20 C26 16.686 23.314 14 20 14 Z', opacity: 0.4 },
-      { d: 'M20 4 L20 8 M20 32 L20 36 M4 20 L8 20 M32 20 L36 20' },
-    ],
-  },
-  {
-    num: '02',
-    title: 'Integrity',
-    body: 'Trust is everything in trading. We operate with honesty, accountability, and a commitment to protecting our clients at all times.',
-    paths: [
-      { d: 'M20 4 L34 9 L34 21 C34 29 27 35 20 37 C13 35 6 29 6 21 L6 9 Z' },
-      { d: 'M14 20 L18 24 L26 15' },
-    ],
-  },
-  {
-    num: '03',
-    title: 'Innovation',
-    body: 'Markets evolve and so do we. We leverage modern technology and continuously upgrade our platform to give traders a competitive edge.',
-    paths: [
-      { d: 'M20 4 L24 14 L35 14 L27 21 L30 32 L20 26 L10 32 L13 21 L5 14 L16 14 Z' },
-    ],
-  },
-  {
-    num: '04',
-    title: 'Client Focus',
-    body: 'Our traders come first, always. From seamless performance to dedicated support, every decision we make improves your experience.',
-    paths: [
-      { d: 'M20 8 C16 8 13 11 13 15 C13 19 16 22 20 22 C24 22 27 19 27 15 C27 11 24 8 20 8 Z' },
-      { d: 'M8 36 C8 29 13 25 20 25 C27 25 32 29 32 36' },
-    ],
-  },
-  {
-    num: '05',
-    title: 'Reliability',
-    body: 'In trading, every second matters. Our infrastructure is built for speed, stability, and consistent execution even during high market volatility.',
-    paths: [
-      { d: 'M5 22 L12 14 L18 20 L26 10 L33 16' },
-      { d: 'M5 28 L33 28', opacity: 0.25 },
-      { d: 'M33 16 A3 3 0 1 1 33.01 16', opacity: 0.5 },
-    ],
-  },
-  {
-    num: '06',
-    title: 'Global Opportunity',
-    body: 'We open the doors to global financial markets. Trade Forex, commodities, indices, metals, and more from one powerful platform.',
-    paths: [
-      { d: 'M20 6 A14 14 0 1 1 19.999 6 Z' },
-      { d: 'M6 20 Q13 12 20 12 Q27 12 34 20 Q27 28 20 28 Q13 28 6 20 Z', opacity: 0.5 },
-      { d: 'M6 20 L34 20', opacity: 0.3 },
-      { d: 'M20 6 L20 34', opacity: 0.3 },
-    ],
-  },
+const VALUE_PATHS: { d: string; opacity?: number }[][] = [
+  [
+    { d: 'M20 6 C12.268 6 6 12.268 6 20 C6 27.732 12.268 34 20 34 C27.732 34 34 27.732 34 20 C34 12.268 27.732 6 20 6 Z' },
+    { d: 'M20 14 C16.686 14 14 16.686 14 20 C14 23.314 16.686 26 20 26 C23.314 26 26 23.314 26 20 C26 16.686 23.313 14 20 14 Z', opacity: 0.4 },
+    { d: 'M20 4 L20 8 M20 32 L20 36 M4 20 L8 20 M32 20 L36 20' },
+  ],
+  [
+    { d: 'M20 4 L34 9 L34 21 C34 29 27 35 20 37 C13 35 6 29 6 21 L6 9 Z' },
+    { d: 'M14 20 L18 24 L26 15' },
+  ],
+  [
+    { d: 'M20 4 L24 14 L35 14 L27 21 L30 32 L20 26 L10 32 L13 21 L5 14 L16 14 Z' },
+  ],
+  [
+    { d: 'M20 8 C16 8 13 11 13 15 C13 19 16 22 20 22 C24 22 27 19 27 15 C27 11 24 8 20 8 Z' },
+    { d: 'M8 36 C8 29 13 25 20 25 C27 25 32 29 32 36' },
+  ],
+  [
+    { d: 'M5 22 L12 14 L18 20 L26 10 L33 16' },
+    { d: 'M5 28 L33 28', opacity: 0.25 },
+    { d: 'M33 16 A3 3 0 1 1 33.01 16', opacity: 0.5 },
+  ],
+  [
+    { d: 'M20 6 A14 14 0 1 1 19.999 6 Z' },
+    { d: 'M6 20 Q13 12 20 12 Q27 12 34 20 Q27 28 20 28 Q13 28 6 20 Z', opacity: 0.5 },
+    { d: 'M6 20 L34 20', opacity: 0.3 },
+    { d: 'M20 6 L20 34', opacity: 0.3 },
+  ],
 ]
+
+const VALUES = mv.items.map((item, i) => ({ ...item, paths: VALUE_PATHS[i] }))
 
 export default function MissionValues() {
   const sectionRef = useRef<HTMLDivElement>(null)
@@ -131,10 +99,10 @@ export default function MissionValues() {
         {/* Header */}
         <div className="mb-12 md:mb-16">
           <p className="mv-label font-body text-[11px] uppercase tracking-[0.3em] text-lime/60 mb-6">
-            What Drives Us
+            {mv.eyebrow}
           </p>
           <div className="mv-heading overflow-hidden">
-            {['OUR', 'CORE', 'VALUES'].map((w) => (
+            {mv.heading.map((w) => (
               <div key={w} className="inline-block overflow-hidden mr-[0.3em] last:mr-0">
                 <span className="mv-word block font-heading text-[clamp(2.5rem,5.5vw,5.5rem)] leading-[0.92] tracking-tight uppercase text-white">
                   {w}

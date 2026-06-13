@@ -3,10 +3,12 @@ import { useEffect, useRef } from 'react'
 import { motion } from 'framer-motion'
 import gsap from 'gsap'
 import { ScrollTrigger } from 'gsap/ScrollTrigger'
+import t from '@/data/text.json'
 
 gsap.registerPlugin(ScrollTrigger)
 
-const HEADLINE = ['UNLOCK', 'STRATEGIC', 'GROWTH']
+const h = t.hero
+const HEADLINE = h.headline
 
 export default function Hero() {
   const containerRef = useRef<HTMLDivElement>(null)
@@ -118,23 +120,22 @@ export default function Hero() {
               />
 
               <p className="hero-sub mt-6 text-white/50 text-base md:text-lg font-body leading-relaxed max-w-md">
-                Not just a brokerage. A premium growth ecosystem built for modern investors who
-                value strategy, insights, and results.
+                {h.subtext}
               </p>
 
               <div className="mt-10 flex flex-wrap gap-4">
                 <a
-                  href="#markets"
+                  href={h.ctas[0].href}
                   className="hero-cta group flex items-center gap-3 bg-lime text-navy font-heading text-[11px] uppercase tracking-[0.2em] px-8 py-4 hover:bg-white transition-colors duration-300"
                 >
-                  Start Trading
+                  {h.ctas[0].label}
                   <span className="transform group-hover:translate-x-1 transition-transform duration-300">→</span>
                 </a>
                 <a
-                  href="#markets"
+                  href={h.ctas[1].href}
                   className="hero-cta group flex items-center gap-3 border border-white/20 text-white font-heading text-[11px] uppercase tracking-[0.2em] px-8 py-4 hover:border-lime/40 hover:text-lime transition-all duration-300"
                 >
-                  Explore Markets
+                  {h.ctas[1].label}
                   <span className="transform group-hover:translate-x-1 transition-transform duration-300">→</span>
                 </a>
               </div>
@@ -161,9 +162,9 @@ export default function Hero() {
                   whileHover={{ scale: 1.04 }}
                   className="bg-navy/80 border border-lime/20 rounded-2xl px-5 py-4 backdrop-blur-lg shadow-xl"
                 >
-                  <div className="text-[11px] text-white/40 font-body uppercase tracking-widest mb-1">EUR / USD</div>
-                  <div className="text-3xl font-heading text-lime leading-none">+2.4%</div>
-                  <div className="text-[11px] text-white/40 font-body mt-1">Today</div>
+                  <div className="text-[11px] text-white/40 font-body uppercase tracking-widest mb-1">{h.stats[0].label}</div>
+                  <div className="text-3xl font-heading text-lime leading-none">{h.stats[0].value}</div>
+                  <div className="text-[11px] text-white/40 font-body mt-1">{h.stats[0].meta}</div>
                 </motion.div>
               </div>
 
@@ -174,9 +175,9 @@ export default function Hero() {
                 >
                   <div className="flex items-center gap-2 mb-1">
                     <span className="w-2 h-2 rounded-full bg-emerald-400 animate-pulse" />
-                    <span className="text-[11px] text-white/40 font-body uppercase tracking-widest">Live Traders</span>
+                    <span className="text-[11px] text-white/40 font-body uppercase tracking-widest">{h.stats[1].label}</span>
                   </div>
-                  <div className="text-3xl font-heading text-white leading-none">1,247</div>
+                  <div className="text-3xl font-heading text-white leading-none">{h.stats[1].value}</div>
                 </motion.div>
               </div>
 
@@ -185,8 +186,8 @@ export default function Hero() {
                   whileHover={{ scale: 1.04 }}
                   className="bg-lime/10 border border-lime/20 rounded-2xl px-4 py-3 backdrop-blur-lg"
                 >
-                  <div className="text-[11px] text-lime/70 font-body uppercase tracking-widest mb-0.5">XAU/USD</div>
-                  <div className="text-xl font-heading text-lime">$2,345</div>
+                  <div className="text-[11px] text-lime/70 font-body uppercase tracking-widest mb-0.5">{h.stats[2].label}</div>
+                  <div className="text-xl font-heading text-lime">{h.stats[2].value}</div>
                 </motion.div>
               </div>
             </div>
@@ -195,9 +196,9 @@ export default function Hero() {
 
         {/* Bottom bar */}
         <div className="hero-scroll-hint flex items-center justify-between pb-8 text-[11px] uppercase tracking-widest font-body text-white/25">
-          <span>Trade smarter. Grow confidently.</span>
+          <span>{h.scrollHint}</span>
           <div className="flex items-center gap-3">
-            <span>Scroll</span>
+            <span>{h.scrollLabel}</span>
             <span className="w-px h-8 bg-white/15" />
             <span>↓</span>
           </div>

@@ -3,16 +3,19 @@ import { useEffect, useRef } from 'react'
 import { motion } from 'framer-motion'
 import gsap from 'gsap'
 import { ScrollTrigger } from 'gsap/ScrollTrigger'
+import t from '@/data/text.json'
 
 gsap.registerPlugin(ScrollTrigger)
+
+const eco = t.platform.mt5Ecosystem
 
 const PRODUCTS = [
   {
     id: 'ea',
-    num: '01',
-    title: 'Expert Advisors (EAs)',
-    desc: 'Fully automated trading robots that execute trades 24/7 based on pre-programmed strategies. Available in the MQL5 marketplace.',
-    tag: 'Automation',
+    num: eco.products[0].num,
+    title: eco.products[0].title,
+    desc: eco.products[0].desc,
+    tag: eco.products[0].tag,
     accent: 'from-lime to-lime/60',
     tagStyle: 'bg-lime/20 text-lime border border-lime/30',
     large: true,
@@ -26,10 +29,10 @@ const PRODUCTS = [
   },
   {
     id: 'indicators',
-    num: '02',
-    title: 'Technical Indicators',
-    desc: 'RSI, MACD, Moving Averages, and thousands of custom indicators for precise market analysis and signal generation.',
-    tag: 'Analysis',
+    num: eco.products[1].num,
+    title: eco.products[1].title,
+    desc: eco.products[1].desc,
+    tag: eco.products[1].tag,
     accent: 'from-blue-500 to-blue-400',
     tagStyle: 'bg-blue-500/15 text-blue-400 border border-blue-500/25',
     image: '/images/indicators-3d.svg',
@@ -42,10 +45,10 @@ const PRODUCTS = [
   },
   {
     id: 'signals',
-    num: '03',
-    title: 'Trading Signals',
-    desc: 'Paid and free signal providers. Copy trades automatically from successful traders directly to your account.',
-    tag: 'Copy Trading',
+    num: eco.products[2].num,
+    title: eco.products[2].title,
+    desc: eco.products[2].desc,
+    tag: eco.products[2].tag,
     accent: 'from-purple-500 to-purple-400',
     tagStyle: 'bg-purple-500/15 text-purple-400 border border-purple-500/25',
     image: '/images/signals-3d.svg',
@@ -60,10 +63,10 @@ const PRODUCTS = [
   },
   {
     id: 'scripts',
-    num: '04',
-    title: 'Scripts & Tools',
-    desc: 'Utility scripts for instant trade management: close all trades, set SL/TP, manage risk with one click.',
-    tag: 'Utilities',
+    num: eco.products[3].num,
+    title: eco.products[3].title,
+    desc: eco.products[3].desc,
+    tag: eco.products[3].tag,
     accent: 'from-orange-500 to-orange-400',
     tagStyle: 'bg-orange-500/15 text-orange-400 border border-orange-500/25',
     image: '/images/tools-3d.svg',
@@ -159,11 +162,11 @@ export default function MT5Ecosystem() {
             <div className="flex items-center gap-2 mb-6">
               <span className="w-1.5 h-1.5 rounded-full bg-lime inline-block" />
               <p className="font-body text-[11px] uppercase tracking-[0.3em] text-white/50">
-                MT5 Marketplace
+                {eco.eyebrow}
               </p>
             </div>
             <div>
-              {['ECOSYSTEM', 'PRODUCTS'].map(w => (
+              {eco.heading.map(w => (
                 <div key={w} className="overflow-hidden">
                   <div className="inline-block overflow-hidden mr-[0.25em]">
                     <span className="eco-word block font-heading text-[clamp(2.4rem,5vw,5.2rem)] leading-[0.88] tracking-tight uppercase text-white">
@@ -177,10 +180,10 @@ export default function MT5Ecosystem() {
 
           <div className="flex flex-col items-start md:items-end gap-5">
             <p className="max-w-xs text-white/50 font-body text-sm leading-relaxed md:text-right">
-              Explore the marketplace of tools, indicators, and automation solutions within the MT5 platform.
+              {eco.subtext}
             </p>
             <span className="font-body text-xs uppercase tracking-[0.2em] text-white/40 border border-white/20 px-4 py-2">
-              4 Product Categories
+              {eco.productCountTag}
             </span>
           </div>
         </div>
@@ -244,7 +247,7 @@ export default function MT5Ecosystem() {
                 </p>
                 <div className="flex items-center gap-3">
                   <span className="font-heading text-[11px] uppercase tracking-widest text-white/40 group-hover:text-white transition-colors duration-300">
-                    Available in MQL5
+                    {eco.availableLabel}
                   </span>
                   <span className="w-8 h-px bg-white/20 group-hover:w-16 group-hover:bg-lime transition-all duration-500" />
                   <span className="text-white/40 group-hover:text-lime group-hover:translate-x-2 transition-all duration-300">→</span>
@@ -359,16 +362,16 @@ export default function MT5Ecosystem() {
             <div className="relative z-10 w-full flex flex-col sm:flex-row items-center justify-between px-10 md:px-12 py-10 gap-6">
               <div>
                 <p className="font-body text-[11px] uppercase tracking-[0.3em] text-navy/50 mb-2">
-                  Explore Everything
+                  {eco.cta.eyebrow}
                 </p>
                 <h3 className="font-heading text-2xl md:text-3xl uppercase tracking-tight text-navy">
-                  Discover the MQL5 Market
+                  {eco.cta.heading}
                 </h3>
               </div>
 
               <div className="flex items-center gap-5 flex-shrink-0">
                 <span className="font-body text-sm text-navy/60 hidden md:block">
-                  Thousands of tools, indicators &amp; EAs
+                  {eco.cta.subtext}
                 </span>
                 <div className="w-14 h-14 rounded-full border border-navy/30 flex items-center justify-center group-hover:border-navy group-hover:bg-navy/10 transition-all duration-300">
                   <span className="text-navy group-hover:translate-x-0.5 transition-all duration-300 text-lg">→</span>

@@ -8,26 +8,10 @@ import * as THREE from 'three';
 
 gsap.registerPlugin(ScrollTrigger);
 
-const STEPS = [
-  {
-    id: 'register',
-    num: '1',
-    title: 'Register',
-    body: 'Open an account and fill in your credentials to access our trading platform.',
-  },
-  {
-    id: 'fund',
-    num: '2',
-    title: 'Fund',
-    body: 'Transfer your funds using multiple payment options for smooth onboarding experience.',
-  },
-  {
-    id: 'trade',
-    num: '3',
-    title: 'Trade',
-    body: 'Trade confidently anytime and work toward achieving your financial freedom.',
-  },
-];
+import t from '@/data/text.json'
+
+const wf = t.whyFinVibe
+const STEPS = wf.steps
 
 // --- Three.js gravitational mesh background ---
 const MeshCanvas = () => {
@@ -192,13 +176,13 @@ export default function WhyFinVibe() {
       {/* ── Header ── */}
       <div className="why-section-header relative z-10 max-w-[1440px] mx-auto px-6 md:px-12 lg:px-24 mb-6 text-center">
         <p className="why-body font-body text-[11px] uppercase tracking-[0.3em] text-lime/70 mb-6">
-          Get Started
+          {wf.eyebrow}
         </p>
 
         <div className="overflow-hidden mb-3">
           <div className="clip-line overflow-hidden inline-block">
             <span className="why-heading-word block font-heading text-[clamp(2.2rem,5vw,5rem)] leading-[0.95] tracking-tight text-white">
-              Sign Up in Minutes,
+              {wf.heading.line1}
             </span>
           </div>
         </div>
@@ -206,13 +190,13 @@ export default function WhyFinVibe() {
         <div className="overflow-hidden mb-8">
           <div className="clip-line overflow-hidden inline-block">
             <span className="why-heading-word block font-heading text-[clamp(2.2rem,5vw,5rem)] leading-[0.95] tracking-tight text-lime">
-              Start Trading Now!
+              {wf.heading.line2}
             </span>
           </div>
         </div>
 
         <p className="why-body font-body text-white/40 text-base leading-relaxed max-w-xl mx-auto">
-          Follow these quick steps to set up your account and start trading with a Global broker.
+          {wf.subtext}
         </p>
 
         <motion.div
@@ -254,7 +238,7 @@ export default function WhyFinVibe() {
           transition={{ duration: 0.25 }}
           className="inline-flex items-center gap-3 bg-lime text-navy font-heading text-[13px] uppercase tracking-widest px-8 py-4 hover:bg-lime/90 transition-colors duration-300"
         >
-          Open Account →
+          {wf.cta}
         </motion.a>
       </div>
     </section>

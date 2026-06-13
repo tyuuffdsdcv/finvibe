@@ -152,23 +152,13 @@ function IconTrade() {
   )
 }
 
-const STEPS = [
-  {
-    Icon: IconRegister,
-    title: 'Register',
-    desc: 'Open an account with a secure broker and download the MT5 platform.',
-  },
-  {
-    Icon: IconFund,
-    title: 'Fund',
-    desc: 'Deposit funds using multiple secure payment methods.',
-  },
-  {
-    Icon: IconTrade,
-    title: 'Trade',
-    desc: 'Analyze charts, place trades, or copy professional traders.',
-  },
-]
+import t from '@/data/text.json'
+
+const gs = t.platform.getStarted
+
+const STEP_ICONS = [IconRegister, IconFund, IconTrade]
+
+const STEPS = gs.steps.map((s, i) => ({ ...s, Icon: STEP_ICONS[i] }))
 
 // Circle diameter in px (w-52 = 208px), so center is at 104px from top of each step column
 const CIRCLE_PX = 208
@@ -243,9 +233,9 @@ export default function GetStarted() {
 
         {/* Header */}
         <div className="gs-header text-center mb-16 md:mb-24">
-          <p className="font-body text-[11px] uppercase tracking-[0.3em] text-white/70 mb-6">Quick Start</p>
+          <p className="font-body text-[11px] uppercase tracking-[0.3em] text-white/70 mb-6">{gs.eyebrow}</p>
           <div>
-            {['START TRADING', 'IN 3 STEPS'].map(line => (
+            {gs.heading.map(line => (
               <div key={line} className="overflow-hidden">
                 {line.split(' ').map(w => (
                   <div key={w} className="inline-block clip-line overflow-hidden mr-[0.25em]">

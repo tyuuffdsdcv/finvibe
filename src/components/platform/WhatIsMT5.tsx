@@ -3,8 +3,11 @@ import { useEffect, useRef } from 'react'
 import Image from 'next/image'
 import gsap from 'gsap'
 import { ScrollTrigger } from 'gsap/ScrollTrigger'
+import t from '@/data/text.json'
 
 gsap.registerPlugin(ScrollTrigger)
+
+const wi = t.platform.whatIsMT5
 
 export default function WhatIsMT5() {
   const sectionRef = useRef<HTMLDivElement>(null)
@@ -58,20 +61,16 @@ export default function WhatIsMT5() {
           {/* Right - static text content */}
           <div>
             <p className="font-body text-[11px] uppercase tracking-[0.3em] text-lime/70 mb-6">
-              The Platform
+              {wi.eyebrow}
             </p>
 
-            {[
-              { line: 'WHAT IS', dark: true },
-              { line: 'METATRADER', dark: true },
-              { line: '5?', dark: false },
-            ].map(({ line, dark }) => (
+            {wi.headingLines.map(({ line, accent }) => (
               <div key={line}>
                 {line.split(' ').map(w => (
                   <span
                     key={w}
                     className={`inline-block mr-[0.25em] font-heading text-[clamp(2.4rem,4.5vw,4.8rem)] leading-[0.9] tracking-tight uppercase ${
-                      dark ? 'text-white' : 'text-lime'
+                      accent ? 'text-lime' : 'text-white'
                     }`}
                   >
                     {w}
@@ -83,22 +82,14 @@ export default function WhatIsMT5() {
             <div className="mt-8 mb-8 w-16 h-0.5 bg-lime" />
 
             <p className="font-body text-white/60 text-base leading-relaxed mb-4">
-              MetaTrader 5 (MT5) is a multi-asset trading platform developed by MetaQuotes Software - the upgraded
-              successor to MT4, designed for trading Forex, Stocks, Commodities, and Cryptocurrencies from a single
-              interface.
+              {wi.desc1}
             </p>
             <p className="font-body text-white/50 text-sm leading-relaxed">
-              Whether you are a beginner or professional trader, MT5 provides the tools you need for technical
-              analysis, automated trading, and portfolio management.
+              {wi.desc2}
             </p>
 
             <div className="mt-8 grid grid-cols-2 gap-4">
-              {[
-                { icon: '💱', label: 'Forex (Currencies)' },
-                { icon: '🥇', label: 'Commodities' },
-                { icon: '📈', label: 'Stocks & Indices' },
-                { icon: '₿', label: 'Cryptocurrencies' },
-              ].map((item) => (
+              {wi.assets.map((item) => (
                 <div
                   key={item.label}
                   className="flex flex-col items-center gap-2 rounded-2xl px-4 py-5

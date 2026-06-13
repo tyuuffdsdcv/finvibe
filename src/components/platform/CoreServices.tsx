@@ -3,8 +3,11 @@ import { useEffect, useRef } from 'react'
 import { motion } from 'framer-motion'
 import gsap from 'gsap'
 import { ScrollTrigger } from 'gsap/ScrollTrigger'
+import t from '@/data/text.json'
 
 gsap.registerPlugin(ScrollTrigger)
+
+const cs = t.platform.coreServices
 
 const IMAGES = [
   '/images/bull-with-arrow-pointing-right (1).png',
@@ -18,50 +21,7 @@ const IMAGES = [
 // Seeded shuffle so SSR and client render the same order
 const SHUFFLED_IMAGES = [2, 5, 0, 3, 1, 4].map(i => IMAGES[i])
 
-const SERVICES = [
-  {
-    num: '01',
-    title: 'Trading Execution',
-    subtitle: 'Order Management',
-    desc: 'Lightning-fast order execution with multiple order types for precise market entry.',
-    features: ['Market, Limit & Stop Orders', 'One-Click Trading', 'Depth of Market (DOM)'],
-  },
-  {
-    num: '02',
-    title: 'Advanced Charting',
-    subtitle: 'Technical Analysis',
-    desc: 'Professional-grade charting tools with 21 timeframes and 80+ built-in indicators.',
-    features: ['21 Timeframes (vs 9 in MT4)', '80+ Built-in Indicators', 'Custom Indicator Support'],
-  },
-  {
-    num: '03',
-    title: 'Automated Trading',
-    subtitle: 'Algorithmic Tools',
-    desc: 'Run trading bots (Expert Advisors) and backtest strategies using MQL5.',
-    features: ['Expert Advisors (EAs)', 'Strategy Backtesting', 'Algorithmic Trading'],
-  },
-  {
-    num: '04',
-    title: 'Copy Trading',
-    subtitle: 'Signal Services',
-    desc: 'Subscribe to professional traders and copy their trades automatically.',
-    features: ['Copy Professional Traders', 'Signal Subscriptions', 'Beginner-Friendly'],
-  },
-  {
-    num: '05',
-    title: 'Market News & Calendar',
-    subtitle: 'Fundamental Data',
-    desc: 'Built-in economic calendar and real-time financial news integration.',
-    features: ['Economic Calendar', 'Real-Time News Feed', 'Fundamental Analysis'],
-  },
-  {
-    num: '06',
-    title: 'Multi-Device Access',
-    subtitle: 'Cross-Platform',
-    desc: 'Trade seamlessly across desktop, mobile, and web platforms.',
-    features: ['Windows & Mac Desktop', 'iOS & Android Apps', 'Web Terminal'],
-  },
-]
+const SERVICES = cs.services
 
 export default function CoreServices() {
   const sectionRef = useRef<HTMLDivElement>(null)
@@ -136,9 +96,9 @@ export default function CoreServices() {
       <div className="cs-header max-w-[1440px] mx-auto px-6 md:px-12 lg:px-24 pt-24 md:pt-32 pb-16">
         <div className="flex flex-col md:flex-row md:items-end md:justify-between gap-6">
           <div>
-            <p className="font-body text-[11px] uppercase tracking-[0.3em] text-lime/70 mb-6">The Platform</p>
+            <p className="font-body text-[11px] uppercase tracking-[0.3em] text-lime/70 mb-6">{cs.eyebrow}</p>
             <div>
-              {['CORE', 'SERVICES', 'IN MT5'].map(line => (
+              {cs.heading.map(line => (
                 <div key={line} className="overflow-hidden">
                   {line.split(' ').map(w => (
                     <div key={w} className="inline-block clip-line overflow-hidden mr-[0.25em]">
@@ -152,7 +112,7 @@ export default function CoreServices() {
             </div>
           </div>
           <p className="max-w-xs text-white/55 font-body text-sm leading-relaxed">
-            Discover the powerful features that make MT5 the preferred choice for professional traders worldwide.
+            {cs.subtext}
           </p>
         </div>
 

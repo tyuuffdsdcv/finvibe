@@ -5,8 +5,11 @@ import gsap from 'gsap'
 import { ScrollTrigger } from 'gsap/ScrollTrigger'
 import { motion } from 'framer-motion'
 import Hyperspeed from './hyperspeed'
+import t from '@/data/text.json'
 
 gsap.registerPlugin(ScrollTrigger)
+
+const a = t.about
 
 /* FinVibe-branded hyperspeed preset: lime left cars, white/silver right cars */
 const FINVIBE_PRESET = {
@@ -47,38 +50,7 @@ const FINVIBE_PRESET = {
   },
 }
 
-const PILLARS = [
-  {
-    num: '01',
-    title: 'Hit Your Targets with Ultra-Low Commissions',
-    body: 'You can be any type of trader, and our ultra-low commissions help your profits grow faster than ever.',
-  },
-  {
-    num: '02',
-    title: 'Spreads that Cut Your Costs',
-    body: 'Are spreads eating into your profits? We offer the lowest possible spreads across all financial instruments to keep you ahead of the game.',
-  },
-  {
-    num: '03',
-    title: 'Trust Our Global Reputation',
-    body: 'We are a global broker trusted worldwide for unmatched top-tier protection and security of your funds.',
-  },
-  {
-    num: '04',
-    title: 'Connect with Us 24/5',
-    body: 'Have a trading question? We offer expert support 24/5 in multiple languages, connecting local traders to a global platform.',
-  },
-  {
-    num: '05',
-    title: 'Fast & Furious Execution',
-    body: 'The real challenge is execution. Our STP platform is ultra-fast and executes your trades with lightning-speed precision.',
-  },
-  {
-    num: '06',
-    title: 'Deposit Within Minutes, Withdraw Even Faster',
-    body: 'A hassle-free registration process lets you deposit in minutes and withdraw even faster. Sign up for a seamless trading experience.',
-  },
-]
+const PILLARS = a.pillars
 
 export default function About() {
   const sectionRef = useRef<HTMLDivElement>(null)
@@ -150,7 +122,7 @@ export default function About() {
           {/* Heading */}
           <div>
             <div className="about-heading overflow-hidden">
-              {['Your', 'Money,', 'Our', 'Platform!'].map((w, i) => (
+              {a.heading.map((w, i) => (
                 <div key={i} className="clip-line overflow-hidden inline-block mr-[0.3em] last:mr-0">
                   <span className="about-word inline-block font-heading text-[clamp(2.8rem,6vw,6.5rem)] leading-[0.92] tracking-tight uppercase text-white">
                     {w}
@@ -160,12 +132,12 @@ export default function About() {
             </div>
 
             <p className="about-body mt-8 text-white/60 font-body text-lg leading-relaxed max-w-md">
-              Gear up for a trading experience that&apos;s fast, transparent, and fair.
+              {a.subtext}
             </p>
 
             <div className="about-body mt-10 flex items-center gap-6">
               <a href="#markets" className="group flex items-center gap-3 text-white font-heading text-[11px] uppercase tracking-widest hover-line">
-                Discover Our Markets
+                {a.cta}
                 <span className="transform group-hover:translate-x-1 transition-transform duration-300">→</span>
               </a>
             </div>
@@ -186,7 +158,7 @@ export default function About() {
               viewport={{ once: true }}
               className="absolute bottom-6 left-0 bg-lime text-navy font-heading text-sm uppercase tracking-widest px-5 py-3 z-10"
             >
-              Premium Growth Ecosystem
+              {a.badge}
             </motion.div>
           </div>
         </div>

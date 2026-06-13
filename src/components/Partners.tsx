@@ -5,6 +5,9 @@ import { motion } from 'framer-motion';
 import gsap from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import { useEffect } from 'react';
+import t from '@/data/text.json'
+
+const pt = t.partners
 
 gsap.registerPlugin(ScrollTrigger);
 
@@ -112,21 +115,19 @@ export default function Partners() {
       {/* ── Header ── */}
       <div className="partners-header max-w-[1440px] mx-auto px-6 md:px-12 lg:px-24 mb-16 text-center">
         <p className="partners-body font-body text-[11px] uppercase tracking-[0.3em] text-white/70 mb-6">
-          Ecosystem
+          {pt.eyebrow}
         </p>
 
         <div className="overflow-hidden mb-6">
-          {['Our Trusted Partners'].map((w) => (
-            <div key={w} className="inline-block clip-line overflow-hidden">
-              <span className="partners-heading-word block font-heading text-[clamp(2.2rem,5vw,5rem)] leading-[0.95] tracking-tight uppercase text-white">
-                {w}
-              </span>
-            </div>
-          ))}
+          <div className="inline-block clip-line overflow-hidden">
+            <span className="partners-heading-word block font-heading text-[clamp(2.2rem,5vw,5rem)] leading-[0.95] tracking-tight uppercase text-white">
+              {pt.heading}
+            </span>
+          </div>
         </div>
 
         <p className="partners-body font-body text-white/50 text-base leading-relaxed max-w-xl mx-auto">
-          Our expanding network of partners reflects the trust, innovation, and value we deliver every single day.
+          {pt.subtext}
         </p>
 
         <motion.div

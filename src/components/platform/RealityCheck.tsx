@@ -3,43 +3,20 @@ import { useEffect, useRef } from 'react'
 import { motion } from 'framer-motion'
 import gsap from 'gsap'
 import { ScrollTrigger } from 'gsap/ScrollTrigger'
+import t from '@/data/text.json'
 
 gsap.registerPlugin(ScrollTrigger)
 
-const ITEMS = [
-  {
-    num: '01',
+const rc = t.platform.realityCheck
 
-    title: 'Reality Check',
-    desc: 'MT5 is just a platform - it does NOT make you money automatically',
-    color: 'from-blue-400/20 to-blue-600/5',
-    accent: '#60a5fa',
-  },
-  {
-    num: '02',
-
-    title: 'Strategy Required',
-    desc: 'You need a proven trading strategy, not just software',
-    color: 'from-cyan-400/20 to-cyan-600/5',
-    accent: '#22d3ee',
-  },
-  {
-    num: '03',
-
-    title: 'Risk Management',
-    desc: 'Proper position sizing and stop losses are essential',
-    color: 'from-indigo-400/20 to-indigo-600/5',
-    accent: '#818cf8',
-  },
-  {
-    num: '04',
-
-    title: 'Experience Matters',
-    desc: 'Most beginners lose money relying on signals without understanding',
-    color: 'from-sky-400/20 to-sky-600/5',
-    accent: '#38bdf8',
-  },
+const ITEM_STYLES = [
+  { color: 'from-blue-400/20 to-blue-600/5', accent: '#60a5fa' },
+  { color: 'from-cyan-400/20 to-cyan-600/5', accent: '#22d3ee' },
+  { color: 'from-indigo-400/20 to-indigo-600/5', accent: '#818cf8' },
+  { color: 'from-sky-400/20 to-sky-600/5', accent: '#38bdf8' },
 ]
+
+const ITEMS = rc.items.map((item, i) => ({ ...item, ...ITEM_STYLES[i] }))
 
 export default function RealityCheck() {
   const sectionRef = useRef<HTMLDivElement>(null)
@@ -176,13 +153,13 @@ export default function RealityCheck() {
           <div className="flex items-center gap-3 mb-7">
             <div className="w-6 h-px bg-blue-400/60" />
             <p className="font-body text-[11px] uppercase tracking-[0.3em] text-blue-400/60">
-              Before You Trade
+              {rc.eyebrow}
             </p>
           </div>
 
           <div className="flex flex-col lg:flex-row lg:items-end lg:justify-between gap-8">
             <div>
-              {['KNOW THE', 'REALITY'].map(line => (
+              {rc.heading.map(line => (
                 <div key={line} className="overflow-hidden">
                   {line.split(' ').map(w => (
                     <div key={w} className="inline-block overflow-hidden mr-[0.22em]">
@@ -197,7 +174,7 @@ export default function RealityCheck() {
             </div>
             <p className="rc-sub max-w-sm font-body text-sm leading-relaxed"
               style={{ color: 'rgba(148,163,184,0.65)' }}>
-              Four truths every aspiring trader must accept before putting real capital on the line.
+              {rc.subtext}
             </p>
           </div>
 
@@ -235,9 +212,9 @@ export default function RealityCheck() {
             style={{ color: 'rgba(148,163,184,0.70)' }}>
             <span className="font-heading text-[13px] uppercase tracking-wide"
               style={{ color: 'rgba(96,165,250,0.90)' }}>
-              Trading involves substantial risk.{' '}
+              {rc.disclaimerBold}{' '}
             </span>
-            Always educate yourself before investing real capital.
+            {rc.disclaimerRest}
           </p>
         </div>
 

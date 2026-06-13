@@ -3,19 +3,24 @@ import { useEffect, useRef } from 'react'
 import gsap from 'gsap'
 import { ScrollTrigger } from 'gsap/ScrollTrigger'
 import { MotionPathPlugin } from 'gsap/MotionPathPlugin'
+import t from '@/data/text.json'
 
 gsap.registerPlugin(ScrollTrigger, MotionPathPlugin)
 
-const TRACES = [
-  { id: 'l1', d: 'M 490 208 L 355 208 L 355 62 L 18 62',     label: 'FOREX',       lx: 28,   ly: 55,  side: 'l', ex: 18,   ey: 62,  delay: 0 },
-  { id: 'l2', d: 'M 490 230 L 285 230 L 285 168 L 18 168',   label: 'SHARES',      lx: 28,   ly: 161, side: 'l', ex: 18,   ey: 168, delay: 0.14 },
-  { id: 'l3', d: 'M 490 270 L 285 270 L 285 332 L 18 332',   label: 'METALS',      lx: 28,   ly: 325, side: 'l', ex: 18,   ey: 332, delay: 0.28 },
-  { id: 'l4', d: 'M 490 292 L 355 292 L 355 438 L 18 438',   label: 'COMMODITIES', lx: 28,   ly: 431, side: 'l', ex: 18,   ey: 438, delay: 0.42 },
-  { id: 'r1', d: 'M 710 208 L 845 208 L 845 62 L 1182 62',   label: 'INDICES',     lx: 1172, ly: 55,  side: 'r', ex: 1182, ey: 62,  delay: 0.07 },
-  { id: 'r2', d: 'M 710 230 L 915 230 L 915 168 L 1182 168', label: 'AI INSIGHTS', lx: 1172, ly: 161, side: 'r', ex: 1182, ey: 168, delay: 0.21 },
-  { id: 'r3', d: 'M 710 270 L 915 270 L 915 332 L 1182 332', label: 'EXECUTION',   lx: 1172, ly: 325, side: 'r', ex: 1182, ey: 332, delay: 0.35 },
-  { id: 'r4', d: 'M 710 292 L 845 292 L 845 438 L 1182 438', label: 'MOBILE APP',  lx: 1172, ly: 431, side: 'r', ex: 1182, ey: 438, delay: 0.49 },
+const cs = t.circuitSection
+
+const TRACE_BASE = [
+  { id: 'l1', d: 'M 490 208 L 355 208 L 355 62 L 18 62',     lx: 28,   ly: 55,  side: 'l', ex: 18,   ey: 62,  delay: 0 },
+  { id: 'l2', d: 'M 490 230 L 285 230 L 285 168 L 18 168',   lx: 28,   ly: 161, side: 'l', ex: 18,   ey: 168, delay: 0.14 },
+  { id: 'l3', d: 'M 490 270 L 285 270 L 285 332 L 18 332',   lx: 28,   ly: 325, side: 'l', ex: 18,   ey: 332, delay: 0.28 },
+  { id: 'l4', d: 'M 490 292 L 355 292 L 355 438 L 18 438',   lx: 28,   ly: 431, side: 'l', ex: 18,   ey: 438, delay: 0.42 },
+  { id: 'r1', d: 'M 710 208 L 845 208 L 845 62 L 1182 62',   lx: 1172, ly: 55,  side: 'r', ex: 1182, ey: 62,  delay: 0.07 },
+  { id: 'r2', d: 'M 710 230 L 915 230 L 915 168 L 1182 168', lx: 1172, ly: 161, side: 'r', ex: 1182, ey: 168, delay: 0.21 },
+  { id: 'r3', d: 'M 710 270 L 915 270 L 915 332 L 1182 332', lx: 1172, ly: 325, side: 'r', ex: 1182, ey: 332, delay: 0.35 },
+  { id: 'r4', d: 'M 710 292 L 845 292 L 845 438 L 1182 438', lx: 1172, ly: 431, side: 'r', ex: 1182, ey: 438, delay: 0.49 },
 ]
+
+const TRACES = TRACE_BASE.map((tr, i) => ({ ...tr, label: cs.traceLabels[i] }))
 
 const PIN_Y = [208, 230, 250, 270, 292]
 
@@ -157,7 +162,7 @@ export default function CircuitSection() {
 
         {/* Word-by-word heading */}
         <div className="circ-heading overflow-hidden mb-10 md:mb-14">
-          {['Unlock', 'Deepest', 'Liquidity', 'for', 'Powerful', 'Growth'].map((w, i) => (
+          {cs.heading.map((w, i) => (
             <div key={i} className="overflow-hidden inline-block mr-[0.3em] last:mr-0">
               <span className="circ-word inline-block font-heading text-[clamp(2.2rem,4.5vw,5rem)] leading-[0.95] tracking-tight text-white">
                 {w}
@@ -168,11 +173,7 @@ export default function CircuitSection() {
 
         {/* Stats */}
         <div className="grid grid-cols-1 md:grid-cols-3 gap-px bg-white/[0.08]">
-          {[
-            { value: '1000+', label: 'Products' },
-            { value: '0', label: 'Spreads As Low As' },
-            { value: '1:500', label: 'Leverage Up To' },
-          ].map(({ value, label }) => (
+          {cs.stats.map(({ value, label }) => (
             <div key={label} className="circ-stat group bg-navy px-8 py-10 hover:bg-white/[0.04] transition-colors duration-500 cursor-default">
               <div className="w-8 h-[3px] bg-lime mb-6 mx-auto" />
               <div className="font-heading text-[clamp(2.4rem,4vw,3.8rem)] leading-none text-white tracking-tight tabular-nums">

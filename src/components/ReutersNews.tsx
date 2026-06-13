@@ -1,6 +1,9 @@
 'use client'
 
 import { useEffect, useRef, useState } from 'react'
+import t from '@/data/text.json'
+
+const rn = t.reutersNews
 
 interface NewsItem {
   title: string
@@ -91,7 +94,7 @@ function HeroCard({ item }: { item: NewsItem }) {
           className="mt-1 flex items-center gap-1.5 text-[#ceff00] text-xs font-semibold uppercase tracking-widest"
           style={{ fontFamily: 'var(--font-dm)' }}
         >
-          Read article
+          {rn.readArticle}
           <svg className="w-3 h-3 transition-transform duration-200 group-hover:translate-x-1" fill="none" stroke="currentColor" viewBox="0 0 24 24">
             <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M17 8l4 4m0 0l-4 4m4-4H3" />
           </svg>
@@ -144,7 +147,7 @@ function MediumCard({ item }: { item: NewsItem }) {
           className="mt-auto pt-2 flex items-center gap-1 text-[#ceff00] text-[0.6rem] font-semibold uppercase tracking-widest"
           style={{ fontFamily: 'var(--font-dm)' }}
         >
-          Read more
+          {rn.readMore}
           <svg className="w-2.5 h-2.5 transition-transform duration-200 group-hover:translate-x-1" fill="none" stroke="currentColor" viewBox="0 0 24 24">
             <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M17 8l4 4m0 0l-4 4m4-4H3" />
           </svg>
@@ -266,19 +269,19 @@ export default function ReutersNews() {
         <div className="mb-10 flex flex-col md:flex-row md:items-end md:justify-between gap-4">
           <div>
             <p className="text-[#ceff00] text-sm font-semibold tracking-[0.2em] uppercase mb-3">
-              Market Intelligence
+              {rn.eyebrow}
             </p>
             <h2
               className="text-4xl md:text-5xl font-bold text-white"
               style={{ fontFamily: 'var(--font-syne)' }}
             >
-              Reuters News
+              {rn.heading}
             </h2>
             <p
               className="mt-4 text-[#7c7c7c] text-base max-w-xl"
               style={{ fontFamily: 'var(--font-dm)' }}
             >
-              Breaking financial news and market analysis sourced live from Reuters.
+              {rn.subtext}
             </p>
           </div>
           <div className="flex items-center gap-2 shrink-0">
@@ -286,13 +289,13 @@ export default function ReutersNews() {
               className="text-xs text-[#7c7c7c] uppercase tracking-widest"
               style={{ fontFamily: 'var(--font-dm)' }}
             >
-              Sourced from
+              {rn.sourceLabel}
             </span>
             <span
               className="text-sm font-bold text-white border border-white/20 rounded px-3 py-1"
               style={{ fontFamily: 'var(--font-syne)', letterSpacing: '0.05em' }}
             >
-              REUTERS
+              {rn.sourceName}
             </span>
           </div>
         </div>
@@ -314,7 +317,7 @@ export default function ReutersNews() {
             className="text-center py-20 text-[#7c7c7c]"
             style={{ fontFamily: 'var(--font-dm)' }}
           >
-            Unable to load news at this time. Please try again later.
+            {rn.errorMsg}
           </div>
         )}
 

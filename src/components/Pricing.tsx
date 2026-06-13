@@ -2,59 +2,12 @@
 import { useEffect, useRef } from 'react'
 import gsap from 'gsap'
 import { ScrollTrigger } from 'gsap/ScrollTrigger'
+import t from '@/data/text.json'
 
 gsap.registerPlugin(ScrollTrigger)
 
-const PLANS = [
-  {
-    name: 'Standard STP',
-    deposit: '$100',
-    depositLabel: 'Minimum Deposit',
-    spreads: 'Standard',
-    commission: '0',
-    leverage: 'Dynamic',
-    tradeSize: 'From 0.01',
-    swap: null,
-    features: [],
-    highlighted: false,
-  },
-  {
-    name: 'Advance VIP',
-    deposit: '$25,000',
-    depositLabel: 'Minimum Deposit',
-    spreads: 'Tight',
-    commission: '0',
-    leverage: 'Dynamic',
-    tradeSize: 'From 0.01',
-    swap: null,
-    features: [],
-    highlighted: true,
-  },
-  {
-    name: 'RAW Account',
-    deposit: '$50,000',
-    depositLabel: 'Minimum Deposit',
-    spreads: 'Ultra-Low',
-    commission: 'Minimal',
-    leverage: 'Dynamic',
-    tradeSize: 'From 0.01',
-    swap: null,
-    features: [],
-    highlighted: false,
-  },
-  {
-    name: 'Standard Islamic',
-    deposit: '$100',
-    depositLabel: 'Minimum Deposit',
-    spreads: 'Standard',
-    commission: '0',
-    leverage: 'Up to 1:500',
-    tradeSize: 'From 0.01',
-    swap: 'Free For 14 Days',
-    features: [],
-    highlighted: false,
-  },
-]
+const p = t.pricing
+const PLANS = p.plans.map(plan => ({ ...plan, depositLabel: p.labels.minimumDeposit, features: [] as string[] }))
 
 export default function Pricing() {
   const sectionRef = useRef<HTMLDivElement>(null)
@@ -185,12 +138,12 @@ export default function Pricing() {
         <div className="mb-10 md:mb-14 flex flex-col lg:flex-row lg:items-end gap-6 lg:gap-8 lg:justify-between">
           <div className="flex-1">
             <p className="pc-label font-body text-[11px] uppercase tracking-[0.3em] text-white/50 mb-5">
-              Account Types
+              {p.eyebrow}
             </p>
 
             <div className="pc-tagline mb-4">
               <div className="overflow-hidden mb-2">
-                {['Choose', 'Your', 'Account', 'Type'].map((w) => (
+                {p.heading.line1.map((w) => (
                   <div key={w} className="inline-block overflow-hidden mr-[0.25em] last:mr-0">
                     <span className="block font-heading text-[clamp(2rem,4vw,4rem)] leading-[0.95] tracking-tight text-white">
                       {w}
@@ -199,7 +152,7 @@ export default function Pricing() {
                 ))}
               </div>
               <div className="overflow-hidden">
-                {['the', 'Power', 'is', 'in', 'Your', 'Hands!'].map((w, i) => (
+                {p.heading.line2.map((w, i) => (
                   <div key={`${w}-${i}`} className="inline-block overflow-hidden mr-[0.25em] last:mr-0">
                     <span className="pc-word block font-heading text-[clamp(2rem,4vw,4rem)] leading-[0.95] tracking-tight text-white/50">
                       {w}
@@ -212,8 +165,7 @@ export default function Pricing() {
             <div className="pc-divider origin-left w-full h-px bg-white/[0.1] mb-4" />
 
             <p className="pc-sub font-body text-white/50 text-sm md:text-base max-w-xl">
-              From beginners to seasoned traders, we&apos;ve got you covered with account options
-              that offer exciting opportunities for financial growth.
+              {p.subtext}
             </p>
           </div>
 
@@ -241,7 +193,7 @@ export default function Pricing() {
               {plan.highlighted && (
                 <div className="absolute -top-3.5 left-8">
                   <span className="bg-lime text-navy font-heading text-[10px] uppercase tracking-widest px-3 py-1">
-                    Most Popular
+                    {p.mostPopular}
                   </span>
                 </div>
               )}
@@ -269,31 +221,31 @@ export default function Pricing() {
                 <div className={`divide-y mb-6 ${plan.highlighted ? 'divide-white/[0.08]' : 'divide-white/[0.07]'}`}>
                   {plan.spreads && (
                     <div className="pc-row flex justify-between py-2.5">
-                      <span className={`font-body text-xs ${plan.highlighted ? 'text-white/50' : 'text-white/45'}`}>Spreads</span>
+                      <span className={`font-body text-xs ${plan.highlighted ? 'text-white/50' : 'text-white/45'}`}>{p.labels.spreads}</span>
                       <span className={`font-heading text-xs ${plan.highlighted ? 'text-white' : 'text-white'}`}>{plan.spreads}</span>
                     </div>
                   )}
                   {plan.commission && (
                     <div className="pc-row flex justify-between py-2.5">
-                      <span className={`font-body text-xs ${plan.highlighted ? 'text-white/50' : 'text-white/45'}`}>Commission</span>
+                      <span className={`font-body text-xs ${plan.highlighted ? 'text-white/50' : 'text-white/45'}`}>{p.labels.commission}</span>
                       <span className={`font-heading text-xs ${plan.highlighted ? 'text-white' : 'text-white'}`}>{plan.commission}</span>
                     </div>
                   )}
                   {plan.leverage && (
                     <div className="pc-row flex justify-between py-2.5">
-                      <span className={`font-body text-xs ${plan.highlighted ? 'text-white/50' : 'text-white/45'}`}>Leverage</span>
+                      <span className={`font-body text-xs ${plan.highlighted ? 'text-white/50' : 'text-white/45'}`}>{p.labels.leverage}</span>
                       <span className={`font-heading text-xs ${plan.highlighted ? 'text-white' : 'text-white'}`}>{plan.leverage}</span>
                     </div>
                   )}
                   {plan.tradeSize && (
                     <div className="pc-row flex justify-between py-2.5">
-                      <span className={`font-body text-xs ${plan.highlighted ? 'text-white/50' : 'text-white/45'}`}>Trade Size</span>
+                      <span className={`font-body text-xs ${plan.highlighted ? 'text-white/50' : 'text-white/45'}`}>{p.labels.tradeSize}</span>
                       <span className={`font-heading text-xs ${plan.highlighted ? 'text-white' : 'text-white'}`}>{plan.tradeSize}</span>
                     </div>
                   )}
                   {plan.swap && (
                     <div className="pc-row flex justify-between py-2.5">
-                      <span className={`font-body text-xs ${plan.highlighted ? 'text-white/50' : 'text-white/45'}`}>Swap</span>
+                      <span className={`font-body text-xs ${plan.highlighted ? 'text-white/50' : 'text-white/45'}`}>{p.labels.swap}</span>
                       <span className={`font-heading text-xs ${plan.highlighted ? 'text-white' : 'text-white'}`}>{plan.swap}</span>
                     </div>
                   )}
@@ -324,7 +276,7 @@ export default function Pricing() {
                       : 'border border-white/10 text-white/50 hover:text-white hover:border-white/30'
                   }`}
                 >
-                  Register Now
+                  {p.cta}
                 </a>
               </div>
             </div>

@@ -3,15 +3,12 @@ import { useEffect, useRef } from 'react'
 import Image from 'next/image'
 import gsap from 'gsap'
 import { ScrollTrigger } from 'gsap/ScrollTrigger'
+import t from '@/data/text.json'
 
 gsap.registerPlugin(ScrollTrigger)
 
-const IMPROVEMENTS = [
-  { num: '01', text: 'Enhancing execution speed and stability', fill: 88 },
-  { num: '02', text: 'Expanding market access across global instruments', fill: 76 },
-  { num: '03', text: 'Providing trader-focused features and tools', fill: 92 },
-  { num: '04', text: 'Delivering responsive and reliable support', fill: 82 },
-]
+const mb = t.mission.built
+const IMPROVEMENTS = mb.improvements
 
 export default function MissionBuilt() {
   const sectionRef = useRef<HTMLDivElement>(null)
@@ -103,10 +100,10 @@ export default function MissionBuilt() {
         {/* Header */}
         <div className="mb-12 md:mb-16">
           <p className="mb-label font-body text-[11px] uppercase tracking-[0.3em] text-white/50 mb-6">
-            Built for Traders
+            {mb.eyebrow}
           </p>
           <div className="mb-heading overflow-hidden">
-            {['DESIGNED', 'FOR', 'GROWTH'].map((w) => (
+            {mb.heading.map((w) => (
               <div key={w} className="inline-block overflow-hidden mr-[0.3em] last:mr-0">
                 <span className="mb-word inline-block font-heading text-[clamp(2.5rem,5.5vw,5.5rem)] leading-[0.92] tracking-tight uppercase text-white">
                   {w}
@@ -120,13 +117,12 @@ export default function MissionBuilt() {
         {/* Content - constrained to left half on desktop */}
         <div className="lg:max-w-[52%]">
           <p className="mb-intro font-body text-white/55 text-base leading-relaxed mb-12">
-            At our core, we believe that trading should be accessible, fair, and efficient for everyone -
-            from beginners to experienced professionals.
+            {mb.intro}
           </p>
 
           <div className="space-y-0">
             <p className="font-body text-[11px] uppercase tracking-[0.25em] text-white/40 mb-4">
-              We continuously improve our platform by:
+              {mb.improvementsLabel}
             </p>
             {IMPROVEMENTS.map((item) => (
               <div
@@ -138,7 +134,7 @@ export default function MissionBuilt() {
                 </span>
                 <div className="flex-1">
                   <p className="font-body text-white/60 text-base group-hover:text-white transition-colors duration-300 mb-3">
-                    {item.text}
+                    {item.text as string}
                   </p>
                   <div className="h-[3px] bg-white/[0.08] rounded-full overflow-hidden">
                     <div

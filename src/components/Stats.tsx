@@ -2,15 +2,12 @@
 import { useEffect, useRef } from 'react'
 import gsap from 'gsap'
 import { ScrollTrigger } from 'gsap/ScrollTrigger'
+import t from '@/data/text.json'
 
 gsap.registerPlugin(ScrollTrigger)
 
-const STATS = [
-  { value: 50000, suffix: '+', label: 'Active Traders', sub: 'Worldwide' },
-  { value: 300, suffix: '+', label: 'Instruments', sub: 'Across 5 Classes' },
-  { value: 2, suffix: 'B+', label: 'Monthly Volume', sub: 'USD Traded', prefix: '$' },
-  { value: 1, suffix: 'ms', label: 'Execution Speed', sub: 'Ultra-Fast Fills' },
-]
+const st = t.stats
+const STATS = st.items
 
 export default function Stats() {
   const sectionRef = useRef<HTMLDivElement>(null)
@@ -81,7 +78,7 @@ export default function Stats() {
         <div className="stat-label flex items-center gap-3 mb-16">
           <div className="w-6 h-px bg-lime" />
           <span className="font-body text-[11px] uppercase tracking-[0.3em] text-lime/70">
-            By The Numbers
+            {st.eyebrow}
           </span>
         </div>
 

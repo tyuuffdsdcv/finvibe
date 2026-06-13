@@ -4,48 +4,35 @@ import { useEffect, useRef } from 'react'
 import { motion, useMotionValue, useTransform } from 'framer-motion'
 import gsap from 'gsap'
 import { ScrollTrigger } from 'gsap/ScrollTrigger'
+import t from '@/data/text.json'
 
 gsap.registerPlugin(ScrollTrigger)
 
-const STATS = [
-  { value: '200+', label: 'Markets' },
-  { value: '0.01s', label: 'Execution' },
-  { value: '99.9%', label: 'Uptime' },
+const sg = t.suggestion
+
+const FEATURE_ICONS = [
+  (
+    <svg width="28" height="28" viewBox="0 0 28 28" fill="none">
+      <path d="M14 3L25 9v10L14 25 3 19V9L14 3z" stroke="#ceff00" strokeWidth="2" strokeLinejoin="round" />
+      <circle cx="14" cy="14" r="4" fill="#ceff00" />
+    </svg>
+  ),
+  (
+    <svg width="28" height="28" viewBox="0 0 28 28" fill="none">
+      <polyline points="3,20 9,12 14,16 19,8 25,14" stroke="#ceff00" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" />
+      <circle cx="25" cy="14" r="2.5" fill="#ceff00" />
+    </svg>
+  ),
+  (
+    <svg width="28" height="28" viewBox="0 0 28 28" fill="none">
+      <rect x="3" y="15" width="6" height="10" rx="1" fill="#ceff00" opacity="0.5" />
+      <rect x="11" y="10" width="6" height="15" rx="1" fill="#ceff00" opacity="0.75" />
+      <rect x="19" y="5" width="6" height="20" rx="1" fill="#ceff00" />
+    </svg>
+  ),
 ]
 
-const FEATURES = [
-  {
-    icon: (
-      <svg width="28" height="28" viewBox="0 0 28 28" fill="none">
-        <path d="M14 3L25 9v10L14 25 3 19V9L14 3z" stroke="#ceff00" strokeWidth="2" strokeLinejoin="round" />
-        <circle cx="14" cy="14" r="4" fill="#ceff00" />
-      </svg>
-    ),
-    title: 'AI-Powered Signals',
-    desc: 'Real-time intelligence that reads the market before it moves.',
-  },
-  {
-    icon: (
-      <svg width="28" height="28" viewBox="0 0 28 28" fill="none">
-        <polyline points="3,20 9,12 14,16 19,8 25,14" stroke="#ceff00" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" />
-        <circle cx="25" cy="14" r="2.5" fill="#ceff00" />
-      </svg>
-    ),
-    title: 'Live Market Data',
-    desc: 'Tick-by-tick precision on every instrument, globally.',
-  },
-  {
-    icon: (
-      <svg width="28" height="28" viewBox="0 0 28 28" fill="none">
-        <rect x="3" y="15" width="6" height="10" rx="1" fill="#ceff00" opacity="0.5" />
-        <rect x="11" y="10" width="6" height="15" rx="1" fill="#ceff00" opacity="0.75" />
-        <rect x="19" y="5" width="6" height="20" rx="1" fill="#ceff00" />
-      </svg>
-    ),
-    title: 'Elite Analytics',
-    desc: 'Institutional-grade dashboards built for decisive action.',
-  },
-]
+const FEATURES = sg.features.map((f, i) => ({ ...f, icon: FEATURE_ICONS[i] }))
 
 export default function SuggestionPage() {
   const containerRef = useRef<HTMLDivElement>(null)
@@ -234,7 +221,7 @@ export default function SuggestionPage() {
                 textTransform: 'uppercase',
               }}
             >
-              Scroll to Unlock
+              {sg.scrollHint}
             </span>
             {[0, 0.28, 0.56].map((delay) => (
               <motion.svg
@@ -297,7 +284,7 @@ export default function SuggestionPage() {
               backgroundClip      : 'text',
             }}
           >
-          Strategic Growth Unlocked
+          {sg.headline}
           </h1>
 
           {/* Sub-headline */}
@@ -311,8 +298,7 @@ export default function SuggestionPage() {
               marginBottom: 48,
             }}
           >
-            Not just a brokerage. A premium growth ecosystem built for modern
-            investors who value strategy, insights, and results.
+            {sg.subtext}
           </p>
 
           

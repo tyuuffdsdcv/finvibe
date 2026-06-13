@@ -3,17 +3,12 @@ import { useEffect, useRef } from 'react'
 import { motion } from 'framer-motion'
 import gsap from 'gsap'
 import { ScrollTrigger } from 'gsap/ScrollTrigger'
+import t from '@/data/text.json'
 
 gsap.registerPlugin(ScrollTrigger)
 
-const ADVANTAGES = [
-  { num: '01', title: 'Faster Execution', desc: '64-bit multi-threaded architecture delivers superior speed compared to MT4', ref: '1' },
-  { num: '02', title: 'Multi-Asset Support', desc: 'Trade Forex, Stocks, Futures, and Options from one platform', ref: '4' },
-  { num: '03', title: 'Built-in Economic Calendar', desc: 'Integrated fundamental analysis tools with real-time event tracking', ref: '6' },
-  { num: '04', title: 'Advanced Backtesting', desc: 'Multi-currency strategy testing with real tick data and optimization', ref: '5' },
-  { num: '05', title: 'Flexible Position Management', desc: 'Both hedging and netting systems supported for different strategies', ref: '1' },
-  { num: '06', title: 'Depth of Market (DoM)', desc: 'Full Level II pricing visibility for professional trading decisions', ref: '6' },
-]
+const wmt = t.platform.whyMT5
+const ADVANTAGES = wmt.advantages
 
 
 export default function WhyMT5() {
@@ -105,11 +100,11 @@ export default function WhyMT5() {
             <div className="flex items-center gap-3 mb-6">
               <div className="w-6 h-px bg-lime" />
               <p className="font-body text-[11px] uppercase tracking-[0.3em] text-lime/70">
-                Key Advantages
+                {wmt.eyebrow}
               </p>
             </div>
             <div>
-              {['WHY TRADERS', 'CHOOSE MT5'].map(line => (
+              {wmt.heading.map(line => (
                 <div key={line} className="overflow-hidden">
                   {line.split(' ').map(w => (
                     <div key={w} className="inline-block overflow-hidden mr-[0.25em]">
@@ -123,7 +118,7 @@ export default function WhyMT5() {
             </div>
           </div>
           <p className="max-w-xs text-white/45 font-body text-sm leading-relaxed">
-            Key advantages that set MetaTrader 5 apart from other trading platforms.
+            {wmt.subtext}
           </p>
         </div>
         <div className="wmt-divider origin-left mt-10 w-full h-px bg-white/[0.1]" />

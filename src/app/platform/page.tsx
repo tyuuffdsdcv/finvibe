@@ -8,11 +8,11 @@ import WhyMT5 from '@/components/platform/WhyMT5'
 import GetStarted from '@/components/platform/GetStarted'
 import RealityCheck from '@/components/platform/RealityCheck'
 import RiskDisclaimer from '@/components/platform/RiskDisclaimer'
+import t from '@/data/text.json'
 
 export const metadata = {
-  title: 'MT5 Platform - FinVibe Capital',
-  description:
-    'Experience the next generation of trading with MetaTrader 5. Multi-asset platform, advanced charting, and algorithmic trading all in one powerful terminal.',
+  title: t.platform.meta.title,
+  description: t.platform.meta.description,
 }
 
 export default function PlatformPage() {

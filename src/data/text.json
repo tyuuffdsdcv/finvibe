@@ -4,7 +4,7 @@
       "title": "Contact Us - FinVibe Capital",
       "description": "Get in touch with FinVibe Capital. Visit us at Rodney Court Building, Rodney Bay, Saint Lucia, or send us a message."
     },
-    "ticker": "FinVibe Capital · Get In Touch · Contact Us · We Reply Within 24h · ",
+    "ticker": "FinVibe Capital · Get In Touch · Contact Us · We Reply Within 24h · ",
     "eyebrow": "Get In Touch",
     "heading": {
       "main": "CONTACT ",
@@ -43,8 +43,597 @@
       "errorNetwork": "Network error. Please try again.",
       "success": {
         "heading": "Message Sent",
-        "body": "We’ll get back to you within 24 hours."
+        "body": "We'll get back to you within 24 hours."
       }
     }
+  },
+
+  "navbar": {
+    "links": [
+      { "label": "Home", "href": "/" },
+      { "label": "Mission & Vision", "href": "/mission" },
+      { "label": "Platform", "href": "/platform" },
+      { "label": "Contact Us", "href": "/contact" }
+    ],
+    "cta": "Register Now"
+  },
+
+  "lockGate": {
+    "brand": "✦  FinVibe  ✦",
+    "headline": "UNLOCK",
+    "subheadline": "Strategic Growth",
+    "hints": {
+      "default": "Move your key to the lock",
+      "near": "✦  Insert key...",
+      "turning": "✦  Unlocking..."
+    },
+    "unlocked": {
+      "headline": "UNLOCKED",
+      "subheadline": "Strategic Growth"
+    }
+  },
+
+  "hero": {
+    "headline": ["UNLOCK", "STRATEGIC", "GROWTH"],
+    "subtext": "Not just a brokerage. A premium growth ecosystem built for modern investors who value strategy, insights, and results.",
+    "ctas": [
+      { "label": "Start Trading", "href": "#markets" },
+      { "label": "Explore Markets", "href": "#markets" }
+    ],
+    "stats": [
+      { "label": "EUR / USD", "value": "+2.4%", "meta": "Today" },
+      { "label": "Live Traders", "value": "1,247" },
+      { "label": "XAU/USD", "value": "$2,345" }
+    ],
+    "scrollHint": "Trade smarter. Grow confidently.",
+    "scrollLabel": "Scroll"
+  },
+
+  "about": {
+    "heading": ["Your", "Money,", "Our", "Platform!"],
+    "subtext": "Gear up for a trading experience that's fast, transparent, and fair.",
+    "cta": "Discover Our Markets",
+    "badge": "Premium Growth Ecosystem",
+    "pillars": [
+      {
+        "num": "01",
+        "title": "Hit Your Targets with Ultra-Low Commissions",
+        "body": "You can be any type of trader, and our ultra-low commissions help your profits grow faster than ever."
+      },
+      {
+        "num": "02",
+        "title": "Spreads that Cut Your Costs",
+        "body": "Are spreads eating into your profits? We offer the lowest possible spreads across all financial instruments to keep you ahead of the game."
+      },
+      {
+        "num": "03",
+        "title": "Trust Our Global Reputation",
+        "body": "We are a global broker trusted worldwide for unmatched top-tier protection and security of your funds."
+      },
+      {
+        "num": "04",
+        "title": "Connect with Us 24/5",
+        "body": "Have a trading question? We offer expert support 24/5 in multiple languages, connecting local traders to a global platform."
+      },
+      {
+        "num": "05",
+        "title": "Fast & Furious Execution",
+        "body": "The real challenge is execution. Our STP platform is ultra-fast and executes your trades with lightning-speed precision."
+      },
+      {
+        "num": "06",
+        "title": "Deposit Within Minutes, Withdraw Even Faster",
+        "body": "A hassle-free registration process lets you deposit in minutes and withdraw even faster. Sign up for a seamless trading experience."
+      }
+    ]
+  },
+
+  "markets": {
+    "heading": ["TAKE YOUR PORTFOLIO", "TO THE NEXT LEVEL!!"],
+    "subtext": "Kickstart your financial freedom with a broker offering a wide range of financial instruments, including stocks, commodities, metals, indices & more.",
+    "tradeNow": "Trade Now",
+    "items": [
+      {
+        "id": "commodities",
+        "name": "COMMODITIES",
+        "subtitle": "Raw Materials",
+        "count": "20+",
+        "desc": "Invest in the most traded commodities like crude oil and natural gas and explore high-growth opportunities linked to global demand."
+      },
+      {
+        "id": "forex",
+        "name": "FOREX",
+        "subtitle": "Currency Pairs",
+        "count": "60+",
+        "desc": "This market never sleeps - and neither does your trading potential. Trade 60+ forex pairs anytime, anywhere with rapid order execution."
+      },
+      {
+        "id": "metals",
+        "name": "METALS",
+        "subtitle": "Precious & Industrial",
+        "count": "8+",
+        "desc": "Looking for safe-haven opportunities? Join our platform and see how fast-moving metals like gold and silver help offset market risks."
+      },
+      {
+        "id": "indices",
+        "name": "INDICES",
+        "subtitle": "Global Indices",
+        "count": "15+",
+        "desc": "Master your trading moves with major indices like the Dow Jones, NASDAQ, and S&P 500, and unlock a powerful path toward success."
+      },
+      {
+        "id": "shares",
+        "name": "SHARES",
+        "subtitle": "Global Equities",
+        "count": "200+",
+        "desc": "The world's top companies are now just a click away. Trade Tesla, Netflix, Apple, and more with competitive spreads and commissions."
+      }
+    ]
+  },
+
+  "pricing": {
+    "eyebrow": "Account Types",
+    "heading": {
+      "line1": ["Choose", "Your", "Account", "Type"],
+      "line2": ["the", "Power", "is", "in", "Your", "Hands!"]
+    },
+    "subtext": "From beginners to seasoned traders, we've got you covered with account options that offer exciting opportunities for financial growth.",
+    "mostPopular": "Most Popular",
+    "labels": {
+      "minimumDeposit": "Minimum Deposit",
+      "spreads": "Spreads",
+      "commission": "Commission",
+      "leverage": "Leverage",
+      "tradeSize": "Trade Size",
+      "swap": "Swap"
+    },
+    "cta": "Register Now",
+    "plans": [
+      {
+        "name": "Standard STP",
+        "deposit": "$100",
+        "spreads": "Standard",
+        "commission": "0",
+        "leverage": "Dynamic",
+        "tradeSize": "From 0.01",
+        "swap": null,
+        "highlighted": false
+      },
+      {
+        "name": "Advance VIP",
+        "deposit": "$25,000",
+        "spreads": "Tight",
+        "commission": "0",
+        "leverage": "Dynamic",
+        "tradeSize": "From 0.01",
+        "swap": null,
+        "highlighted": true
+      },
+      {
+        "name": "RAW Account",
+        "deposit": "$50,000",
+        "spreads": "Ultra-Low",
+        "commission": "Minimal",
+        "leverage": "Dynamic",
+        "tradeSize": "From 0.01",
+        "swap": null,
+        "highlighted": false
+      },
+      {
+        "name": "Standard Islamic",
+        "deposit": "$100",
+        "spreads": "Standard",
+        "commission": "0",
+        "leverage": "Up to 1:500",
+        "tradeSize": "From 0.01",
+        "swap": "Free For 14 Days",
+        "highlighted": false
+      }
+    ]
+  },
+
+  "keySection": {
+    "taglines": ["EXPERIENCE", "MAGICAL", "TRADING", "WITH MT5"],
+    "body": "Trade on desktop and mobile with 80+ indicators and real-time analytics. Access transparent market depth, multiple markets from one platform, and execute instantly with one-click orders. You also get customizable charts to match your personal trading style every day.",
+    "downloads": [
+      { "label": "Mac OS" },
+      { "label": "Android" },
+      { "label": "Windows" }
+    ],
+    "quote": "The key that unlocks strategic financial growth.",
+    "brandLabel": ["Fin", "Vibe", "2024"]
+  },
+
+  "circuitSection": {
+    "heading": ["Unlock", "Deepest", "Liquidity", "for", "Powerful", "Growth"],
+    "stats": [
+      { "value": "1000+", "label": "Products" },
+      { "value": "0", "label": "Spreads As Low As" },
+      { "value": "1:500", "label": "Leverage Up To" }
+    ],
+    "traceLabels": ["FOREX", "SHARES", "METALS", "COMMODITIES", "INDICES", "AI INSIGHTS", "EXECUTION", "MOBILE APP"]
+  },
+
+  "whyFinVibe": {
+    "eyebrow": "Get Started",
+    "heading": {
+      "line1": "Sign Up in Minutes,",
+      "line2": "Start Trading Now!"
+    },
+    "subtext": "Follow these quick steps to set up your account and start trading with a Global broker.",
+    "cta": "Open Account →",
+    "steps": [
+      {
+        "id": "register",
+        "num": "1",
+        "title": "Register",
+        "body": "Open an account and fill in your credentials to access our trading platform."
+      },
+      {
+        "id": "fund",
+        "num": "2",
+        "title": "Fund",
+        "body": "Transfer your funds using multiple payment options for smooth onboarding experience."
+      },
+      {
+        "id": "trade",
+        "num": "3",
+        "title": "Trade",
+        "body": "Trade confidently anytime and work toward achieving your financial freedom."
+      }
+    ]
+  },
+
+  "partners": {
+    "eyebrow": "Ecosystem",
+    "heading": "Our Trusted Partners",
+    "subtext": "Our expanding network of partners reflects the trust, innovation, and value we deliver every single day."
+  },
+
+  "cta": {
+    "tag": "Your Move",
+    "heading": {
+      "lines": [["YOUR"], ["MONEY,"], ["OUR", "MISSION"]],
+      "accent": "MISSION"
+    },
+    "subtext": "You deserve the best. Trade with ultra-low commissions, lightning-fast execution, and the security of a globally trusted broker. Make your move today.",
+    "buttons": [
+      { "label": "Start Trading Now", "href": "https://my.finvibescapital.com/login", "primary": true },
+      { "label": "Explore Markets", "href": "/platform", "primary": false }
+    ]
+  },
+
+  "reutersNews": {
+    "eyebrow": "Market Intelligence",
+    "heading": "Reuters News",
+    "subtext": "Breaking financial news and market analysis sourced live from Reuters.",
+    "sourceLabel": "Sourced from",
+    "sourceName": "REUTERS",
+    "readArticle": "Read article",
+    "readMore": "Read more",
+    "errorMsg": "Unable to load news at this time. Please try again later."
+  },
+
+  "riskDisclaimer": {
+    "title": "Risk Disclosure & Disclaimer",
+    "paragraphs": [
+      "An investment in derivatives may mean investors may lose an amount even greater than their original investment. Anyone wishing to invest in any of the products mentioned in finvibescapital.com should seek their own financial or professional advice. Trading of securities, forex, stock market, commodities, options and futures may not be suitable for everyone and involves the risk of losing part or all of your money. Trading in the financial markets has large potential rewards, but also large potential risk. You must be aware of the risks and be willing to accept them in order to invest in the markets. Don't invest and trade with money which you can't afford to lose.",
+      "Forex Trading is not allowed in some countries, before investing your money, make sure whether your country is allowing this or not. You are strongly advised to obtain independent financial, legal and tax advice before proceeding with any currency or spot metals trade. Nothing in this site should be read or construed as constituting advice on the part of Fin Vibes Capital Limited or any of its affiliates, directors, officers or employees.",
+      "FIN VIBES CAPITAL LIMITED does not provide services for residents of the above-listed countries or any jurisdiction where such use would be contrary to local law or regulation. Users are solely responsible for ensuring compliance with applicable laws when accessing our website and services from their respective jurisdictions."
+    ],
+    "restrictedLabel": "Restricted Regions",
+    "restricted": [
+      "United States of America",
+      "United Arab Emirates",
+      "India",
+      "Canada",
+      "Israel",
+      "New Zealand",
+      "Iran",
+      "Russia",
+      "Myanmar",
+      "North Korea (DPRK)"
+    ]
+  },
+
+  "footer": {
+    "brandTagline": "Not just a brokerage. A premium growth ecosystem built for modern investors.",
+    "navCols": [
+      {
+        "title": "Markets",
+        "links": [
+          { "label": "Forex",       "href": "/platform" },
+          { "label": "Shares",      "href": "/platform" },
+          { "label": "Indices",     "href": "/platform" },
+          { "label": "Commodities", "href": "/platform" },
+          { "label": "Metals",      "href": "/platform" }
+        ]
+      },
+      {
+        "title": "Platform",
+        "links": [
+          { "label": "MetaTrader 5", "href": "/platform" },
+          { "label": "WebTrader",    "href": "/platform" },
+          { "label": "Mobile App",   "href": "/platform" },
+          { "label": "Copy Trading", "href": "/platform" },
+          { "label": "API Access",   "href": "/platform" }
+        ]
+      },
+      {
+        "title": "Company",
+        "links": [
+          { "label": "About Us",         "href": "/mission" },
+          { "label": "Mission & Vision", "href": "/mission" },
+          { "label": "Why FinVibe",      "href": "/#why" },
+          { "label": "Careers",          "href": "#" },
+          { "label": "Press",            "href": "#" },
+          { "label": "Legal",            "href": "#" }
+        ]
+      },
+      {
+        "title": "Support",
+        "links": [
+          { "label": "Help Center", "href": "/contact" },
+          { "label": "Contact Us",  "href": "/contact" },
+          { "label": "Live Chat",   "href": "/contact" },
+          { "label": "Education",   "href": "#" },
+          { "label": "Blog",        "href": "#" }
+        ]
+      }
+    ],
+    "mt5": {
+      "heading": "Download MT5",
+      "subtext": "Trade on any device, anywhere.",
+      "buttons": [
+        { "label": "Mac OS" },
+        { "label": "Android" },
+        { "label": "Windows" }
+      ]
+    },
+    "ctaBand": {
+      "heading": "Start trading today",
+      "subtext": "Open your account in minutes. No hidden fees.",
+      "button": "Register Now"
+    },
+    "riskWarning": "Risk Warning: CFDs are complex instruments and come with a high risk of losing money rapidly due to leverage. A high percentage of retail investor accounts lose money when trading CFDs. You should consider whether you understand how CFDs work and whether you can afford to take the high risk of losing your money.",
+    "copyright": "© 2025 FinVibe. All rights reserved. Regulated Financial Services.",
+    "policyLinks": ["Privacy Policy", "Terms of Service", "Risk Disclosure", "Cookie Policy"]
+  },
+
+  "mission": {
+    "meta": {
+      "title": "Mission & Values - FinVibe Capital",
+      "description": "Our mission is to empower traders with the tools, speed, and confidence they need to succeed in fast-moving financial markets."
+    },
+    "hero": {
+      "heading": ["Empowering", "Traders", "Worldwide"],
+      "missionText": "Our mission is to empower traders with the tools, speed, and confidence they need to succeed in fast-moving financial markets by providing a secure, transparent, and high-performance trading environment. Through advanced technology, ultra-fast execution, and competitive conditions, we enable traders to focus on making smarter decisions and growing their capital without unnecessary barriers."
+    },
+    "built": {
+      "eyebrow": "Built for Traders",
+      "heading": ["DESIGNED", "FOR", "GROWTH"],
+      "intro": "At our core, we believe that trading should be accessible, fair, and efficient for everyone - from beginners to experienced professionals.",
+      "improvementsLabel": "We continuously improve our platform by:",
+      "improvements": [
+        { "num": "01", "text": "Enhancing execution speed and stability", "fill": 88 },
+        { "num": "02", "text": "Expanding market access across global instruments", "fill": 76 },
+        { "num": "03", "text": "Providing trader-focused features and tools", "fill": 92 },
+        { "num": "04", "text": "Delivering responsive and reliable support", "fill": 82 }
+      ]
+    },
+    "values": {
+      "eyebrow": "What Drives Us",
+      "heading": ["OUR", "CORE", "VALUES"],
+      "items": [
+        { "num": "01", "title": "Transparency", "body": "No hidden fees, no confusing conditions. Just fair pricing, tight spreads, and full clarity on every trade." },
+        { "num": "02", "title": "Integrity", "body": "Trust is everything in trading. We operate with honesty, accountability, and a commitment to protecting our clients at all times." },
+        { "num": "03", "title": "Innovation", "body": "Markets evolve and so do we. We leverage modern technology and continuously upgrade our platform to give traders a competitive edge." },
+        { "num": "04", "title": "Client Focus", "body": "Our traders come first, always. From seamless performance to dedicated support, every decision we make improves your experience." },
+        { "num": "05", "title": "Reliability", "body": "In trading, every second matters. Our infrastructure is built for speed, stability, and consistent execution even during high market volatility." },
+        { "num": "06", "title": "Global Opportunity", "body": "We open the doors to global financial markets. Trade Forex, commodities, indices, metals, and more from one powerful platform." }
+      ]
+    }
+  },
+
+  "platform": {
+    "meta": {
+      "title": "MT5 Platform - FinVibe Capital",
+      "description": "Experience the next generation of trading with MetaTrader 5. Multi-asset platform, advanced charting, and algorithmic trading all in one powerful terminal."
+    },
+    "hero": {
+      "headline": ["EXPERIENCE", "NEXT-GEN", "TRADING"],
+      "subtext": "Multi-asset platform, advanced charting, and algorithmic trading - all in one powerful terminal.",
+      "cta1": "Explore MT5",
+      "cta2": "Core Features"
+    },
+    "whatIsMT5": {
+      "eyebrow": "The Platform",
+      "headingLines": [
+        { "line": "WHAT IS", "accent": false },
+        { "line": "METATRADER", "accent": false },
+        { "line": "5?", "accent": true }
+      ],
+      "desc1": "MetaTrader 5 (MT5) is a multi-asset trading platform developed by MetaQuotes Software - the upgraded successor to MT4, designed for trading Forex, Stocks, Commodities, and Cryptocurrencies from a single interface.",
+      "desc2": "Whether you are a beginner or professional trader, MT5 provides the tools you need for technical analysis, automated trading, and portfolio management.",
+      "assets": [
+        { "icon": "💱", "label": "Forex (Currencies)" },
+        { "icon": "🥇", "label": "Commodities" },
+        { "icon": "📈", "label": "Stocks & Indices" },
+        { "icon": "₿", "label": "Cryptocurrencies" }
+      ]
+    },
+    "coreServices": {
+      "eyebrow": "The Platform",
+      "heading": ["CORE", "SERVICES", "IN MT5"],
+      "subtext": "Discover the powerful features that make MT5 the preferred choice for professional traders worldwide.",
+      "services": [
+        {
+          "num": "01",
+          "title": "Trading Execution",
+          "subtitle": "Order Management",
+          "desc": "Lightning-fast order execution with multiple order types for precise market entry.",
+          "features": ["Market, Limit & Stop Orders", "One-Click Trading", "Depth of Market (DOM)"]
+        },
+        {
+          "num": "02",
+          "title": "Advanced Charting",
+          "subtitle": "Technical Analysis",
+          "desc": "Professional-grade charting tools with 21 timeframes and 80+ built-in indicators.",
+          "features": ["21 Timeframes (vs 9 in MT4)", "80+ Built-in Indicators", "Custom Indicator Support"]
+        },
+        {
+          "num": "03",
+          "title": "Automated Trading",
+          "subtitle": "Algorithmic Tools",
+          "desc": "Run trading bots (Expert Advisors) and backtest strategies using MQL5.",
+          "features": ["Expert Advisors (EAs)", "Strategy Backtesting", "Algorithmic Trading"]
+        },
+        {
+          "num": "04",
+          "title": "Copy Trading",
+          "subtitle": "Signal Services",
+          "desc": "Subscribe to professional traders and copy their trades automatically.",
+          "features": ["Copy Professional Traders", "Signal Subscriptions", "Beginner-Friendly"]
+        },
+        {
+          "num": "05",
+          "title": "Market News & Calendar",
+          "subtitle": "Fundamental Data",
+          "desc": "Built-in economic calendar and real-time financial news integration.",
+          "features": ["Economic Calendar", "Real-Time News Feed", "Fundamental Analysis"]
+        },
+        {
+          "num": "06",
+          "title": "Multi-Device Access",
+          "subtitle": "Cross-Platform",
+          "desc": "Trade seamlessly across desktop, mobile, and web platforms.",
+          "features": ["Windows & Mac Desktop", "iOS & Android Apps", "Web Terminal"]
+        }
+      ]
+    },
+    "mt5Ecosystem": {
+      "eyebrow": "MT5 Marketplace",
+      "heading": ["ECOSYSTEM", "PRODUCTS"],
+      "subtext": "Explore the marketplace of tools, indicators, and automation solutions within the MT5 platform.",
+      "productCountTag": "4 Product Categories",
+      "availableLabel": "Available in MQL5",
+      "products": [
+        { "num": "01", "title": "Expert Advisors (EAs)", "desc": "Fully automated trading robots that execute trades 24/7 based on pre-programmed strategies. Available in the MQL5 marketplace.", "tag": "Automation" },
+        { "num": "02", "title": "Technical Indicators", "desc": "RSI, MACD, Moving Averages, and thousands of custom indicators for precise market analysis and signal generation.", "tag": "Analysis" },
+        { "num": "03", "title": "Trading Signals", "desc": "Paid and free signal providers. Copy trades automatically from successful traders directly to your account.", "tag": "Copy Trading" },
+        { "num": "04", "title": "Scripts & Tools", "desc": "Utility scripts for instant trade management: close all trades, set SL/TP, manage risk with one click.", "tag": "Utilities" }
+      ],
+      "cta": {
+        "eyebrow": "Explore Everything",
+        "heading": "Discover the MQL5 Market",
+        "subtext": "Thousands of tools, indicators & EAs"
+      }
+    },
+    "whyMT5": {
+      "eyebrow": "Key Advantages",
+      "heading": ["WHY TRADERS", "CHOOSE MT5"],
+      "subtext": "Key advantages that set MetaTrader 5 apart from other trading platforms.",
+      "advantages": [
+        { "num": "01", "title": "Faster Execution", "desc": "64-bit multi-threaded architecture delivers superior speed compared to MT4", "ref": "1" },
+        { "num": "02", "title": "Multi-Asset Support", "desc": "Trade Forex, Stocks, Futures, and Options from one platform", "ref": "4" },
+        { "num": "03", "title": "Built-in Economic Calendar", "desc": "Integrated fundamental analysis tools with real-time event tracking", "ref": "6" },
+        { "num": "04", "title": "Advanced Backtesting", "desc": "Multi-currency strategy testing with real tick data and optimization", "ref": "5" },
+        { "num": "05", "title": "Flexible Position Management", "desc": "Both hedging and netting systems supported for different strategies", "ref": "1" },
+        { "num": "06", "title": "Depth of Market (DoM)", "desc": "Full Level II pricing visibility for professional trading decisions", "ref": "6" }
+      ]
+    },
+    "getStarted": {
+      "eyebrow": "Quick Start",
+      "heading": ["START TRADING", "IN 3 STEPS"],
+      "steps": [
+        { "title": "Register", "desc": "Open an account with a secure broker and download the MT5 platform." },
+        { "title": "Fund", "desc": "Deposit funds using multiple secure payment methods." },
+        { "title": "Trade", "desc": "Analyze charts, place trades, or copy professional traders." }
+      ]
+    },
+    "realityCheck": {
+      "eyebrow": "Before You Trade",
+      "heading": ["KNOW THE", "REALITY"],
+      "subtext": "Four truths every aspiring trader must accept before putting real capital on the line.",
+      "items": [
+        { "num": "01", "title": "Reality Check", "desc": "MT5 is just a platform - it does NOT make you money automatically" },
+        { "num": "02", "title": "Strategy Required", "desc": "You need a proven trading strategy, not just software" },
+        { "num": "03", "title": "Risk Management", "desc": "Proper position sizing and stop losses are essential" },
+        { "num": "04", "title": "Experience Matters", "desc": "Most beginners lose money relying on signals without understanding" }
+      ],
+      "disclaimerBold": "Trading involves substantial risk.",
+      "disclaimerRest": "Always educate yourself before investing real capital."
+    }
+  },
+
+  "stats": {
+    "eyebrow": "By The Numbers",
+    "items": [
+      { "value": 50000, "suffix": "+", "label": "Active Traders", "sub": "Worldwide" },
+      { "value": 300, "suffix": "+", "label": "Instruments", "sub": "Across 5 Classes" },
+      { "value": 2, "suffix": "B+", "label": "Monthly Volume", "sub": "USD Traded", "prefix": "$" },
+      { "value": 1, "suffix": "ms", "label": "Execution Speed", "sub": "Ultra-Fast Fills" }
+    ]
+  },
+
+  "liveRates": {
+    "eyebrow": "Real-Time Data",
+    "heading": "Live Market Rates",
+    "subtext": "Monitor real-time prices across Forex, Indices, Commodities, and Crypto.",
+    "poweredBy": "Powered by TradingView",
+    "errorTitle": "Failed to load live rates",
+    "tabs": [
+      {
+        "title": "Forex",
+        "symbols": [
+          { "s": "FX:EURUSD", "d": "EUR / USD" },
+          { "s": "FX:GBPUSD", "d": "GBP / USD" },
+          { "s": "FX:USDJPY", "d": "USD / JPY" },
+          { "s": "FX:USDCHF", "d": "USD / CHF" },
+          { "s": "FX:AUDUSD", "d": "AUD / USD" },
+          { "s": "FX:USDCAD", "d": "USD / CAD" }
+        ]
+      },
+      {
+        "title": "Indices",
+        "symbols": [
+          { "s": "FOREXCOM:SPXUSD", "d": "S&P 500" },
+          { "s": "FOREXCOM:NSXUSD", "d": "Nasdaq 100" },
+          { "s": "FOREXCOM:DJI", "d": "Dow Jones" },
+          { "s": "INDEX:DEU40", "d": "DAX Index" },
+          { "s": "INDEX:NKY", "d": "Nikkei 225" },
+          { "s": "INDEX:UKX", "d": "FTSE 100" }
+        ]
+      },
+      {
+        "title": "Commodities",
+        "symbols": [
+          { "s": "COMEX:GC1!", "d": "Gold" },
+          { "s": "COMEX:SI1!", "d": "Silver" },
+          { "s": "NYMEX:CL1!", "d": "Crude Oil WTI" },
+          { "s": "NYMEX:NG1!", "d": "Natural Gas" }
+        ]
+      },
+      {
+        "title": "Crypto",
+        "symbols": [
+          { "s": "BINANCE:BTCUSDT", "d": "Bitcoin" },
+          { "s": "BINANCE:ETHUSDT", "d": "Ethereum" },
+          { "s": "BINANCE:SOLUSDT", "d": "Solana" },
+          { "s": "BINANCE:BNBUSDT", "d": "BNB" }
+        ]
+      }
+    ]
+  },
+
+  "suggestion": {
+    "scrollHint": "Scroll to Unlock",
+    "headline": "Strategic Growth Unlocked",
+    "subtext": "Not just a brokerage. A premium growth ecosystem built for modern investors who value strategy, insights, and results.",
+    "features": [
+      { "title": "AI-Powered Signals", "desc": "Real-time intelligence that reads the market before it moves." },
+      { "title": "Live Market Data", "desc": "Tick-by-tick precision on every instrument, globally." },
+      { "title": "Elite Analytics", "desc": "Institutional-grade dashboards built for decisive action." }
+    ]
   }
 }

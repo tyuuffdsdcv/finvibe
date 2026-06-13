@@ -1,11 +1,10 @@
 'use client'
 import { useState } from 'react'
 import { motion, AnimatePresence } from 'framer-motion'
+import t from '@/data/text.json'
 
-const RESTRICTED = [
-  'United States of America', 'United Arab Emirates', 'India', 'Canada',
-  'Israel', 'New Zealand', 'Iran', 'Russia', 'Myanmar', 'North Korea (DPRK)',
-]
+const rd = t.riskDisclaimer
+const RESTRICTED = rd.restricted
 
 export default function RiskDisclaimer() {
   const [open, setOpen] = useState(false)
@@ -22,7 +21,7 @@ export default function RiskDisclaimer() {
           <div className="flex items-center gap-2.5">
             <span className="text-red-400/70 text-sm">⚠</span>
             <span className="font-heading text-[11px] uppercase tracking-widest text-white transition-colors">
-              Risk Disclosure &amp; Disclaimer
+              {rd.title}
             </span>
           </div>
           <span
@@ -45,27 +44,14 @@ export default function RiskDisclaimer() {
             >
               <div className="pb-8 space-y-6">
 
-                {/* Main disclaimer */}
-                <p className="font-body text-[11px] text-white/80 leading-loose">
-                  An investment in derivatives may mean investors may lose an amount even greater than their original investment.
-                  Anyone wishing to invest in any of the products mentioned in finvibescapital.com should seek their own financial
-                  or professional advice. Trading of securities, forex, stock market, commodities, options and futures may not be
-                  suitable for everyone and involves the risk of losing part or all of your money. Trading in the financial markets
-                  has large potential rewards, but also large potential risk. You must be aware of the risks and be willing to
-                  accept them in order to invest in the markets. Don't invest and trade with money which you can't afford to lose.
-                </p>
-
-                <p className="font-body text-[11px] text-white/80 leading-loose">
-                  Forex Trading is not allowed in some countries, before investing your money, make sure whether your country is
-                  allowing this or not. You are strongly advised to obtain independent financial, legal and tax advice before
-                  proceeding with any currency or spot metals trade. Nothing in this site should be read or construed as
-                  constituting advice on the part of Fin Vibes Capital Limited or any of its affiliates, directors, officers or employees.
-                </p>
+                {rd.paragraphs.slice(0, 2).map((para, i) => (
+                  <p key={i} className="font-body text-[11px] text-white/80 leading-loose">{para}</p>
+                ))}
 
                 {/* Restricted regions */}
                 <div>
                   <p className="font-heading text-[10px] uppercase tracking-widest text-white/80 mb-2.5">
-                    Restricted Regions
+                    {rd.restrictedLabel}
                   </p>
                   <div className="flex flex-wrap gap-1.5">
                     {RESTRICTED.map(r => (
@@ -78,10 +64,7 @@ export default function RiskDisclaimer() {
 
                 {/* Legal note */}
                 <p className="font-body text-[11px] text-white/80 leading-loose">
-                  FIN VIBES CAPITAL LIMITED does not provide services for residents of the above-listed countries or any
-                  jurisdiction where such use would be contrary to local law or regulation. Users are solely responsible for
-                  ensuring compliance with applicable laws when accessing our website and services from their respective
-                  jurisdictions.
+                  {rd.paragraphs[2]}
                 </p>
 
               </div>

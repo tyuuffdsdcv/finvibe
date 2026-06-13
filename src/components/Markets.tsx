@@ -3,56 +3,25 @@ import { useEffect, useRef } from 'react'
 import { motion } from 'framer-motion'
 import gsap from 'gsap'
 import { ScrollTrigger } from 'gsap/ScrollTrigger'
+import t from '@/data/text.json'
 
 gsap.registerPlugin(ScrollTrigger)
 
-const MARKETS = [
-  {
-    id: 'commodities',
-    name: 'COMMODITIES',
-    subtitle: 'Raw Materials',
-    count: '20+',
-    desc: 'Invest in the most traded commodities like crude oil and natural gas and explore high-growth opportunities linked to global demand.',
-    image: '/images/COMMODITIES.png',
-    highlight: '#ceff00',
-  },
-  {
-    id: 'forex',
-    name: 'FOREX',
-    subtitle: 'Currency Pairs',
-    count: '60+',
-    desc: 'This market never sleeps - and neither does your trading potential. Trade 60+ forex pairs anytime, anywhere with rapid order execution.',
-    image: '/images/FOREX.png',
-    highlight: '#ceff00',
-  },
-  {
-    id: 'metals',
-    name: 'METALS',
-    subtitle: 'Precious & Industrial',
-    count: '8+',
-    desc: 'Looking for safe-haven opportunities? Join our platform and see how fast-moving metals like gold and silver help offset market risks.',
-    image: '/images/METALS.png',
-    highlight: '#ceff00',
-  },
-  {
-    id: 'indices',
-    name: 'INDICES',
-    subtitle: 'Global Indices',
-    count: '15+',
-    desc: 'Master your trading moves with major indices like the Dow Jones, NASDAQ, and S&P 500, and unlock a powerful path toward success.',
-    image: '/images/INDICES.png',
-    highlight: '#ceff00',
-  },
-  {
-    id: 'shares',
-    name: 'SHARES',
-    subtitle: 'Global Equities',
-    count: '200+',
-    desc: 'The world\'s top companies are now just a click away. Trade Tesla, Netflix, Apple, and more with competitive spreads and commissions.',
-    image: '/images/SHARES.png',
-    highlight: '#ceff00',
-  },
+const m = t.markets
+
+const MARKET_IMAGES = [
+  '/images/COMMODITIES.png',
+  '/images/FOREX.png',
+  '/images/METALS.png',
+  '/images/INDICES.png',
+  '/images/SHARES.png',
 ]
+
+const MARKETS = m.items.map((item, i) => ({
+  ...item,
+  image: MARKET_IMAGES[i],
+  highlight: '#ceff00',
+}))
 
 export default function Markets() {
   const sectionRef = useRef<HTMLDivElement>(null)
@@ -134,7 +103,7 @@ export default function Markets() {
         <div className="flex flex-col md:flex-row md:items-end md:justify-between gap-6">
           <div>
             <div className="markets-heading">
-              {["TAKE YOUR PORTFOLIO", 'TO THE NEXT LEVEL!!'].map((line) => (
+              {m.heading.map((line) => (
                 <div key={line} className="clip-line overflow-hidden">
                   <span className="markets-heading-word block font-heading text-[clamp(2.5rem,5.5vw,5.5rem)] leading-[0.92] tracking-tight uppercase text-white">
                     {line}
@@ -144,7 +113,7 @@ export default function Markets() {
             </div>
           </div>
           <p className="max-w-xs text-white/40 font-body text-sm leading-relaxed">
-            Kickstart your financial freedom with a broker offering a wide range of financial instruments, including stocks, commodities, metals, indices & more.
+            {m.subtext}
           </p>
         </div>
 
@@ -204,7 +173,7 @@ export default function Markets() {
                   <p className="font-body text-sm text-white/40 leading-relaxed mb-6">{m.desc}</p>
 
                   <div className="flex items-center gap-2 text-lime/60 group-hover:text-lime transition-colors duration-300">
-                    <span className="font-heading text-[11px] uppercase tracking-widest">Trade Now</span>
+                    <span className="font-heading text-[11px] uppercase tracking-widest">{m.tradeNow}</span>
                     <span className="transform group-hover:translate-x-2 transition-transform duration-300">→</span>
                   </div>
                 </div>

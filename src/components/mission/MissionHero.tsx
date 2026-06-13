@@ -1,8 +1,8 @@
 'use client'
 import MagicRings from './MagicRings'
+import t from '@/data/text.json'
 
-const MISSION_TEXT =
-  'Our mission is to empower traders with the tools, speed, and confidence they need to succeed in fast-moving financial markets by providing a secure, transparent, and high-performance trading environment. Through advanced technology, ultra-fast execution, and competitive conditions, we enable traders to focus on making smarter decisions and growing their capital without unnecessary barriers.'
+const m = t.mission
 
 export default function MissionHero() {
   return (
@@ -40,15 +40,15 @@ export default function MissionHero() {
         </div>
 
         <h1 className="font-heading text-[clamp(1.8rem,4vw,5.5rem)] font-black uppercase leading-[0.9] tracking-tight">
-          <span className="block text-white">Empowering</span>
-          <span className="block text-lime">Traders</span>
-          <span className="block text-white/20">Worldwide</span>
+          <span className="block text-white">{m.hero.heading[0]}</span>
+          <span className="block text-lime">{m.hero.heading[1]}</span>
+          <span className="block text-white/20">{m.hero.heading[2]}</span>
         </h1>
 
         <div className="w-10 h-px bg-lime/30" />
 
         <p className="font-body text-base md:text-lg leading-relaxed text-white/70 max-w-2xl">
-          {MISSION_TEXT}
+          {m.hero.missionText}
         </p>
       </div>
     </section>

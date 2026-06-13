@@ -1,27 +1,13 @@
 'use client'
 import { useRef } from 'react'
-import { motion } from 'framer-motion'
 import gsap from 'gsap'
 import { ScrollTrigger } from 'gsap/ScrollTrigger'
 import { useEffect } from 'react'
+import t from '@/data/text.json'
 
 gsap.registerPlugin(ScrollTrigger)
 
-const PARAGRAPHS = [
-  `An investment in derivatives may mean investors may lose an amount even greater than their original
-  investment. Anyone wishing to invest in any of the products mentioned in finvibescapital.com should
-  seek their own financial or professional advice. Trading of securities, forex, stock market,
-  commodities, options and futures may not be suitable for everyone and involves the risk of losing
-  part or all of your money.`,
-  `Trading in the financial markets has large potential rewards, but also large potential risk. You must
-  be aware of the risks and be willing to accept them in order to invest in the markets. Don't invest
-  and trade with money which you can't afford to lose.`,
-  `Forex Trading is not allowed in some countries. Before investing your money, make sure whether your
-  country is allowing this or not. You are strongly advised to obtain independent financial, legal and
-  tax advice before proceeding with any currency or spot metals trade. Nothing in this site should be
-  read or construed as constituting advice on the part of Fin Vibes Capital Limited or any of its
-  affiliates, directors, officers or employees.`,
-]
+const rd = t.riskDisclaimer
 
 export default function RiskDisclaimer() {
   const sectionRef = useRef<HTMLDivElement>(null)
@@ -76,13 +62,13 @@ export default function RiskDisclaimer() {
           <div className="flex items-start gap-4 mb-8">
             <div className="w-2 h-2 rounded-full bg-lime/40 mt-1.5 flex-shrink-0" />
             <p className="font-body text-[11px] uppercase tracking-[0.3em] text-lime/45">
-              Risk Disclosure &amp; Disclaimer
+              {rd.title}
             </p>
           </div>
 
           {/* Paragraphs */}
           <div className="space-y-5">
-            {PARAGRAPHS.map((para, i) => (
+            {rd.paragraphs.map((para, i) => (
               <p key={i} className="rd-para font-body text-white/28 text-sm leading-relaxed">
                 {para}
               </p>
