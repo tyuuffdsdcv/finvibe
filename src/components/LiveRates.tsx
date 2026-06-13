@@ -6,6 +6,7 @@ export default function LiveRates() {
   const sectionRef = useRef<HTMLElement>(null)
   const containerRef = useRef<HTMLDivElement>(null)
   const [visible, setVisible] = useState(false)
+  const [error, setError] = useState<string | null>(null)
 
   // Only load TradingView script once the section scrolls into view
   useEffect(() => {
@@ -34,6 +35,9 @@ export default function LiveRates() {
     script.src = 'https://s3.tradingview.com/external-embedding/embed-widget-market-overview.js'
     script.type = 'text/javascript'
     script.async = true
+    script.onerror = () => {
+      setError('Live rates are currently unavailable (403 Forbidden). TradingView may have blocked this domain. Please try again later or contact support.')
+    }
     script.innerHTML = JSON.stringify({
       colorTheme: 'dark',
       dateRange: '1D',
@@ -124,7 +128,17 @@ export default function LiveRates() {
           style={{ background: 'rgba(255,255,255,0.03)' }}
         >
           <div className="absolute top-0 left-0 right-0 h-[2px] bg-gradient-to-r from-transparent via-[#ceff00] to-transparent" />
-          <div ref={containerRef} className="w-full min-h-[580px]" />
+          {error ? (
+            <div className="w-full min-h-[580px] flex flex-col items-center justify-center gap-3 px-6 text-center">
+              <svg className="w-10 h-10 text-red-400 shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={1.5}>
+                <path strokeLinecap="round" strokeLinejoin="round" d="M12 9v3.75m-9.303 3.376c-.866 1.5.217 3.374 1.948 3.374h14.71c1.73 0 2.813-1.874 1.948-3.374L13.949 3.378c-.866-1.5-3.032-1.5-3.898 0L2.697 16.126ZM12 15.75h.007v.008H12v-.008Z" />
+              </svg>
+              <p className="text-red-400 text-sm font-semibold">Failed to load live rates</p>
+              <p className="text-[#7c7c7c] text-xs max-w-md" style={{ fontFamily: 'var(--font-dm)' }}>{error}</p>
+            </div>
+          ) : (
+            <div ref={containerRef} className="w-full min-h-[580px]" />
+          )}
         </div>
 
         <p className="mt-4 text-right text-[#7c7c7c] text-xs" style={{ fontFamily: 'var(--font-dm)' }}>
