@@ -3,6 +3,7 @@ import { useEffect, useRef } from 'react'
 import { motion } from 'framer-motion'
 import gsap from 'gsap'
 import { ScrollTrigger } from 'gsap/ScrollTrigger'
+import t from '@/data/text.json'
 
 gsap.registerPlugin(ScrollTrigger)
 
@@ -151,8 +152,6 @@ function IconTrade() {
     </svg>
   )
 }
-
-import t from '@/data/text.json'
 
 const gs = t.platform.getStarted
 
