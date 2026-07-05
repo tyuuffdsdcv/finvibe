@@ -190,7 +190,7 @@
     "cta": "Register Now",
     "plans": [
       {
-        "name": "Standard STP",
+        "name": "Standard Account",
         "deposit": "$100",
         "spreads": "Standard",
         "commission": "0",
