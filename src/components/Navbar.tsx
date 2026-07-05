@@ -63,7 +63,7 @@ export default function Navbar() {
           {/* CTA */}
           <div className="hidden md:flex items-center gap-4">
             <a
-              href="https://my.finvibescapital.com/login"
+              href="https://my.finvibescapital.com/register"
               target="_blank"
               rel="noopener noreferrer"
               className="group flex items-center gap-2 bg-lime text-navy font-heading text-xs uppercase tracking-widest px-6 py-3 hover:bg-white transition-colors duration-300"
@@ -118,7 +118,7 @@ export default function Navbar() {
               transition={{ delay: 0.4 }}
             >
               <a
-                href="https://my.finvibescapital.com/login"
+                href="https://my.finvibescapital.com/register"
                 target="_blank"
                 rel="noopener noreferrer"
                 className="mt-4 bg-lime text-navy font-heading text-sm uppercase tracking-widest px-8 py-4 inline-block"
