@@ -139,9 +139,9 @@ export default function Markets() {
           className="markets-track flex gap-6 px-6 md:px-12 lg:px-24 will-change-transform"
           style={{ width: 'max-content' }}
         >
-          {MARKETS.map((m) => (
+          {MARKETS.map((market) => (
             <motion.div
-              key={m.id}
+              key={market.id}
               whileHover={{ y: -8 }}
               transition={{ duration: 0.4, ease: [0.76, 0, 0.24, 1] }}
               className="market-card snap-start group relative flex-shrink-0 w-[300px] md:w-[360px] h-[440px] overflow-hidden card-border bg-white/[0.02] cursor-pointer"
@@ -150,8 +150,8 @@ export default function Markets() {
               <div className="absolute inset-0">
                 {/* eslint-disable-next-line @next/next/no-img-element */}
                 <img
-                  src={m.image}
-                  alt={m.name}
+                  src={market.image}
+                  alt={market.name}
                   className="w-full h-full object-cover opacity-25 group-hover:opacity-40 group-hover:scale-105 transition-all duration-700"
                 />
                 <div className="absolute inset-0 bg-gradient-to-t from-navy via-navy/60 to-transparent" />
@@ -161,16 +161,16 @@ export default function Markets() {
               <div className="relative z-10 h-full flex flex-col justify-end p-8">
                 <div className="mb-auto flex justify-between items-start pt-4">
                   <span className="font-body text-[11px] uppercase tracking-[0.2em] text-white/30">
-                    {m.subtitle}
+                    {market.subtitle}
                   </span>
-                  <span className="font-heading text-2xl text-lime/80">{m.count}</span>
+                  <span className="font-heading text-2xl text-lime/80">{market.count}</span>
                 </div>
 
                 <div>
                   <h3 className="font-heading text-4xl uppercase tracking-tight text-white mb-3 group-hover:text-lime transition-colors duration-500">
-                    {m.name}
+                    {market.name}
                   </h3>
-                  <p className="font-body text-sm text-white/40 leading-relaxed mb-6">{m.desc}</p>
+                  <p className="font-body text-sm text-white/40 leading-relaxed mb-6">{market.desc}</p>
 
                   <div className="flex items-center gap-2 text-lime/60 group-hover:text-lime transition-colors duration-300">
                     <span className="font-heading text-[11px] uppercase tracking-widest">{m.tradeNow}</span>
