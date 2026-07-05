@@ -201,7 +201,7 @@ export default function Pricing() {
               {/* Name */}
               <div className="pc-row mb-6">
                 <div className={`w-7 h-0.5 mb-3 ${plan.highlighted ? 'bg-lime' : 'bg-white/20'}`} />
-                <h3 className="font-heading text-xl md:text-2xl tracking-wide text-white whitespace-nowrap truncate">
+                <h3 className="font-heading text-xl md:text-2xl tracking-wide text-white break-words">
                   {plan.name}
                 </h3>
               </div>
