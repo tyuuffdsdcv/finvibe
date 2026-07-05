@@ -180,7 +180,7 @@ export default function Pricing() {
         </div>
 
         {/* Cards */}
-        <div className="px-[15%] pc-cards grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 gap-5 lg:gap-7">
+        <div className="w-full max-w-5xl mx-auto pc-cards grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 gap-5 lg:gap-7 justify-center">
           {PLANS.map((plan) => (
             <div
               key={plan.name}
