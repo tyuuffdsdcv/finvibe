@@ -125,7 +125,7 @@ export default function Footer() {
             </p>
           </div>
           <a
-            href="https://my.finvibescapital.com/login"
+            href="https://my.finvibescapital.com/register"
             target="_blank"
             rel="noopener noreferrer"
             className="group flex items-center gap-2 bg-lime text-navy font-heading text-xs uppercase tracking-widest px-7 py-3.5 hover:bg-navy hover:text-lime transition-colors duration-300 flex-shrink-0"

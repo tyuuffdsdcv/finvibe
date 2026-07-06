@@ -63,6 +63,14 @@ export default function Navbar() {
           {/* CTA */}
           <div className="hidden md:flex items-center gap-4">
             <a
+              href="https://my.finvibescapital.com/login"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="bg-navy text-white font-heading text-xs uppercase tracking-widest px-6 py-3 hover:bg-navy/90 transition-colors duration-300"
+            >
+              Login
+            </a>
+            <a
               href="https://my.finvibescapital.com/register"
               target="_blank"
               rel="noopener noreferrer"
@@ -112,6 +120,21 @@ export default function Navbar() {
                 </Link>
               </motion.div>
             ))}
+            <motion.div
+              initial={{ opacity: 0, y: 20 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ delay: 0.35 }}
+            >
+              <a
+                href="https://my.finvibescapital.com/login"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="bg-blue-600 text-white font-heading text-sm uppercase tracking-widest px-8 py-4 inline-block hover:bg-blue-500 transition-colors duration-300"
+                onClick={() => setMenuOpen(false)}
+              >
+                Login
+              </a>
+            </motion.div>
             <motion.div
               initial={{ opacity: 0, y: 20 }}
               animate={{ opacity: 1, y: 0 }}

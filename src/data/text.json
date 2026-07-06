@@ -298,7 +298,7 @@
     },
     "subtext": "You deserve the best. Trade with ultra-low commissions, lightning-fast execution, and the security of a globally trusted broker. Make your move today.",
     "buttons": [
-      { "label": "Start Trading Now", "href": "https://my.finvibescapital.com/login", "primary": true },
+      { "label": "Start Trading Now", "href": "https://my.finvibescapital.com/register", "primary": true },
       { "label": "Explore Markets", "href": "/platform", "primary": false }
     ]
   },

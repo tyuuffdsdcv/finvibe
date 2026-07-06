@@ -231,7 +231,7 @@ export default function WhyFinVibe() {
       {/* ── CTA ── */}
       <div className="why-body relative z-10 max-w-[1440px] mx-auto px-6 md:px-12 lg:px-24 mt-16 flex justify-center">
         <motion.a
-          href="https://my.finvibescapital.com/login"
+          href="https://my.finvibescapital.com/register"
           target="_blank"
           rel="noopener noreferrer"
           whileHover={{ scale: 1.04 }}
