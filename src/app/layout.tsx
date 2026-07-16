@@ -1,4 +1,5 @@
 import type { Metadata } from 'next'
+import Script from "next/script"
 import { Syne, DM_Sans } from 'next/font/google'
 import './globals.css'
 import SmoothScroll from '@/components/SmoothScroll'
@@ -23,11 +24,36 @@ export const metadata: Metadata = {
     'Not just a brokerage. A premium growth ecosystem built for modern investors who value strategy, insights, and results.',
 }
 
-export default function RootLayout({ children }: { children: React.ReactNode }) {
+export default function RootLayout({
+  children,
+}: {
+  children: React.ReactNode
+}) {
   return (
     <html lang="en" className={`${syne.variable} ${dm.variable}`}>
       <body suppressHydrationWarning>
         <SmoothScroll>{children}</SmoothScroll>
+
+        <Script id="tawk-chat-widget" strategy="afterInteractive">
+          {`
+            window.Tawk_API = window.Tawk_API || {};
+            window.Tawk_LoadStart = new Date();
+
+            (function () {
+              var s1 = document.createElement("script");
+              var s0 = document.getElementsByTagName("script")[0];
+
+              s1.async = true;
+              s1.src = "https://embed.tawk.to/6a5857604d0b791d47300486/1jtkhaka7";
+              s1.charset = "UTF-8";
+              s1.setAttribute("crossorigin", "*");
+
+              if (s0 && s0.parentNode) {
+                s0.parentNode.insertBefore(s1, s0);
+              }
+            })();
+          `}
+        </Script>
       </body>
     </html>
   )
