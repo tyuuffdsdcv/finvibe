@@ -1,5 +1,5 @@
 import type { Metadata } from 'next'
-import Script from "next/script"
+import Script from 'next/script'
 import { Syne, DM_Sans } from 'next/font/google'
 import './globals.css'
 import SmoothScroll from '@/components/SmoothScroll'
@@ -34,6 +34,25 @@ export default function RootLayout({
       <body suppressHydrationWarning>
         <SmoothScroll>{children}</SmoothScroll>
 
+        {/* Google Analytics */}
+        <Script
+          src="https://www.googletagmanager.com/gtag/js?id=G-YL0KLNGDM2"
+          strategy="afterInteractive"
+        />
+
+        <Script id="google-analytics" strategy="afterInteractive">
+          {`
+            window.dataLayer = window.dataLayer || [];
+            function gtag(){dataLayer.push(arguments);}
+            gtag('js', new Date());
+
+            gtag('config', 'G-YL0KLNGDM2', {
+              page_path: window.location.pathname,
+            });
+          `}
+        </Script>
+
+        {/* Tawk Chat */}
         <Script id="tawk-chat-widget" strategy="afterInteractive">
           {`
             window.Tawk_API = window.Tawk_API || {};
