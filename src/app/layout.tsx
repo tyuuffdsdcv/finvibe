@@ -76,6 +76,7 @@ export const metadata: Metadata = {
       'Trade Forex, Metals, Commodities, Shares and Indices with FinVibe Capital.',
     images: ['/og-image.jpg'],
   },
+  manifest: '/site.webmanifest',
 
   icons: {
     icon: '/favicon.ico',
