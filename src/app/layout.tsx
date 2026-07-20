@@ -19,9 +19,70 @@ const dm = DM_Sans({
 })
 
 export const metadata: Metadata = {
-  title: 'FinVibe - Unlock Strategic Growth',
+  metadataBase: new URL('https://finvibescapital.com'),
+
+  title: {
+    default: 'FinVibe Capital | Unlock Strategic Growth',
+    template: '%s | FinVibe Capital',
+  },
+
   description:
-    'Not just a brokerage. A premium growth ecosystem built for modern investors who value strategy, insights, and results.',
+    'Trade Forex, Metals, Commodities, Shares and Indices with FinVibe Capital. Experience ultra-fast execution, low spreads and powerful MT5 trading.',
+
+  keywords: [
+    'FinVibe Capital',
+    'Forex Trading',
+    'MT5 Broker',
+    'CFD Trading',
+    'Online Trading',
+    'Forex Broker',
+    'Gold Trading',
+    'Indices Trading',
+    'Commodities',
+    'MetaTrader 5',
+  ],
+
+  robots: {
+    index: true,
+    follow: true,
+  },
+
+  alternates: {
+    canonical: '/',
+  },
+
+  openGraph: {
+    title: 'FinVibe Capital | Unlock Strategic Growth',
+    description:
+      'Trade Forex, Metals, Commodities, Shares and Indices with FinVibe Capital.',
+    url: 'https://finvibescapital.com',
+    siteName: 'FinVibe Capital',
+    locale: 'en_US',
+    type: 'website',
+    images: [
+      {
+        url: '/og-image.jpg',
+        width: 1200,
+        height: 630,
+        alt: 'FinVibe Capital',
+      },
+    ],
+  },
+
+  twitter: {
+    card: 'summary_large_image',
+    title: 'FinVibe Capital',
+    description:
+      'Trade Forex, Metals, Commodities, Shares and Indices with FinVibe Capital.',
+    images: ['/og-image.jpg'],
+  },
+
+  icons: {
+    icon: '/favicon.ico',
+    apple: '/apple-touch-icon.png',
+  },
+
+  themeColor: '#08111f',
 }
 
 export default function RootLayout({
@@ -44,7 +105,6 @@ export default function RootLayout({
             window.dataLayer = window.dataLayer || [];
             function gtag(){dataLayer.push(arguments);}
             gtag('js', new Date());
-
             gtag('config', 'G-YL0KLNGDM2');
           `}
         </Script>
@@ -53,17 +113,19 @@ export default function RootLayout({
         <Script id="microsoft-clarity" strategy="afterInteractive">
           {`
             (function(c,l,a,r,i,t,y){
-                c[a]=c[a]||function(){(c[a].q=c[a].q||[]).push(arguments)};
-                t=l.createElement(r);
-                t.async=1;
-                t.src="https://www.clarity.ms/tag/"+i;
-                y=l.getElementsByTagName(r)[0];
-                y.parentNode.insertBefore(t,y);
+              c[a]=c[a]||function(){(c[a].q=c[a].q||[]).push(arguments)};
+              t=l.createElement(r);
+              t.async=1;
+              t.src="https://www.clarity.ms/tag/"+i;
+              y=l.getElementsByTagName(r)[0];
+              y.parentNode.insertBefore(t,y);
             })(window, document, "clarity", "script", "xpi1s3nq7u");
           `}
         </Script>
 
-        <SmoothScroll>{children}</SmoothScroll>
+        <SmoothScroll>
+          {children}
+        </SmoothScroll>
 
         {/* Tawk.to */}
         <Script id="tawk-chat-widget" strategy="afterInteractive">
