@@ -13,10 +13,20 @@ import Partners from '@/components/Partners'
 import CTA from '@/components/CTA'
 import RiskDisclaimer from '@/components/platform/RiskDisclaimer'
 import Footer from '@/components/Footer'
+import JsonLd from '@/components/JsonLd'
+import { buildWebPageSchema } from '@/lib/structured-data'
+
+const jsonLd = buildWebPageSchema({
+  path: '/',
+  name: 'FinVibe Capital | Unlock Strategic Growth',
+  description:
+    'Trade Forex, Metals, Commodities, Shares and Indices with FinVibe Capital. Experience ultra-fast execution, low spreads and powerful MT5 trading.',
+})
 
 export default function Home() {
   return (
     <>
+      <JsonLd data={jsonLd} />
       <Navbar />
       <LockGate>
         <main>

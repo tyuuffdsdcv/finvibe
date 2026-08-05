@@ -3,6 +3,8 @@ import Script from 'next/script'
 import { Syne, DM_Sans } from 'next/font/google'
 import './globals.css'
 import SmoothScroll from '@/components/SmoothScroll'
+import JsonLd from '@/components/JsonLd'
+import { organizationSchema, webSiteSchema } from '@/lib/structured-data'
 
 const syne = Syne({
   subsets: ['latin'],
@@ -96,6 +98,9 @@ export default function RootLayout({
   return (
     <html lang="en" className={`${syne.variable} ${dm.variable}`}>
       <body suppressHydrationWarning>
+
+        {/* Site-wide structured data (Organization + WebSite) */}
+        <JsonLd data={[organizationSchema, webSiteSchema]} />
 
         {/* Google Analytics */}
         <Script

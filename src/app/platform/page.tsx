@@ -9,15 +9,32 @@ import GetStarted from '@/components/platform/GetStarted'
 import RealityCheck from '@/components/platform/RealityCheck'
 import RiskDisclaimer from '@/components/platform/RiskDisclaimer'
 import t from '@/data/text.json'
+import JsonLd from '@/components/JsonLd'
+import {
+  buildWebPageSchema,
+  buildBreadcrumbSchema,
+  mt5ServiceSchema,
+} from '@/lib/structured-data'
 
 export const metadata = {
   title: t.platform.meta.title,
   description: t.platform.meta.description,
 }
 
+const jsonLd = [
+  buildWebPageSchema({
+    path: '/platform',
+    name: t.platform.meta.title,
+    description: t.platform.meta.description,
+  }),
+  mt5ServiceSchema,
+  buildBreadcrumbSchema([{ name: 'Platform', path: '/platform' }]),
+]
+
 export default function PlatformPage() {
   return (
     <>
+      <JsonLd data={jsonLd} />
       <Navbar />
       <main>
         <PlatformHero />
