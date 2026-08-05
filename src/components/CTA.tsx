@@ -91,6 +91,7 @@ export default function CTA() {
         <img
           src="/images/bull-with-arrow-pointing-right-1.webp"
           alt=""
+          loading="lazy"
           className="w-full h-auto mix-blend-screen"
         />
       </div>

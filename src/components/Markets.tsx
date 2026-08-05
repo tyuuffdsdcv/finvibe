@@ -152,6 +152,7 @@ export default function Markets() {
                 <img
                   src={market.image}
                   alt={market.name}
+                  loading="lazy"
                   className="w-full h-full object-cover opacity-25 group-hover:opacity-40 group-hover:scale-105 transition-all duration-700"
                 />
                 <div className="absolute inset-0 bg-gradient-to-t from-navy via-navy/60 to-transparent" />
