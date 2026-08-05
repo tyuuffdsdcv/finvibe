@@ -1,5 +1,5 @@
 'use client'
-import { useState, useEffect, useRef, useCallback } from 'react'
+import { useState, useEffect, useRef, useCallback, memo } from 'react'
 import { motion, AnimatePresence } from 'framer-motion'
 import t from '@/data/text.json'
 
@@ -28,7 +28,9 @@ const ORBS = [
   { id: 17, x: 15, y: 35, size: 3, delay: 2.2, dur: 5.9 },
 ]
 
-function Orb({ x, y, size, delay, dur }: { x: number; y: number; size: number; delay: number; dur: number }) {
+// Props come from the module-level ORBS constant and never change, so memo
+// prevents all 18 orbs re-rendering on every mousemove-driven proximity update.
+const Orb = memo(function Orb({ x, y, size, delay, dur }: { x: number; y: number; size: number; delay: number; dur: number }) {
   return (
     <motion.div
       style={{
@@ -46,7 +48,7 @@ function Orb({ x, y, size, delay, dur }: { x: number; y: number; size: number; d
       transition={{ duration: dur, repeat: Infinity, delay, ease: 'easeInOut' }}
     />
   )
-}
+})
 
 function LockSVG({ phase, proximity }: { phase: Phase; proximity: number }) {
   const isUnlocking = phase === 'turning'
@@ -245,8 +247,19 @@ export default function LockGate({ children }: { children: React.ReactNode }) {
   }, [])
 
   useEffect(() => {
-    const onMove = (e: MouseEvent) => {
-      if (!lockWrapRef.current) return
+    // Pointer events fire faster than the display refreshes, and each one used
+    // to trigger a forced layout (getBoundingClientRect) plus a re-render that
+    // re-rasterises the SVG glow filter. Coalescing to one update per animation
+    // frame produces identical visuals — the screen cannot repaint more often —
+    // while capping that work at the frame rate.
+    let frame = 0
+    let latest: MouseEvent | null = null
+
+    const update = () => {
+      frame = 0
+      const e = latest
+      latest = null
+      if (!e || !lockWrapRef.current) return
       const r = lockWrapRef.current.getBoundingClientRect()
       const cx = r.left + r.width / 2
       const cy = r.top + r.height / 2
@@ -254,9 +267,18 @@ export default function LockGate({ children }: { children: React.ReactNode }) {
       const prox = Math.max(0, 1 - dist / 260)
       setProximity(prox)
     }
-    window.addEventListener('mousemove', onMove)
-    return () => window.removeEventListener('mousemove', onMove)
-  }, [handleUnlock])
+
+    const onMove = (e: MouseEvent) => {
+      latest = e
+      if (!frame) frame = requestAnimationFrame(update)
+    }
+
+    window.addEventListener('mousemove', onMove, { passive: true })
+    return () => {
+      window.removeEventListener('mousemove', onMove)
+      if (frame) cancelAnimationFrame(frame)
+    }
+  }, [])
 
   return (
     <div style={{ position: 'relative' }}>

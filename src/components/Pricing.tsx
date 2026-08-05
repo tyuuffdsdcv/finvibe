@@ -175,6 +175,7 @@ export default function Pricing() {
             src="/images/freepik-img1-made-of-metal-with-3d-round-rod-polished-silv-44197.webp"
             alt=""
             aria-hidden="true"
+            loading="lazy"
             className="pc-hero-img block w-[100px] sm:w-[120px] lg:w-[140px] xl:w-[180px] shrink-0 select-none drop-shadow-xl mx-auto lg:mx-0"
           />
         </div>

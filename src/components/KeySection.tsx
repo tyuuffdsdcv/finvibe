@@ -145,6 +145,7 @@ export default function KeySection() {
             <img
               src="/images/mt5.webp"
               alt="MT5"
+              loading="lazy"
               className="h-16 w-auto select-none pointer-events-none"
             />
           </motion.div>
@@ -242,6 +243,7 @@ export default function KeySection() {
             <img
               src="/images/aa.webp"
               alt="FinVibe - The Key to Strategic Growth"
+              loading="lazy"
               className="w-full h-auto select-none pointer-events-none"
             />
           </div>
