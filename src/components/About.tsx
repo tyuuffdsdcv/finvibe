@@ -4,10 +4,14 @@ import dynamic from 'next/dynamic'
 import gsap from 'gsap'
 import { ScrollTrigger } from 'gsap/ScrollTrigger'
 import { motion } from 'framer-motion'
-import Hyperspeed from './hyperspeed'
 import t from '@/data/text.json'
 
 gsap.registerPlugin(ScrollTrigger)
+
+const Hyperspeed = dynamic(() => import('./hyperspeed'), {
+  ssr: false,
+  loading: () => <div className="w-full h-full" />,
+})
 
 const a = t.about
 
