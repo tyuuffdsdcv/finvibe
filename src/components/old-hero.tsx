@@ -147,7 +147,7 @@ export default function Hero() {
               <div className="hero-chart relative w-full max-w-lg">
                 {/* eslint-disable-next-line @next/next/no-img-element */}
                 <img
-                  src="/images/bars.png"
+                  src="/images/bars.webp"
                   alt="Trading chart"
                   className="w-full h-auto opacity-40 mix-blend-screen"
                 />

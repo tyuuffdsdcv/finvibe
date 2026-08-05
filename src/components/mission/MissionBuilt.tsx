@@ -86,7 +86,7 @@ export default function MissionBuilt() {
       {/* Desktop full-bleed right image - absolute, same as original */}
       <div className="mb-panel hidden lg:block absolute top-0 right-0 w-[48%] h-full pointer-events-none">
         <Image
-          src="/images/guys_.png"
+          src="/images/guys.webp"
           alt="Traders"
           fill
           className="object-cover object-top"

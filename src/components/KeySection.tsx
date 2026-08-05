@@ -143,7 +143,7 @@ export default function KeySection() {
           >
             {/* eslint-disable-next-line @next/next/no-img-element */}
             <img
-              src="/images/mt5.png"
+              src="/images/mt5.webp"
               alt="MT5"
               className="h-16 w-auto select-none pointer-events-none"
             />
@@ -240,7 +240,7 @@ export default function KeySection() {
           >
             {/* eslint-disable-next-line @next/next/no-img-element */}
             <img
-              src="/images/aa.png"
+              src="/images/aa.webp"
               alt="FinVibe - The Key to Strategic Growth"
               className="w-full h-auto select-none pointer-events-none"
             />
