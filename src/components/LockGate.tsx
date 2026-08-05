@@ -1,5 +1,5 @@
 'use client'
-import { useState, useEffect, useRef, useCallback } from 'react'
+import { useState, useEffect, useRef, useCallback, memo } from 'react'
 import { motion, AnimatePresence } from 'framer-motion'
 import t from '@/data/text.json'
 
@@ -28,7 +28,9 @@ const ORBS = [
   { id: 17, x: 15, y: 35, size: 3, delay: 2.2, dur: 5.9 },
 ]
 
-function Orb({ x, y, size, delay, dur }: { x: number; y: number; size: number; delay: number; dur: number }) {
+// Props come from the module-level ORBS constant and never change, so memo
+// prevents all 18 orbs re-rendering on every mousemove-driven proximity update.
+const Orb = memo(function Orb({ x, y, size, delay, dur }: { x: number; y: number; size: number; delay: number; dur: number }) {
   return (
     <motion.div
       style={{
@@ -46,7 +48,7 @@ function Orb({ x, y, size, delay, dur }: { x: number; y: number; size: number; d
       transition={{ duration: dur, repeat: Infinity, delay, ease: 'easeInOut' }}
     />
   )
-}
+})
 
 function LockSVG({ phase, proximity }: { phase: Phase; proximity: number }) {
   const isUnlocking = phase === 'turning'
