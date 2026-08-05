@@ -103,7 +103,7 @@ export default function WhyMT5() {
                 {wmt.eyebrow}
               </p>
             </div>
-            <div>
+            <h2>
               {wmt.heading.map(line => (
                 <div key={line} className="overflow-hidden">
                   {line.split(' ').map(w => (
@@ -115,7 +115,7 @@ export default function WhyMT5() {
                   ))}
                 </div>
               ))}
-            </div>
+            </h2>
           </div>
           <p className="max-w-xs text-white/45 font-body text-sm leading-relaxed">
             {wmt.subtext}

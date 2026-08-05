@@ -101,15 +101,15 @@ export default function MissionValues() {
           <p className="mv-label font-body text-[11px] uppercase tracking-[0.3em] text-lime/60 mb-6">
             {mv.eyebrow}
           </p>
-          <div className="mv-heading overflow-hidden">
+          <h2 className="mv-heading overflow-hidden">
             {mv.heading.map((w) => (
-              <div key={w} className="inline-block overflow-hidden mr-[0.3em] last:mr-0">
+              <span key={w} className="inline-block overflow-hidden mr-[0.3em] last:mr-0">
                 <span className="mv-word block font-heading text-[clamp(2.5rem,5.5vw,5.5rem)] leading-[0.92] tracking-tight uppercase text-white">
                   {w}
                 </span>
-              </div>
+              </span>
             ))}
-          </div>
+          </h2>
           <div className="mv-divider origin-left mt-6 w-full h-px bg-white/[0.06]" />
         </div>
 

@@ -165,7 +165,7 @@ export default function MT5Ecosystem() {
                 {eco.eyebrow}
               </p>
             </div>
-            <div>
+            <h2>
               {eco.heading.map(w => (
                 <div key={w} className="overflow-hidden">
                   <div className="inline-block overflow-hidden mr-[0.25em]">
@@ -175,7 +175,7 @@ export default function MT5Ecosystem() {
                   </div>
                 </div>
               ))}
-            </div>
+            </h2>
           </div>
 
           <div className="flex flex-col items-start md:items-end gap-5">

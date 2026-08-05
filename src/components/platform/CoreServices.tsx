@@ -97,7 +97,7 @@ export default function CoreServices() {
         <div className="flex flex-col md:flex-row md:items-end md:justify-between gap-6">
           <div>
             <p className="font-body text-[11px] uppercase tracking-[0.3em] text-lime/70 mb-6">{cs.eyebrow}</p>
-            <div>
+            <h2>
               {cs.heading.map(line => (
                 <div key={line} className="overflow-hidden">
                   {line.split(' ').map(w => (
@@ -109,7 +109,7 @@ export default function CoreServices() {
                   ))}
                 </div>
               ))}
-            </div>
+            </h2>
           </div>
           <p className="max-w-xs text-white/55 font-body text-sm leading-relaxed">
             {cs.subtext}

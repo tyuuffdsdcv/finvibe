@@ -118,13 +118,13 @@ export default function Partners() {
           {pt.eyebrow}
         </p>
 
-        <div className="overflow-hidden mb-6">
-          <div className="inline-block clip-line overflow-hidden">
+        <h2 className="overflow-hidden mb-6">
+          <span className="inline-block clip-line overflow-hidden">
             <span className="partners-heading-word block font-heading text-[clamp(2.2rem,5vw,5rem)] leading-[0.95] tracking-tight uppercase text-white">
               {pt.heading}
             </span>
-          </div>
-        </div>
+          </span>
+        </h2>
 
         <p className="partners-body font-body text-white/50 text-base leading-relaxed max-w-xl mx-auto">
           {pt.subtext}

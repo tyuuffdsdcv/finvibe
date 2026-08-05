@@ -102,15 +102,15 @@ export default function Markets() {
       <div className="markets-header max-w-[1440px] mx-auto px-6 md:px-12 lg:px-24 pt-24 md:pt-32 pb-16">
         <div className="flex flex-col md:flex-row md:items-end md:justify-between gap-6">
           <div>
-            <div className="markets-heading">
+            <h2 className="markets-heading">
               {m.heading.map((line) => (
-                <div key={line} className="clip-line overflow-hidden">
+                <span key={line} className="clip-line overflow-hidden">
                   <span className="markets-heading-word block font-heading text-[clamp(2.5rem,5.5vw,5.5rem)] leading-[0.92] tracking-tight uppercase text-white">
                     {line}
                   </span>
-                </div>
+                </span>
               ))}
-            </div>
+            </h2>
           </div>
           <p className="max-w-xs text-white/40 font-body text-sm leading-relaxed">
             {m.subtext}

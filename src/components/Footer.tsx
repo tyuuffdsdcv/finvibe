@@ -43,9 +43,9 @@ export default function Footer() {
           {/* Nav columns */}
           {NAV_COLS.map((col) => (
             <div key={col.title}>
-              <h4 className="font-heading text-[11px] uppercase tracking-[0.25em] text-black/50 mb-5">
+              <h2 className="font-heading text-[11px] uppercase tracking-[0.25em] text-black/50 mb-5">
                 {col.title}
-              </h4>
+              </h2>
               <ul className="space-y-3">
                 {col.links.map((link) => (
                   <li key={link.label}>
