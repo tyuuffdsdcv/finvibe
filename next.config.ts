@@ -1,7 +1,97 @@
 import type { NextConfig } from "next";
 
+/**
+ * Response headers applied to every route.
+ *
+ * Deliberately excludes Content-Security-Policy: the app loads several inline
+ * scripts (GA4, Microsoft Clarity, Tawk.to, JSON-LD) and third-party embeds
+ * (TradingView), so a CSP needs a report-only rollout before enforcement.
+ */
+const isProduction = process.env.NODE_ENV === "production";
+
+const securityHeaders = [
+  // Stop browsers from MIME-sniffing a response away from the declared type.
+  { key: "X-Content-Type-Options", value: "nosniff" },
+
+  // Send the full URL same-origin, origin-only cross-origin. Preserves the
+  // referrer data Google Analytics relies on.
+  { key: "Referrer-Policy", value: "strict-origin-when-cross-origin" },
+
+  // Block framing by third parties (clickjacking). SAMEORIGIN rather than
+  // DENY so first-party embeds keep working.
+  { key: "X-Frame-Options", value: "SAMEORIGIN" },
+
+  // Resolve DNS for third-party origins (TradingView, Tawk.to, GA) early.
+  { key: "X-DNS-Prefetch-Control", value: "on" },
+
+  // Only geolocation is disabled. `camera` and `microphone` are intentionally
+  // left untouched: the Tawk.to widget offers voice/video chat on some plans,
+  // and blocking them could silently break support calls.
+  { key: "Permissions-Policy", value: "geolocation=()" },
+
+  // Force HTTPS for two years — production only, so `next dev` never pins
+  // localhost to HTTPS. No `includeSubDomains`: the trading portal on
+  // my.finvibescapital.com is a separate deployment and must opt in itself.
+  ...(isProduction
+    ? [{ key: "Strict-Transport-Security", value: "max-age=63072000" }]
+    : []),
+];
+
+/**
+ * Static media in /public is referenced by stable, unhashed paths, so it is
+ * cached for a week rather than a year — replacing a file under the same name
+ * still propagates within days.
+ */
+const staticAssetCache = [
+  {
+    key: "Cache-Control",
+    value: "public, max-age=604800, stale-while-revalidate=86400",
+  },
+];
+
 const nextConfig: NextConfig = {
-  /* config options here */
+  // Do not advertise the framework in responses.
+  poweredByHeader: false,
+
+  // Already the App Router default since 13.5.1; set explicitly so the
+  // behaviour is intentional rather than inherited. Development-only feature.
+  reactStrictMode: true,
+
+  // Already the default for `next start`; stated explicitly. Vercel performs
+  // its own compression at the edge, so this is a no-op there.
+  compress: true,
+
+  images: {
+    // AVIF first with WebP fallback. Next negotiates via Accept, so browsers
+    // that support neither still receive the original format.
+    formats: ["image/avif", "image/webp"],
+
+    // Next 16 requires an explicit allowlist of quality values. 75 is the
+    // default and the only quality this codebase requests.
+    qualities: [75],
+
+    // No `remotePatterns`: every next/image `src` in this codebase is a local
+    // path under /images. Add entries here before optimising any remote image.
+  },
+
+  async headers() {
+    return [
+      {
+        // Every route, including /public files — headers are matched before
+        // the filesystem.
+        source: "/:path*",
+        headers: securityHeaders,
+      },
+      {
+        source: "/images/:path*",
+        headers: staticAssetCache,
+      },
+      {
+        source: "/logo/:path*",
+        headers: staticAssetCache,
+      },
+    ];
+  },
 };
 
 export default nextConfig;

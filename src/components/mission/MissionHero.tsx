@@ -1,6 +1,11 @@
 'use client'
-import MagicRings from './MagicRings'
+import dynamic from 'next/dynamic'
 import t from '@/data/text.json'
+
+const MagicRings = dynamic(() => import('./MagicRings'), {
+  ssr: false,
+  loading: () => <div className="w-full h-full" />,
+})
 
 const m = t.mission
 

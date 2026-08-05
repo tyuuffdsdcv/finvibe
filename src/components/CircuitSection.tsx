@@ -161,15 +161,15 @@ export default function CircuitSection() {
       <div className="max-w-[1440px] mx-auto px-6 md:px-12 lg:px-24 text-center mb-12 md:mb-20">
 
         {/* Word-by-word heading */}
-        <div className="circ-heading overflow-hidden mb-10 md:mb-14">
+        <h2 className="circ-heading overflow-hidden mb-10 md:mb-14">
           {cs.heading.map((w, i) => (
-            <div key={i} className="overflow-hidden inline-block mr-[0.3em] last:mr-0">
+            <span key={i} className="overflow-hidden inline-block mr-[0.3em] last:mr-0">
               <span className="circ-word inline-block font-heading text-[clamp(2.2rem,4.5vw,5rem)] leading-[0.95] tracking-tight text-white">
                 {w}
               </span>
-            </div>
+            </span>
           ))}
-        </div>
+        </h2>
 
         {/* Stats */}
         <div className="grid grid-cols-1 md:grid-cols-3 gap-px bg-white/[0.08]">

@@ -86,7 +86,7 @@ export default function MissionBuilt() {
       {/* Desktop full-bleed right image - absolute, same as original */}
       <div className="mb-panel hidden lg:block absolute top-0 right-0 w-[48%] h-full pointer-events-none">
         <Image
-          src="/images/guys_.png"
+          src="/images/guys.webp"
           alt="Traders"
           fill
           className="object-cover object-top"
@@ -102,15 +102,15 @@ export default function MissionBuilt() {
           <p className="mb-label font-body text-[11px] uppercase tracking-[0.3em] text-white/50 mb-6">
             {mb.eyebrow}
           </p>
-          <div className="mb-heading overflow-hidden">
+          <h2 className="mb-heading overflow-hidden">
             {mb.heading.map((w) => (
-              <div key={w} className="inline-block overflow-hidden mr-[0.3em] last:mr-0">
+              <span key={w} className="inline-block overflow-hidden mr-[0.3em] last:mr-0">
                 <span className="mb-word inline-block font-heading text-[clamp(2.5rem,5.5vw,5.5rem)] leading-[0.92] tracking-tight uppercase text-white">
                   {w}
                 </span>
-              </div>
+              </span>
             ))}
-          </div>
+          </h2>
           <div className="mb-divider origin-left mt-6 w-full h-px bg-white/[0.1]" />
         </div>
 

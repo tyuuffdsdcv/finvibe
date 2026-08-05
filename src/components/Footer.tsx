@@ -1,4 +1,3 @@
-'use client'
 import Link from 'next/link'
 import t from '@/data/text.json'
 
@@ -22,9 +21,9 @@ export default function Footer() {
 
           {/* Brand col */}
           <div className="col-span-2">
-            <a href="/" className="flex items-center mb-5">
+            <Link href="/" className="flex items-center mb-5">
               <img src="/logo/Logo _Acid Green-1.svg" alt="FinVibe" className="h-9 w-auto" />
-            </a>
+            </Link>
             <p className="font-body text-sm text-black/40 leading-relaxed mb-6 max-w-xs">
               {f.brandTagline}
             </p>
@@ -44,9 +43,9 @@ export default function Footer() {
           {/* Nav columns */}
           {NAV_COLS.map((col) => (
             <div key={col.title}>
-              <h4 className="font-heading text-[11px] uppercase tracking-[0.25em] text-black/50 mb-5">
+              <h2 className="font-heading text-[11px] uppercase tracking-[0.25em] text-black/50 mb-5">
                 {col.title}
-              </h4>
+              </h2>
               <ul className="space-y-3">
                 {col.links.map((link) => (
                   <li key={link.label}>

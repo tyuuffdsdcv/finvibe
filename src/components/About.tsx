@@ -4,10 +4,14 @@ import dynamic from 'next/dynamic'
 import gsap from 'gsap'
 import { ScrollTrigger } from 'gsap/ScrollTrigger'
 import { motion } from 'framer-motion'
-import Hyperspeed from './hyperspeed'
 import t from '@/data/text.json'
 
 gsap.registerPlugin(ScrollTrigger)
+
+const Hyperspeed = dynamic(() => import('./hyperspeed'), {
+  ssr: false,
+  loading: () => <div className="w-full h-full" />,
+})
 
 const a = t.about
 
@@ -121,15 +125,15 @@ export default function About() {
 
           {/* Heading */}
           <div>
-            <div className="about-heading overflow-hidden">
+            <h2 className="about-heading overflow-hidden">
               {a.heading.map((w, i) => (
-                <div key={i} className="clip-line overflow-hidden inline-block mr-[0.3em] last:mr-0">
+                <span key={i} className="clip-line overflow-hidden inline-block mr-[0.3em] last:mr-0">
                   <span className="about-word inline-block font-heading text-[clamp(2.8rem,6vw,6.5rem)] leading-[0.92] tracking-tight uppercase text-white">
                     {w}
                   </span>
-                </div>
+                </span>
               ))}
-            </div>
+            </h2>
 
             <p className="about-body mt-8 text-white/60 font-body text-lg leading-relaxed max-w-md">
               {a.subtext}

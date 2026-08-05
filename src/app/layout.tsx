@@ -1,8 +1,10 @@
-import type { Metadata } from 'next'
+import type { Metadata, Viewport } from 'next'
 import Script from 'next/script'
 import { Syne, DM_Sans } from 'next/font/google'
 import './globals.css'
 import SmoothScroll from '@/components/SmoothScroll'
+import JsonLd from '@/components/JsonLd'
+import { organizationSchema, webSiteSchema } from '@/lib/structured-data'
 
 const syne = Syne({
   subsets: ['latin'],
@@ -45,6 +47,15 @@ export const metadata: Metadata = {
   robots: {
     index: true,
     follow: true,
+    googleBot: {
+      index: true,
+      follow: true,
+      // Allow full-size image thumbnails and untruncated snippets in results,
+      // which Google otherwise caps conservatively.
+      'max-image-preview': 'large',
+      'max-snippet': -1,
+      'max-video-preview': -1,
+    },
   },
 
   alternates: {
@@ -82,7 +93,9 @@ export const metadata: Metadata = {
     icon: '/favicon.ico',
     apple: '/apple-touch-icon.png',
   },
+}
 
+export const viewport: Viewport = {
   themeColor: '#08111f',
 }
 
@@ -94,6 +107,9 @@ export default function RootLayout({
   return (
     <html lang="en" className={`${syne.variable} ${dm.variable}`}>
       <body suppressHydrationWarning>
+
+        {/* Site-wide structured data (Organization + WebSite) */}
+        <JsonLd data={[organizationSchema, webSiteSchema]} />
 
         {/* Google Analytics */}
         <Script

@@ -95,9 +95,9 @@ export default function Hero() {
 
             {/* ── Left ── */}
             <div>
-              <div className="hero-headline space-y-0">
+              <h1 className="hero-headline space-y-0">
                 {HEADLINE.map((word, i) => (
-                  <div key={word} className="clip-line leading-none overflow-hidden">
+                  <span key={word} className="clip-line leading-none overflow-hidden">
                     <span
                       ref={(el) => { lineRefs.current[i] = el }}
                       className={`block font-heading leading-[0.9] tracking-tight uppercase
@@ -107,9 +107,9 @@ export default function Hero() {
                     >
                       {word}
                     </span>
-                  </div>
+                  </span>
                 ))}
-              </div>
+              </h1>
 
               {/* Divider */}
               <motion.div
@@ -147,7 +147,7 @@ export default function Hero() {
               <div className="hero-chart relative w-full max-w-lg">
                 {/* eslint-disable-next-line @next/next/no-img-element */}
                 <img
-                  src="/images/bars.png"
+                  src="/images/bars.webp"
                   alt="Trading chart"
                   className="w-full h-auto opacity-40 mix-blend-screen"
                 />

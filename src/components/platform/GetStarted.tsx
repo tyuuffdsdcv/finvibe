@@ -233,7 +233,7 @@ export default function GetStarted() {
         {/* Header */}
         <div className="gs-header text-center mb-16 md:mb-24">
           <p className="font-body text-[11px] uppercase tracking-[0.3em] text-white/70 mb-6">{gs.eyebrow}</p>
-          <div>
+          <h2>
             {gs.heading.map(line => (
               <div key={line} className="overflow-hidden">
                 {line.split(' ').map(w => (
@@ -245,7 +245,7 @@ export default function GetStarted() {
                 ))}
               </div>
             ))}
-          </div>
+          </h2>
         </div>
 
         {/* Steps */}

@@ -172,7 +172,7 @@ export default function Pricing() {
           {/* Brand logo accent */}
           {/* eslint-disable-next-line @next/next/no-img-element */}
           <img
-            src="/images/freepik__img1-made-of-metal-with-3d-round-rod-polished-silv__44197.png"
+            src="/images/freepik-img1-made-of-metal-with-3d-round-rod-polished-silv-44197.webp"
             alt=""
             aria-hidden="true"
             className="pc-hero-img block w-[100px] sm:w-[120px] lg:w-[140px] xl:w-[180px] shrink-0 select-none drop-shadow-xl mx-auto lg:mx-0"

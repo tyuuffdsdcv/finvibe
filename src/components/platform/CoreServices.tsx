@@ -10,12 +10,12 @@ gsap.registerPlugin(ScrollTrigger)
 const cs = t.platform.coreServices
 
 const IMAGES = [
-  '/images/bull-with-arrow-pointing-right (1).png',
-  '/images/ChatGPT Image May 17, 2026, 07_41_25 PM.png',
-  '/images/freepik__img1-made-of-metal-with-3d-round-rod-polished-silv__44197.png',
-  '/images/freepik__img1-made-of-metal-with-3d-round-rod-realistic-shi__44187.png',
-  '/images/Max_a_make_the_background___1_-removebg-preview.png',
-  '/images/coinsssssss.png',
+  '/images/bull-with-arrow-pointing-right-1.webp',
+  '/images/chatgpt-image-may-17-2026-07-41-25-pm.webp',
+  '/images/freepik-img1-made-of-metal-with-3d-round-rod-polished-silv-44197.webp',
+  '/images/freepik-img1-made-of-metal-with-3d-round-rod-realistic-shi-44187.webp',
+  '/images/max-a-make-the-background-1-removebg-preview.webp',
+  '/images/coinsssssss.webp',
 ]
 
 // Seeded shuffle so SSR and client render the same order
@@ -97,7 +97,7 @@ export default function CoreServices() {
         <div className="flex flex-col md:flex-row md:items-end md:justify-between gap-6">
           <div>
             <p className="font-body text-[11px] uppercase tracking-[0.3em] text-lime/70 mb-6">{cs.eyebrow}</p>
-            <div>
+            <h2>
               {cs.heading.map(line => (
                 <div key={line} className="overflow-hidden">
                   {line.split(' ').map(w => (
@@ -109,7 +109,7 @@ export default function CoreServices() {
                   ))}
                 </div>
               ))}
-            </div>
+            </h2>
           </div>
           <p className="max-w-xs text-white/55 font-body text-sm leading-relaxed">
             {cs.subtext}

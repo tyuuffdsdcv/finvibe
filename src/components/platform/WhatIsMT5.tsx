@@ -48,7 +48,7 @@ export default function WhatIsMT5() {
           <div className="overflow-hidden">
             <div ref={imageRef} className="relative w-full aspect-square max-w-[560px] mx-auto lg:mx-0">
               <Image
-                src="/images/freepik__img1-made-of-metal-with-3d-round-rod-realistic-shi__44187.png"
+                src="/images/freepik-img1-made-of-metal-with-3d-round-rod-realistic-shi-44187.webp"
                 alt="MetaTrader 5 Platform"
                 fill
                 sizes="(max-width: 1024px) 100vw, 560px"

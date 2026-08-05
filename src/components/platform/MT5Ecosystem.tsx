@@ -165,7 +165,7 @@ export default function MT5Ecosystem() {
                 {eco.eyebrow}
               </p>
             </div>
-            <div>
+            <h2>
               {eco.heading.map(w => (
                 <div key={w} className="overflow-hidden">
                   <div className="inline-block overflow-hidden mr-[0.25em]">
@@ -175,7 +175,7 @@ export default function MT5Ecosystem() {
                   </div>
                 </div>
               ))}
-            </div>
+            </h2>
           </div>
 
           <div className="flex flex-col items-start md:items-end gap-5">
@@ -222,7 +222,7 @@ export default function MT5Ecosystem() {
               {/* Lime radial glow behind coin */}
               <div className="absolute inset-0 rounded-full bg-lime/10 blur-3xl group-hover:bg-lime/20 transition-colors duration-700" />
               <img
-                src="/images/Max_a_make_the_background___1_-removebg-preview.png"
+                src="/images/max-a-make-the-background-1-removebg-preview.webp"
                 alt=""
                 className="relative w-full h-full object-contain drop-shadow-[0_0_40px_rgba(190,255,0,0.25)] group-hover:drop-shadow-[0_0_60px_rgba(190,255,0,0.45)] transition-all duration-700"
               />

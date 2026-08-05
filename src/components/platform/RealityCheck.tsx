@@ -158,7 +158,7 @@ export default function RealityCheck() {
           </div>
 
           <div className="flex flex-col lg:flex-row lg:items-end lg:justify-between gap-8">
-            <div>
+            <h2>
               {rc.heading.map(line => (
                 <div key={line} className="overflow-hidden">
                   {line.split(' ').map(w => (
@@ -171,7 +171,7 @@ export default function RealityCheck() {
                   ))}
                 </div>
               ))}
-            </div>
+            </h2>
             <p className="rc-sub max-w-sm font-body text-sm leading-relaxed"
               style={{ color: 'rgba(148,163,184,0.65)' }}>
               {rc.subtext}

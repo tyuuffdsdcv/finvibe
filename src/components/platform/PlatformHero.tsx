@@ -80,9 +80,9 @@ export default function PlatformHero() {
 
             {/* Left */}
             <div>
-              <div className="space-y-0">
+              <h1 className="space-y-0">
                 {HEADLINE.map((word, i) => (
-                  <div key={word} className="clip-line overflow-hidden leading-none">
+                  <span key={word} className="clip-line overflow-hidden leading-none">
                     <span
                       ref={el => { lineRefs.current[i] = el }}
                       className={`block font-heading leading-[0.88] tracking-tight uppercase text-[clamp(3rem,5.2vw,6rem)] ${
@@ -91,9 +91,9 @@ export default function PlatformHero() {
                     >
                       {word}
                     </span>
-                  </div>
+                  </span>
                 ))}
-              </div>
+              </h1>
 
               <div className="ph-divider origin-left mt-8 w-20 h-0.5 bg-lime" />
 

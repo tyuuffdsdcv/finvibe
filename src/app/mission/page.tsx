@@ -6,15 +6,30 @@ import MissionBuilt from '@/components/mission/MissionBuilt'
 import MissionValues from '@/components/mission/MissionValues'
 import RiskDisclaimer from '@/components/platform/RiskDisclaimer'
 import t from '@/data/text.json'
+import JsonLd from '@/components/JsonLd'
+import { buildWebPageSchema, buildBreadcrumbSchema } from '@/lib/structured-data'
+import { buildPageMetadata } from '@/lib/page-metadata'
 
-export const metadata: Metadata = {
+export const metadata: Metadata = buildPageMetadata({
+  path: '/mission',
   title: t.mission.meta.title,
   description: t.mission.meta.description,
-}
+})
+
+const jsonLd = [
+  buildWebPageSchema({
+    path: '/mission',
+    name: t.mission.meta.title,
+    description: t.mission.meta.description,
+    type: 'AboutPage',
+  }),
+  buildBreadcrumbSchema([{ name: 'Mission', path: '/mission' }]),
+]
 
 export default function MissionPage() {
   return (
     <>
+      <JsonLd data={jsonLd} />
       <Navbar />
       <main>
         <MissionHero />

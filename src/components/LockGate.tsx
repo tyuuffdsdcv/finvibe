@@ -223,7 +223,10 @@ export default function LockGate({ children }: { children: React.ReactNode }) {
   const [proximity, setProximity] = useState(0)
   const lockWrapRef = useRef<HTMLDivElement>(null)
   const phaseRef = useRef<Phase>('locked')
-  phaseRef.current = phase
+
+  useEffect(() => {
+    phaseRef.current = phase
+  }, [phase])
 
   // Lock scroll while gate is active
   useEffect(() => {
