@@ -12,19 +12,19 @@ const sg = t.suggestion
 
 const FEATURE_ICONS = [
   (
-    <svg width="28" height="28" viewBox="0 0 28 28" fill="none">
+    <svg key="icon-0" width="28" height="28" viewBox="0 0 28 28" fill="none">
       <path d="M14 3L25 9v10L14 25 3 19V9L14 3z" stroke="#ceff00" strokeWidth="2" strokeLinejoin="round" />
       <circle cx="14" cy="14" r="4" fill="#ceff00" />
     </svg>
   ),
   (
-    <svg width="28" height="28" viewBox="0 0 28 28" fill="none">
+    <svg key="icon-1" width="28" height="28" viewBox="0 0 28 28" fill="none">
       <polyline points="3,20 9,12 14,16 19,8 25,14" stroke="#ceff00" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" />
       <circle cx="25" cy="14" r="2.5" fill="#ceff00" />
     </svg>
   ),
   (
-    <svg width="28" height="28" viewBox="0 0 28 28" fill="none">
+    <svg key="icon-2" width="28" height="28" viewBox="0 0 28 28" fill="none">
       <rect x="3" y="15" width="6" height="10" rx="1" fill="#ceff00" opacity="0.5" />
       <rect x="11" y="10" width="6" height="15" rx="1" fill="#ceff00" opacity="0.75" />
       <rect x="19" y="5" width="6" height="20" rx="1" fill="#ceff00" />

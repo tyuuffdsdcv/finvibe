@@ -131,7 +131,12 @@ export default function ContactSection() {
   const [error, setError] = useState<string | null>(null)
   const [hoverInfo, setHoverInfo] = useState<number | null>(null)
   const sectionRef = useRef<HTMLElement>(null)
-  const loadTimeRef = useRef<number>(Date.now())
+  const loadTimeRef = useRef<number>(0)
+
+  useEffect(() => {
+    loadTimeRef.current = Date.now()
+  }, [])
+
   const inView = useInView(sectionRef, { once: true, margin: '-80px' })
 
   const handleSubmit = async (e: React.FormEvent<HTMLFormElement>) => {

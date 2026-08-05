@@ -22,9 +22,9 @@ export default function Footer() {
 
           {/* Brand col */}
           <div className="col-span-2">
-            <a href="/" className="flex items-center mb-5">
+            <Link href="/" className="flex items-center mb-5">
               <img src="/logo/Logo _Acid Green-1.svg" alt="FinVibe" className="h-9 w-auto" />
-            </a>
+            </Link>
             <p className="font-body text-sm text-black/40 leading-relaxed mb-6 max-w-xs">
               {f.brandTagline}
             </p>

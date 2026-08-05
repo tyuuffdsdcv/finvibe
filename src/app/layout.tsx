@@ -1,4 +1,4 @@
-import type { Metadata } from 'next'
+import type { Metadata, Viewport } from 'next'
 import Script from 'next/script'
 import { Syne, DM_Sans } from 'next/font/google'
 import './globals.css'
@@ -82,7 +82,9 @@ export const metadata: Metadata = {
     icon: '/favicon.ico',
     apple: '/apple-touch-icon.png',
   },
+}
 
+export const viewport: Viewport = {
   themeColor: '#08111f',
 }
 
