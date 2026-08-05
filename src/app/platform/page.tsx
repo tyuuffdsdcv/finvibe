@@ -1,3 +1,4 @@
+import type { Metadata } from 'next'
 import Navbar from '@/components/Navbar'
 import Footer from '@/components/Footer'
 import PlatformHero from '@/components/platform/PlatformHero'
@@ -15,11 +16,17 @@ import {
   buildBreadcrumbSchema,
   mt5ServiceSchema,
 } from '@/lib/structured-data'
+import { buildPageMetadata } from '@/lib/page-metadata'
 
-export const metadata = {
+export const metadata: Metadata = buildPageMetadata({
+  path: '/platform',
   title: t.platform.meta.title,
   description: t.platform.meta.description,
-}
+  // The full description runs to 155 characters; trimmed for social cards,
+  // which clip earlier than search snippets.
+  socialDescription:
+    'Trade with MetaTrader 5 at FinVibe Capital — multi-asset markets, advanced charting and algorithmic trading in one terminal.',
+})
 
 const jsonLd = [
   buildWebPageSchema({

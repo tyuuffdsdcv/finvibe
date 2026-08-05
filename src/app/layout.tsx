@@ -47,6 +47,15 @@ export const metadata: Metadata = {
   robots: {
     index: true,
     follow: true,
+    googleBot: {
+      index: true,
+      follow: true,
+      // Allow full-size image thumbnails and untruncated snippets in results,
+      // which Google otherwise caps conservatively.
+      'max-image-preview': 'large',
+      'max-snippet': -1,
+      'max-video-preview': -1,
+    },
   },
 
   alternates: {
