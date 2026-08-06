@@ -1,6 +1,7 @@
 'use client'
 import { useState, useRef, useEffect } from 'react'
 import { motion, useInView, useMotionValue, useSpring, AnimatePresence } from 'framer-motion'
+import Link from 'next/link'
 import t from '@/data/text.json'
 
 const c = t.contact
@@ -290,6 +291,22 @@ export default function ContactSection() {
                 </motion.div>
               ))}
             </div>
+
+            {/* Contextual internal links */}
+            <motion.p
+              variants={itemVariants}
+              className="font-body text-white/40 text-sm leading-relaxed mt-8 max-w-md"
+            >
+              You may also find what you need on the{' '}
+              <Link href="/platform" className="text-lime hover:text-white transition-colors duration-300">
+                MetaTrader 5 platform page
+              </Link>
+              , or read more{' '}
+              <Link href="/mission" className="text-lime hover:text-white transition-colors duration-300">
+                about FinVibe Capital
+              </Link>
+              .
+            </motion.p>
 
             {/* Signature line */}
             <motion.div

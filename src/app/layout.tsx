@@ -24,7 +24,7 @@ export const metadata: Metadata = {
   metadataBase: new URL('https://finvibescapital.com'),
 
   title: {
-    default: 'FinVibe Capital | Unlock Strategic Growth',
+    default: 'FinVibe Capital',
     template: '%s | FinVibe Capital',
   },
 

@@ -46,12 +46,23 @@ export function buildPageMetadata({
       siteName: SITE_NAME,
       locale: 'en_US',
       type: 'website',
+      // Declaring `openGraph` at page level replaces the root block wholesale,
+      // so the share image must be restated here or the page ships without one.
+      images: [
+        {
+          url: '/og-image.jpg',
+          width: 1200,
+          height: 630,
+          alt: SITE_NAME,
+        },
+      ],
     },
 
     twitter: {
       card: 'summary_large_image',
       title,
       description: social,
+      images: ['/og-image.jpg'],
     },
   }
 }

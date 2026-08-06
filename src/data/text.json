@@ -73,9 +73,26 @@
     }
   },
 
+  "homeFaq": {
+    "eyebrow": "Frequently Asked",
+    "heading": [
+      "ONLINE TRADING",
+      "QUESTIONS"
+    ],
+    "items": [
+      {
+        "q": "What is FinVibe?",
+        "a": "FinVibe Capital is a multi-asset online trading platform. Through a single account you can trade Forex, spot metals, commodities, global indices and shares, using the MetaTrader 5 platform on desktop, web and mobile. The business is operated by Fin Vibes Capital Limited, based at Rodney Court Building, Rodney Bay, Gros Islet, Saint Lucia."
+      },
+      {
+        "q": "What can I trade on FinVibe?",
+        "a": "More than 1,000 instruments across five markets: Forex currency pairs, precious and industrial metals including gold and silver, energy and agricultural commodities, major global indices such as the Dow Jones, NASDAQ and S&P 500, and shares in the world's largest listed companies. Every market is available from one MT5 account."
+      }
+    ]
+  },
   "hero": {
-    "headline": ["UNLOCK", "STRATEGIC", "GROWTH"],
-    "subtext": "Not just a brokerage. A premium growth ecosystem built for modern investors who value strategy, insights, and results.",
+    "headline": ["ONLINE", "TRADING", "PLATFORM"],
+    "subtext": "FinVibe Capital is a multi-asset trading platform for Forex, metals, commodities, indices and shares — built for investors who value strategy, insight and disciplined execution.",
     "ctas": [
       { "label": "Start Trading", "href": "#markets" },
       { "label": "Explore Markets", "href": "#markets" }
@@ -91,7 +108,7 @@
 
   "about": {
     "heading": ["Your", "Money,", "Our", "Platform!"],
-    "subtext": "Gear up for a trading experience that's fast, transparent, and fair.",
+    "subtext": "Online trading should be fast, transparent and fair. Every account runs on the same execution, the same pricing and the same conditions, whatever your balance.",
     "cta": "Discover Our Markets",
     "badge": "Premium Growth Ecosystem",
     "pillars": [
@@ -130,7 +147,7 @@
 
   "markets": {
     "heading": ["TAKE YOUR PORTFOLIO", "TO THE NEXT LEVEL!!"],
-    "subtext": "Kickstart your financial freedom with a broker offering a wide range of financial instruments, including stocks, commodities, metals, indices & more.",
+    "subtext": "Trade over 1,000 instruments from a single account: Forex currency pairs, spot metals such as gold and silver, energy and agricultural commodities, global indices, and shares in the world's largest listed companies.",
     "tradeNow": "Trade Now",
     "items": [
       {
@@ -260,7 +277,7 @@
       "line1": "Sign Up in Minutes,",
       "line2": "Start Trading Now!"
     },
-    "subtext": "Follow these quick steps to set up your account and start trading with a Global broker.",
+    "subtext": "Opening an account takes minutes. Register, verify your details, fund your account and start trading on the MT5 platform across desktop, web and mobile.",
     "cta": "Open Account →",
     "steps": [
       {
@@ -296,7 +313,7 @@
       "lines": [["YOUR"], ["MONEY,"], ["OUR", "MISSION"]],
       "accent": "MISSION"
     },
-    "subtext": "You deserve the best. Trade with ultra-low commissions, lightning-fast execution, and the security of a globally trusted broker. Make your move today.",
+    "subtext": "Trade with ultra-low commissions, fast execution and transparent pricing on a platform built for serious investors. Open your account and start trading today.",
     "buttons": [
       { "label": "Start Trading Now", "href": "https://my.finvibescapital.com/register", "primary": true },
       { "label": "Explore Markets", "href": "/platform", "primary": false }
@@ -406,13 +423,13 @@
       "description": "Our mission is to empower traders with the tools, speed, and confidence they need to succeed in fast-moving financial markets."
     },
     "hero": {
-      "heading": ["Empowering", "Traders", "Worldwide"],
-      "missionText": "Our mission is to empower traders with the tools, speed, and confidence they need to succeed in fast-moving financial markets by providing a secure, transparent, and high-performance trading environment. Through advanced technology, ultra-fast execution, and competitive conditions, we enable traders to focus on making smarter decisions and growing their capital without unnecessary barriers."
+      "heading": ["FinVibe", "Capital", "Worldwide"],
+      "missionText": "FinVibe Capital exists to give traders the tools, speed and confidence to compete in fast-moving markets. Operated by Fin Vibes Capital Limited from Rodney Bay, Gros Islet, Saint Lucia, we provide a multi-asset trading environment covering Forex, metals, commodities, indices and shares on the MetaTrader 5 platform. Through advanced technology, fast execution and transparent conditions, we let traders concentrate on decisions rather than infrastructure."
     },
     "built": {
       "eyebrow": "Built for Traders",
       "heading": ["DESIGNED", "FOR", "GROWTH"],
-      "intro": "At our core, we believe that trading should be accessible, fair, and efficient for everyone - from beginners to experienced professionals.",
+      "intro": "FinVibe Capital is built on the belief that trading should be accessible, fair and efficient for everyone, from first-time traders to experienced professionals. Every account receives the same execution quality, the same pricing and the same market access, regardless of balance.",
       "improvementsLabel": "We continuously improve our platform by:",
       "improvements": [
         { "num": "01", "text": "Enhancing execution speed and stability", "fill": 88 },
@@ -425,12 +442,25 @@
       "eyebrow": "What Drives Us",
       "heading": ["OUR", "CORE", "VALUES"],
       "items": [
-        { "num": "01", "title": "Transparency", "body": "No hidden fees, no confusing conditions. Just fair pricing, tight spreads, and full clarity on every trade." },
-        { "num": "02", "title": "Integrity", "body": "Trust is everything in trading. We operate with honesty, accountability, and a commitment to protecting our clients at all times." },
-        { "num": "03", "title": "Innovation", "body": "Markets evolve and so do we. We leverage modern technology and continuously upgrade our platform to give traders a competitive edge." },
+        { "num": "01", "title": "Transparency", "body": "No hidden fees and no confusing conditions. Spreads, commissions and overnight financing are disclosed up front, so you can calculate the true cost of a position before you open it." },
+        { "num": "02", "title": "Integrity", "body": "We hold client funds and client interests seriously, communicate openly about market conditions, and set out the risks of leveraged trading plainly rather than burying them in footnotes." },
+        { "num": "03", "title": "Innovation", "body": "Markets evolve and so does our infrastructure. We invest continuously in execution speed, platform stability and the analytical tools traders rely on to find and manage an edge." },
         { "num": "04", "title": "Client Focus", "body": "Our traders come first, always. From seamless performance to dedicated support, every decision we make improves your experience." },
         { "num": "05", "title": "Reliability", "body": "In trading, every second matters. Our infrastructure is built for speed, stability, and consistent execution even during high market volatility." },
         { "num": "06", "title": "Global Opportunity", "body": "We open the doors to global financial markets. Trade Forex, commodities, indices, metals, and more from one powerful platform." }
+      ]
+    },
+    "faq": {
+      "eyebrow": "Frequently Asked",
+      "heading": [
+        "ABOUT",
+        "FINVIBE CAPITAL"
+      ],
+      "items": [
+        {
+          "q": "Where is FinVibe based?",
+          "a": "FinVibe Capital is operated by Fin Vibes Capital Limited, based at Ground Floor, Rodney Court Building, Rodney Bay, Gros Islet, Saint Lucia. Client support is available by email at info@finvibescapital.com and by phone on (758) 731-0235."
+        }
       ]
     }
   },
