@@ -192,13 +192,10 @@ function AdvCard({ a }: { a: Adv }) {
       {/* Left lime accent bar */}
       <div className="absolute top-0 left-0 w-0.5 h-0 group-hover:h-full bg-lime transition-all duration-500 ease-out" />
 
-      {/* Top row: number + ref */}
+      {/* Top row: number */}
       <div className="flex items-center justify-between mb-6 relative z-10">
         <span className="font-heading text-[clamp(1.2rem,2vw,1.6rem)] text-lime/70 tabular-nums">
           {a.num}
-        </span>
-        <span className="font-body text-[9px] uppercase tracking-[0.25em] text-white/25 border border-white/[0.1] px-2.5 py-1">
-          Source [{a.ref}]
         </span>
       </div>
 

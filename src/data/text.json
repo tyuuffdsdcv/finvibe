@@ -437,12 +437,12 @@
 
   "platform": {
     "meta": {
-      "title": "MT5 Platform - FinVibe Capital",
+      "title": "MetaTrader 5 Trading Platform - FinVibe Capital",
       "description": "Experience the next generation of trading with MetaTrader 5. Multi-asset platform, advanced charting, and algorithmic trading all in one powerful terminal."
     },
     "hero": {
-      "headline": ["EXPERIENCE", "NEXT-GEN", "TRADING"],
-      "subtext": "Multi-asset platform, advanced charting, and algorithmic trading - all in one powerful terminal.",
+      "headline": ["METATRADER", "5 TRADING", "PLATFORM"],
+      "subtext": "The MT5 trading platform brings multi-asset markets, advanced charting and algorithmic trading together in one terminal — on desktop, web and mobile.",
       "cta1": "Explore MT5",
       "cta2": "Core Features"
     },
@@ -453,8 +453,9 @@
         { "line": "METATRADER", "accent": false },
         { "line": "5?", "accent": true }
       ],
-      "desc1": "MetaTrader 5 (MT5) is a multi-asset trading platform developed by MetaQuotes Software - the upgraded successor to MT4, designed for trading Forex, Stocks, Commodities, and Cryptocurrencies from a single interface.",
-      "desc2": "Whether you are a beginner or professional trader, MT5 provides the tools you need for technical analysis, automated trading, and portfolio management.",
+      "desc1": "MetaTrader 5 (MT5) is a multi-asset trading platform developed by MetaQuotes Software. It is the upgraded successor to MT4, built for trading Forex, stocks, indices, commodities and cryptocurrencies from a single interface, with 21 timeframes, 80+ built-in indicators and native support for algorithmic strategies.",
+      "desc2": "Whether you are starting out or trading professionally, the MT5 trading platform provides the tools for technical analysis, automated execution and portfolio management. FinVibe Capital offers MetaTrader 5 for PC and Mac, on iOS and Android, and through the browser-based Web Terminal, so your account, charts and open positions stay synchronised across devices.",
+      "desc3": "MT4 vs MT5 — which is better? MT4 was designed primarily for Forex, while MT5 is a multi-asset platform. MT5 adds 21 timeframes against MT4's 9, an integrated economic calendar, Depth of Market, a faster multi-threaded strategy tester and both hedging and netting account modes. Traders who only trade currency pairs and rely on legacy MQL4 robots may still prefer MT4; for everyone trading multiple asset classes, MT5 is the more capable choice and the platform we support.",
       "assets": [
         { "icon": "💱", "label": "Forex (Currencies)" },
         { "icon": "🥇", "label": "Commodities" },
@@ -471,42 +472,42 @@
           "num": "01",
           "title": "Trading Execution",
           "subtitle": "Order Management",
-          "desc": "Lightning-fast order execution with multiple order types for precise market entry.",
+          "desc": "Fast, transparent order execution with market, limit and stop orders, one-click trading and Depth of Market so you can see available liquidity before you commit to a price.",
           "features": ["Market, Limit & Stop Orders", "One-Click Trading", "Depth of Market (DOM)"]
         },
         {
           "num": "02",
           "title": "Advanced Charting",
           "subtitle": "Technical Analysis",
-          "desc": "Professional-grade charting tools with 21 timeframes and 80+ built-in indicators.",
+          "desc": "Professional charting with 21 timeframes and more than 80 built-in indicators, plus custom indicators written in MQL5 — a significant step up from the 9 timeframes available in MT4.",
           "features": ["21 Timeframes (vs 9 in MT4)", "80+ Built-in Indicators", "Custom Indicator Support"]
         },
         {
           "num": "03",
           "title": "Automated Trading",
           "subtitle": "Algorithmic Tools",
-          "desc": "Run trading bots (Expert Advisors) and backtest strategies using MQL5.",
+          "desc": "Build, backtest and run Expert Advisors in MQL5. The multi-threaded strategy tester lets you validate a system against years of historical data before risking live capital.",
           "features": ["Expert Advisors (EAs)", "Strategy Backtesting", "Algorithmic Trading"]
         },
         {
           "num": "04",
           "title": "Copy Trading",
           "subtitle": "Signal Services",
-          "desc": "Subscribe to professional traders and copy their trades automatically.",
+          "desc": "Subscribe to signal providers through the MQL5 community and mirror their positions automatically, with full control to unsubscribe or close trades yourself at any time.",
           "features": ["Copy Professional Traders", "Signal Subscriptions", "Beginner-Friendly"]
         },
         {
           "num": "05",
           "title": "Market News & Calendar",
           "subtitle": "Fundamental Data",
-          "desc": "Built-in economic calendar and real-time financial news integration.",
+          "desc": "An economic calendar and real-time news feed are built into the terminal, so you can align entries with scheduled releases without leaving the trading platform.",
           "features": ["Economic Calendar", "Real-Time News Feed", "Fundamental Analysis"]
         },
         {
           "num": "06",
           "title": "Multi-Device Access",
           "subtitle": "Cross-Platform",
-          "desc": "Trade seamlessly across desktop, mobile, and web platforms.",
+          "desc": "Download MetaTrader 5 for PC and Mac, install the iOS or Android app, or trade in the browser through the Web Terminal — one account, synchronised across every device.",
           "features": ["Windows & Mac Desktop", "iOS & Android Apps", "Web Terminal"]
         }
       ]
@@ -534,21 +535,21 @@
       "heading": ["WHY TRADERS", "CHOOSE MT5"],
       "subtext": "Key advantages that set MetaTrader 5 apart from other trading platforms.",
       "advantages": [
-        { "num": "01", "title": "Faster Execution", "desc": "64-bit multi-threaded architecture delivers superior speed compared to MT4", "ref": "1" },
-        { "num": "02", "title": "Multi-Asset Support", "desc": "Trade Forex, Stocks, Futures, and Options from one platform", "ref": "4" },
-        { "num": "03", "title": "Built-in Economic Calendar", "desc": "Integrated fundamental analysis tools with real-time event tracking", "ref": "6" },
-        { "num": "04", "title": "Advanced Backtesting", "desc": "Multi-currency strategy testing with real tick data and optimization", "ref": "5" },
-        { "num": "05", "title": "Flexible Position Management", "desc": "Both hedging and netting systems supported for different strategies", "ref": "1" },
-        { "num": "06", "title": "Depth of Market (DoM)", "desc": "Full Level II pricing visibility for professional trading decisions", "ref": "6" }
+        { "num": "01", "title": "Faster Execution", "desc": "64-bit multi-threaded architecture processes orders and calculations faster than MT4's 32-bit single-threaded design" },
+        { "num": "02", "title": "Multi-Asset Support", "desc": "Trade Forex, stocks, indices, commodities and futures from one terminal, rather than the Forex-focused scope of MT4" },
+        { "num": "03", "title": "Built-in Economic Calendar", "desc": "A macro calendar ships inside the terminal, so scheduled releases sit alongside your charts instead of in a separate tab" },
+        { "num": "04", "title": "Advanced Backtesting", "desc": "The multi-threaded strategy tester supports real-tick modelling and multi-currency testing for far more realistic results" },
+        { "num": "05", "title": "Flexible Position Management", "desc": "Choose hedging or netting account modes, so the platform matches your strategy and local regulatory requirements" },
+        { "num": "06", "title": "Depth of Market (DoM)", "desc": "See live bid and ask liquidity at each price level before committing, for more informed entries and exits" }
       ]
     },
     "getStarted": {
       "eyebrow": "Quick Start",
       "heading": ["START TRADING", "IN 3 STEPS"],
       "steps": [
-        { "title": "Register", "desc": "Open an account with a secure broker and download the MT5 platform." },
-        { "title": "Fund", "desc": "Deposit funds using multiple secure payment methods." },
-        { "title": "Trade", "desc": "Analyze charts, place trades, or copy professional traders." }
+        { "title": "Register", "desc": "Open your FinVibe Capital account, then download MT5 for Windows or Mac, install the iPhone or Android app, or open the Web Terminal." },
+        { "title": "Fund", "desc": "Deposit through multiple secure payment methods and choose the account type that matches your strategy and starting capital." },
+        { "title": "Trade", "desc": "Log in with your credentials, analyse the charts, place your first order, or subscribe to a signal provider and copy professional traders." }
       ]
     },
     "realityCheck": {
@@ -556,13 +557,34 @@
       "heading": ["KNOW THE", "REALITY"],
       "subtext": "Four truths every aspiring trader must accept before putting real capital on the line.",
       "items": [
-        { "num": "01", "title": "Reality Check", "desc": "MT5 is just a platform - it does NOT make you money automatically" },
-        { "num": "02", "title": "Strategy Required", "desc": "You need a proven trading strategy, not just software" },
-        { "num": "03", "title": "Risk Management", "desc": "Proper position sizing and stop losses are essential" },
-        { "num": "04", "title": "Experience Matters", "desc": "Most beginners lose money relying on signals without understanding" }
+        { "num": "01", "title": "Reality Check", "desc": "MT5 is a professional toolset, not a profit engine — the platform executes your decisions, it does not make them" },
+        { "num": "02", "title": "Strategy Required", "desc": "You need a tested edge with defined entries, exits and position sizing. Backtest it in the strategy tester before trading live" },
+        { "num": "03", "title": "Risk Management", "desc": "Leverage magnifies losses as much as gains. Use stops, size positions deliberately and never risk capital you cannot afford to lose" },
+        { "num": "04", "title": "Experience Matters", "desc": "Skill compounds with screen time. Start on a demo account, keep a trading journal, and scale exposure only as results justify it" }
       ],
       "disclaimerBold": "Trading involves substantial risk.",
       "disclaimerRest": "Always educate yourself before investing real capital."
+    },
+    "faq": {
+      "eyebrow": "Frequently Asked",
+      "heading": [
+        "METATRADER 5",
+        "QUESTIONS"
+      ],
+      "items": [
+        {
+          "q": "What is MetaTrader 5?",
+          "a": "MetaTrader 5 (MT5) is a multi-asset trading platform developed by MetaQuotes Software and the successor to MT4. It supports Forex, stocks, indices, commodities and cryptocurrencies from a single interface, with 21 timeframes, 80+ built-in indicators, Depth of Market, an integrated economic calendar and algorithmic trading through MQL5. FinVibe Capital provides the MT5 trading platform on desktop, web and mobile."
+        },
+        {
+          "q": "MT4 vs MT5 — which is better?",
+          "a": "MT5 is the more capable platform for most traders. MT4 was built primarily for Forex, while MT5 is multi-asset and adds 21 timeframes instead of 9, an integrated economic calendar, Depth of Market, a faster multi-threaded strategy tester, and both hedging and netting modes. MT4 remains reasonable if you trade only currency pairs and depend on legacy MQL4 Expert Advisors."
+        },
+        {
+          "q": "How do I download MT5 on PC, iPhone or Android?",
+          "a": "Open a FinVibe Capital account, then start the MT5 download for your device: the desktop build of MetaTrader 5 for PC or Mac, or the MT5 app from the App Store for iPhone and Google Play for Android. You can also trade in the browser through the Web Terminal without installing anything. Log in with your FinVibe credentials and select the FinVibes-Trade server."
+        }
+      ]
     }
   },
 
