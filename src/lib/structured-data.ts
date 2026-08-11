@@ -187,6 +187,35 @@ export function buildBreadcrumbSchema(trail: Crumb[]): SchemaDocument {
   }
 }
 
+/* ── FAQPage ────────────────────────────────────────────────────────────── */
+
+interface FaqEntry {
+  q: string
+  a: string
+}
+
+/**
+ * Builds a `FAQPage` node from questions defined in the keyword map.
+ * Only emit this where the visible page renders the same Q&A — Google requires
+ * the marked-up content to be present on the page.
+ */
+export function buildFaqSchema(path: string, entries: readonly FaqEntry[]): SchemaDocument {
+  return {
+    '@context': 'https://schema.org',
+    '@type': 'FAQPage',
+    '@id': `${SITE_URL}${path}#faq`,
+    isPartOf: ref(`${SITE_URL}${path}#webpage`),
+    mainEntity: entries.map((entry) => ({
+      '@type': 'Question',
+      name: entry.q,
+      acceptedAnswer: {
+        '@type': 'Answer',
+        text: entry.a,
+      },
+    })),
+  }
+}
+
 /* ── Service (MT5 trading platform) ─────────────────────────────────────── */
 
 /**

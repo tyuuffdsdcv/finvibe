@@ -5,9 +5,10 @@ import MissionHero from '@/components/mission/MissionHero'
 import MissionBuilt from '@/components/mission/MissionBuilt'
 import MissionValues from '@/components/mission/MissionValues'
 import RiskDisclaimer from '@/components/platform/RiskDisclaimer'
+import MissionFAQ from '@/components/mission/MissionFAQ'
 import t from '@/data/text.json'
 import JsonLd from '@/components/JsonLd'
-import { buildWebPageSchema, buildBreadcrumbSchema } from '@/lib/structured-data'
+import { buildWebPageSchema, buildBreadcrumbSchema, buildFaqSchema } from '@/lib/structured-data'
 import { buildPageMetadata } from '@/lib/page-metadata'
 
 export const metadata: Metadata = buildPageMetadata({
@@ -24,6 +25,9 @@ const jsonLd = [
     type: 'AboutPage',
   }),
   buildBreadcrumbSchema([{ name: 'Mission', path: '/mission' }]),
+  // Mirrors exactly the questions rendered by <MissionFAQ />. Two mapped
+  // questions are intentionally absent from both — see TODO(compliance).
+  buildFaqSchema('/mission', t.mission.faq.items),
 ]
 
 export default function MissionPage() {
@@ -35,6 +39,7 @@ export default function MissionPage() {
         <MissionHero />
 <MissionBuilt />
         <MissionValues />
+        <MissionFAQ />
         <RiskDisclaimer />
       </main>
       <Footer />

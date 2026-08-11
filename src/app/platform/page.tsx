@@ -9,12 +9,14 @@ import WhyMT5 from '@/components/platform/WhyMT5'
 import GetStarted from '@/components/platform/GetStarted'
 import RealityCheck from '@/components/platform/RealityCheck'
 import RiskDisclaimer from '@/components/platform/RiskDisclaimer'
+import PlatformFAQ from '@/components/platform/PlatformFAQ'
 import t from '@/data/text.json'
 import JsonLd from '@/components/JsonLd'
 import {
   buildWebPageSchema,
   buildBreadcrumbSchema,
   mt5ServiceSchema,
+  buildFaqSchema,
 } from '@/lib/structured-data'
 import { buildPageMetadata } from '@/lib/page-metadata'
 
@@ -36,6 +38,7 @@ const jsonLd = [
   }),
   mt5ServiceSchema,
   buildBreadcrumbSchema([{ name: 'Platform', path: '/platform' }]),
+  buildFaqSchema('/platform', t.platform.faq.items),
 ]
 
 export default function PlatformPage() {
@@ -51,6 +54,7 @@ export default function PlatformPage() {
         <WhyMT5 />
         <GetStarted />
         <RealityCheck />
+        <PlatformFAQ />
         <RiskDisclaimer />
       </main>
       <Footer />

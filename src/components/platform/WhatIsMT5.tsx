@@ -64,20 +64,22 @@ export default function WhatIsMT5() {
               {wi.eyebrow}
             </p>
 
-            {wi.headingLines.map(({ line, accent }) => (
-              <div key={line}>
-                {line.split(' ').map(w => (
-                  <span
-                    key={w}
-                    className={`inline-block mr-[0.25em] font-heading text-[clamp(2.4rem,4.5vw,4.8rem)] leading-[0.9] tracking-tight uppercase ${
-                      accent ? 'text-lime' : 'text-white'
-                    }`}
-                  >
-                    {w}
-                  </span>
-                ))}
-              </div>
-            ))}
+            <h2>
+              {wi.headingLines.map(({ line, accent }) => (
+                <div key={line}>
+                  {line.split(' ').map(w => (
+                    <span
+                      key={w}
+                      className={`inline-block mr-[0.25em] font-heading text-[clamp(2.4rem,4.5vw,4.8rem)] leading-[0.9] tracking-tight uppercase ${
+                        accent ? 'text-lime' : 'text-white'
+                      }`}
+                    >
+                      {w}
+                    </span>
+                  ))}
+                </div>
+              ))}
+            </h2>
 
             <div className="mt-8 mb-8 w-16 h-0.5 bg-lime" />
 
@@ -86,6 +88,9 @@ export default function WhatIsMT5() {
             </p>
             <p className="font-body text-white/50 text-sm leading-relaxed">
               {wi.desc2}
+            </p>
+            <p className="font-body text-white/50 text-sm leading-relaxed mt-4">
+              {wi.desc3}
             </p>
 
             <div className="mt-8 grid grid-cols-2 gap-4">

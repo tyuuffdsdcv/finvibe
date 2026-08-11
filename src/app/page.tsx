@@ -13,15 +13,34 @@ import Partners from '@/components/Partners'
 import CTA from '@/components/CTA'
 import RiskDisclaimer from '@/components/platform/RiskDisclaimer'
 import Footer from '@/components/Footer'
+import HomeFAQ from '@/components/HomeFAQ'
 import JsonLd from '@/components/JsonLd'
-import { buildWebPageSchema } from '@/lib/structured-data'
+import t from '@/data/text.json'
+import { buildWebPageSchema, buildFaqSchema } from '@/lib/structured-data'
+import { buildPageMetadata } from '@/lib/page-metadata'
+import type { Metadata } from 'next'
 
-const jsonLd = buildWebPageSchema({
+export const metadata: Metadata = buildPageMetadata({
   path: '/',
-  name: 'FinVibe Capital | Unlock Strategic Growth',
+  title: 'Online Trading Platform | FinVibe Capital',
   description:
     'Trade Forex, Metals, Commodities, Shares and Indices with FinVibe Capital. Experience ultra-fast execution, low spreads and powerful MT5 trading.',
+  socialDescription:
+    'Trade Forex, Metals, Commodities, Shares and Indices with FinVibe Capital.',
 })
+
+const jsonLd = [
+  buildWebPageSchema({
+    path: '/',
+    name: 'Online Trading Platform | FinVibe Capital',
+    description:
+      'Trade Forex, Metals, Commodities, Shares and Indices with FinVibe Capital. Experience ultra-fast execution, low spreads and powerful MT5 trading.',
+  }),
+  // Mirrors exactly the questions rendered by <HomeFAQ />. The regulation
+  // question from the keyword map is intentionally absent from both — see the
+  // TODO(compliance) note in HomeFAQ.tsx.
+  buildFaqSchema('/', t.homeFaq.items),
+]
 
 export default function Home() {
   return (
@@ -41,6 +60,7 @@ export default function Home() {
           <Partners />
           <CTA />
           <ReutersNews />
+          <HomeFAQ />
           <RiskDisclaimer />
         </main>
         <Footer />
