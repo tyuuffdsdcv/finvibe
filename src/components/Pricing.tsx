@@ -126,8 +126,10 @@ export default function Pricing() {
     return () => ctx.revert()
   }, [])
 
+  // `accounts` is the destination for the Accounts menu in the header and
+  // footer: this section already lists Standard, VIP, Raw and Islamic.
   return (
-    <section ref={sectionRef} className="relative bg-navy overflow-hidden">
+    <section ref={sectionRef} id="accounts" className="relative bg-navy overflow-hidden">
 
       {/* Ambient glow */}
       <div className="absolute top-0 left-0 w-[500px] h-[500px] rounded-full bg-white/[0.04] blur-[120px] pointer-events-none" />

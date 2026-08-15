@@ -240,6 +240,15 @@ export default function LockGate({ children }: { children: React.ReactNode }) {
     return () => { document.body.style.overflow = '' }
   }, [phase])
 
+  // While the gate is up the body is locked at `overflow: hidden`, so the
+  // browser silently drops the initial scroll-to-hash for anyone arriving at
+  // `/#markets`, `/#accounts` or `/#faq` from another route. Announce the open
+  // so `SmoothScroll`, which owns the Lenis instance, can re-apply it.
+  useEffect(() => {
+    if (phase !== 'open') return
+    window.dispatchEvent(new Event('lockgate:open'))
+  }, [phase])
+
   const handleUnlock = useCallback(() => {
     if (phaseRef.current !== 'locked') return
     setPhase('turning')
