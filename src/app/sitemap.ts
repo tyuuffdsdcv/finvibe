@@ -28,5 +28,13 @@ export default function sitemap(): MetadataRoute.Sitemap {
       changeFrequency: 'monthly',
       priority: 0.7,
     },
+    {
+      // The insights index only. Individual articles are left out while they
+      // are placeholder entries carrying `noindex` — see `src/data/blog.ts`.
+      url: `${baseUrl}/blog`,
+      lastModified: new Date(),
+      changeFrequency: 'weekly',
+      priority: 0.7,
+    },
   ]
 }

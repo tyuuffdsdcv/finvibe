@@ -95,7 +95,7 @@
         "id": "resources",
         "label": "Resources",
         "items": [
-          { "label": "Blog",              "href": null },
+          { "label": "Blog",              "href": "/blog" },
           { "label": "Trading Guides",    "href": null },
           { "label": "FAQ",               "href": "/#faq" },
           { "label": "Economic Calendar", "href": null }
@@ -450,7 +450,7 @@
         "id": "resources",
         "title": "Resources",
         "links": [
-          { "label": "Blog",               "href": null },
+          { "label": "Blog",               "href": "/blog" },
           { "label": "Trading Guides",     "href": null },
           { "label": "FAQ",                "href": "/#faq" },
           { "label": "Economic Calendar",  "href": null }
@@ -696,6 +696,23 @@
           "a": "Open a FinVibe Capital account, then start the MT5 download for your device: the desktop build of MetaTrader 5 for PC or Mac, or the MT5 app from the App Store for iPhone and Google Play for Android. You can also trade in the browser through the Web Terminal without installing anything. Log in with your FinVibe credentials and select the FinVibes-Trade server."
         }
       ]
+    }
+  },
+
+  "blog": {
+    "meta": {
+      "title": "FinVibe Insights | Market & Trading Insights",
+      "description": "Market insights, trading education and MetaTrader 5 guidance from FinVibe Capital, covering forex, metals, commodities and company updates."
+    },
+    "hero": {
+      "eyebrow": "The FinVibe Journal",
+      "heading": "FinVibe Insights",
+      "subtext": "Market insights, trading education and platform guidance from FinVibe Capital — covering forex, metals and commodities, how to get more from MetaTrader 5, and updates from the company.",
+      "note": "Every article is written for traders who want the mechanics explained plainly. Nothing here is investment advice."
+    },
+    "latest": {
+      "eyebrow": "The Archive",
+      "heading": "Latest Insights"
     }
   },
 

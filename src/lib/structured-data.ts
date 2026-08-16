@@ -216,6 +216,53 @@ export function buildFaqSchema(path: string, entries: readonly FaqEntry[]): Sche
   }
 }
 
+/* ── Blog ───────────────────────────────────────────────────────────────── */
+
+interface BlogPostingOptions {
+  slug: string
+  title: string
+  description: string
+  /** ISO `YYYY-MM-DD`. */
+  date: string
+  author: string
+  section: string
+}
+
+/**
+ * A `BlogPosting` for one published article.
+ *
+ * Only ever emitted for articles that are real. Entries flagged `sample` in
+ * `src/data/blog.ts` are placeholders, and describing them in structured data
+ * would tell search engines and AI systems that an article exists when it does
+ * not — so the article route checks that flag before calling this.
+ */
+export function buildBlogPostingSchema({
+  slug,
+  title,
+  description,
+  date,
+  author,
+  section,
+}: BlogPostingOptions): SchemaDocument {
+  const url = `${SITE_URL}/blog/${slug}`
+
+  return {
+    '@context': 'https://schema.org',
+    '@type': 'BlogPosting',
+    '@id': `${url}#article`,
+    headline: title,
+    description,
+    datePublished: date,
+    articleSection: section,
+    url,
+    mainEntityOfPage: { '@type': 'WebPage', '@id': `${url}#webpage` },
+    author: { '@type': 'Organization', name: author },
+    publisher: ref(ORGANIZATION_ID),
+    isPartOf: ref(`${SITE_URL}/blog#blog`),
+    inLanguage: 'en',
+  }
+}
+
 /* ── Service (MT5 trading platform) ─────────────────────────────────────── */
 
 /**
