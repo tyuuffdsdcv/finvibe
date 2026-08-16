@@ -53,54 +53,33 @@ import t from '@/data/text.json'
  * the real routes, both of which are out of scope here.
  */
 
-/** Shape as authored in `text.json`: `href` is null while a destination is pending. */
-interface RawNavLink {
+/**
+ * A navigation entry, as authored in `text.json`.
+ *
+ * `href: null` means the destination is not built yet. Header and footer alike
+ * still render the entry — as a non-navigating placeholder — so the approved
+ * structure stays visible in full and nothing points at a URL that would 404.
+ * Filling in an `href` in `text.json` turns one into a real link with no
+ * component change.
+ */
+export interface NavEntry {
   label: string
   href: string | null
-}
-
-/** A entry that survived filtering, so its destination is known to exist. */
-export interface NavLink {
-  label: string
-  href: string
-}
-
-interface RawNavMenu {
-  id: string
-  label: string
-  items: RawNavLink[]
 }
 
 /** A header dropdown. `id` backs the `aria-controls` / panel `id` pairing. */
 export interface NavMenu {
   id: string
   label: string
-  items: NavLink[]
-}
-
-interface RawFooterColumn {
-  id: string
-  title: string
-  links: RawNavLink[]
+  items: NavEntry[]
 }
 
 /** A footer link column. `id` backs the heading / `aria-labelledby` pairing. */
 export interface FooterColumn {
   id: string
   title: string
-  links: NavLink[]
+  links: NavEntry[]
 }
-
-/**
- * Drops entries whose destination has not been built yet.
- *
- * Pending entries are withheld from the rendered navigation entirely rather
- * than shown as inert grey text, which reads as a broken link. They stay in
- * `text.json` so the approved structure is preserved in one place; filling in
- * an `href` there is all it takes to publish one — no component change.
- */
-const linked = (links: RawNavLink[]): NavLink[] =>
-  links.filter((link): link is NavLink => typeof link.href === 'string')
 
 /** An MT5 download button. Every URL already shipped in the previous footer. */
 export interface DownloadLink {
@@ -109,20 +88,18 @@ export interface DownloadLink {
   href: string
 }
 
-export const HEADER_MENUS: NavMenu[] = (t.navbar.menus as RawNavMenu[])
-  .map((menu) => ({ ...menu, items: linked(menu.items) }))
-  .filter((menu) => menu.items.length > 0)
+/**
+ * Every approved dropdown and entry, unfiltered. Nothing is hidden.
+ *
+ * The header is dropdowns only — there are no standalone top-level entries.
+ */
+export const HEADER_MENUS = t.navbar.menus as NavMenu[]
 
 /**
- * Header entries that are not dropdowns. Education is the only one and has no
- * destination yet, so this is currently empty.
+ * The complete approved footer structure, unfiltered — every column and every
+ * entry, including those whose page does not exist yet. Nothing is hidden.
  */
-export const HEADER_LINKS: NavLink[] = linked(t.navbar.standalone as RawNavLink[])
-
-/** Columns left with no linked entries are dropped rather than rendered empty. */
-export const FOOTER_COLUMNS: FooterColumn[] = (t.footer.navCols as RawFooterColumn[])
-  .map((col) => ({ ...col, links: linked(col.links) }))
-  .filter((col) => col.links.length > 0)
+export const FOOTER_COLUMNS = t.footer.navCols as FooterColumn[]
 
 export const MT5_DOWNLOADS = t.footer.mt5.buttons as DownloadLink[]
 

@@ -3,12 +3,7 @@ import { useEffect, useRef, useState } from 'react'
 import { motion, AnimatePresence } from 'framer-motion'
 import Link from 'next/link'
 import t from '@/data/text.json'
-import {
-  ACCOUNT_URLS,
-  HEADER_LINKS,
-  HEADER_MENUS,
-  type NavLink,
-} from '@/lib/navigation'
+import { ACCOUNT_URLS, HEADER_MENUS, type NavEntry } from '@/lib/navigation'
 
 const NAV_CTA = t.navbar.cta
 
@@ -198,15 +193,6 @@ export default function Navbar() {
               )
             })}
 
-            {HEADER_LINKS.map((item) => (
-              <Link
-                key={item.label}
-                href={item.href}
-                className={`hover-line ${TOP_LEVEL} text-navy/60 hover:text-navy`}
-              >
-                {item.label}
-              </Link>
-            ))}
           </div>
 
           {/* CTA */}
@@ -301,22 +287,6 @@ export default function Navbar() {
                 )
               })}
 
-              {HEADER_LINKS.map((item, i) => (
-                <motion.div
-                  key={item.label}
-                  initial={{ opacity: 0, y: 20 }}
-                  animate={{ opacity: 1, y: 0 }}
-                  transition={{ delay: (HEADER_MENUS.length + i) * 0.08 }}
-                >
-                  <Link
-                    href={item.href}
-                    className="font-heading text-4xl uppercase text-white hover:text-lime transition-colors duration-300"
-                    onClick={() => setMenuOpen(false)}
-                  >
-                    {item.label}
-                  </Link>
-                </motion.div>
-              ))}
             </nav>
 
             <motion.div
@@ -356,25 +326,33 @@ export default function Navbar() {
   )
 }
 
-function DropdownItem({ item, onNavigate }: { item: NavLink; onNavigate: () => void }) {
+/** One class string for both states, so a placeholder cannot drift visually. */
+const DROPDOWN_ITEM_CLASS =
+  'block px-5 py-2 font-body text-sm text-navy/60 hover:bg-lime/15 hover:text-navy transition-colors duration-300'
+
+function DropdownItem({ item, onNavigate }: { item: NavEntry; onNavigate: () => void }) {
+  if (!item.href) {
+    return <span className={DROPDOWN_ITEM_CLASS}>{item.label}</span>
+  }
+
   return (
-    <Link
-      href={item.href}
-      onClick={onNavigate}
-      className="block px-5 py-2 font-body text-sm text-navy/60 hover:bg-lime/15 hover:text-navy transition-colors duration-300"
-    >
+    <Link href={item.href} onClick={onNavigate} className={DROPDOWN_ITEM_CLASS}>
       {item.label}
     </Link>
   )
 }
 
-function MobileItem({ item, onNavigate }: { item: NavLink; onNavigate: () => void }) {
+/** One class string for both states, so a placeholder cannot drift visually. */
+const MOBILE_ITEM_CLASS =
+  'font-body text-lg uppercase tracking-widest text-white/60 hover:text-lime transition-colors duration-300'
+
+function MobileItem({ item, onNavigate }: { item: NavEntry; onNavigate: () => void }) {
+  if (!item.href) {
+    return <span className={MOBILE_ITEM_CLASS}>{item.label}</span>
+  }
+
   return (
-    <Link
-      href={item.href}
-      onClick={onNavigate}
-      className="font-body text-lg uppercase tracking-widest text-white/60 hover:text-lime transition-colors duration-300"
-    >
+    <Link href={item.href} onClick={onNavigate} className={MOBILE_ITEM_CLASS}>
       {item.label}
     </Link>
   )

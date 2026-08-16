@@ -87,12 +87,20 @@
           { "label": "About Us",         "href": "/mission" },
           { "label": "Mission & Vision", "href": "/mission" },
           { "label": "Why FinVibe",      "href": "/#why" },
+          { "label": "Careers",          "href": null },
           { "label": "Contact",          "href": "/contact" }
         ]
+      },
+      {
+        "id": "resources",
+        "label": "Resources",
+        "items": [
+          { "label": "Blog",              "href": null },
+          { "label": "Trading Guides",    "href": null },
+          { "label": "FAQ",               "href": "/#faq" },
+          { "label": "Economic Calendar", "href": null }
+        ]
       }
-    ],
-    "standalone": [
-      { "label": "Education", "href": null }
     ],
     "cta": "Register Now"
   },
