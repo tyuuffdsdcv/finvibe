@@ -49,11 +49,58 @@
   },
 
   "navbar": {
-    "links": [
-      { "label": "Home", "href": "/" },
-      { "label": "Mission & Vision", "href": "/mission" },
-      { "label": "Platform", "href": "/platform" },
-      { "label": "Contact Us", "href": "/contact" }
+    "menus": [
+      {
+        "id": "markets",
+        "label": "Markets",
+        "items": [
+          { "label": "Forex",       "href": "/#markets" },
+          { "label": "Metals",      "href": "/#markets" },
+          { "label": "Commodities", "href": "/#markets" },
+          { "label": "Shares",      "href": "/#markets" },
+          { "label": "Indices",     "href": "/#markets" }
+        ]
+      },
+      {
+        "id": "platform",
+        "label": "Platform",
+        "items": [
+          { "label": "MetaTrader 5", "href": "/platform" },
+          { "label": "WebTrader",    "href": "/platform#core-services" },
+          { "label": "Mobile App",   "href": "/platform#core-services" }
+        ]
+      },
+      {
+        "id": "accounts",
+        "label": "Accounts",
+        "items": [
+          { "label": "Standard", "href": "/#accounts" },
+          { "label": "VIP",      "href": "/#accounts" },
+          { "label": "Raw",      "href": "/#accounts" },
+          { "label": "Islamic",  "href": "/#accounts" }
+        ]
+      },
+      {
+        "id": "company",
+        "label": "Company",
+        "items": [
+          { "label": "About Us",         "href": "/mission" },
+          { "label": "Mission & Vision", "href": "/mission" },
+          { "label": "Why FinVibe",      "href": "/#why" },
+          { "label": "Careers",          "href": null },
+          { "label": "Contact",          "href": "/contact" }
+        ]
+      },
+      {
+        "id": "resources",
+        "label": "Resources",
+        "items": [
+          { "label": "Blog",              "href": "/blog" },
+          { "label": "Trading Guides",    "href": null },
+          { "label": "FAQ",               "href": "/#faq" },
+          { "label": "Economic Calendar", "href": null }
+        ]
+      }
     ],
     "cta": "Register Now"
   },
@@ -357,44 +404,67 @@
     "brandTagline": "Not just a brokerage. A premium growth ecosystem built for modern investors.",
     "navCols": [
       {
+        "id": "markets",
         "title": "Markets",
         "links": [
-          { "label": "Forex",       "href": "/platform" },
-          { "label": "Shares",      "href": "/platform" },
-          { "label": "Indices",     "href": "/platform" },
-          { "label": "Commodities", "href": "/platform" },
-          { "label": "Metals",      "href": "/platform" }
+          { "label": "Forex",       "href": "/#markets" },
+          { "label": "Metals",      "href": "/#markets" },
+          { "label": "Commodities", "href": "/#markets" },
+          { "label": "Shares",      "href": "/#markets" },
+          { "label": "Indices",     "href": "/#markets" }
         ]
       },
       {
-        "title": "Platform",
+        "id": "platforms",
+        "title": "Platforms",
         "links": [
           { "label": "MetaTrader 5", "href": "/platform" },
-          { "label": "WebTrader",    "href": "/platform" },
-          { "label": "Mobile App",   "href": "/platform" },
-          { "label": "Copy Trading", "href": "/platform" },
-          { "label": "API Access",   "href": "/platform" }
+          { "label": "WebTrader",    "href": "/platform#core-services" },
+          { "label": "Mobile App",   "href": "/platform#core-services" },
+          { "label": "Download",     "href": "/platform#get-started" }
         ]
       },
       {
+        "id": "accounts",
+        "title": "Accounts",
+        "links": [
+          { "label": "Standard", "href": "/#accounts" },
+          { "label": "VIP",      "href": "/#accounts" },
+          { "label": "Raw",      "href": "/#accounts" },
+          { "label": "Islamic",  "href": "/#accounts" },
+          { "label": "Compare",  "href": "/#accounts" }
+        ]
+      },
+      {
+        "id": "company",
         "title": "Company",
         "links": [
           { "label": "About Us",         "href": "/mission" },
           { "label": "Mission & Vision", "href": "/mission" },
           { "label": "Why FinVibe",      "href": "/#why" },
-          { "label": "Careers",          "href": "#" },
-          { "label": "Press",            "href": "#" },
-          { "label": "Legal",            "href": "#" }
+          { "label": "Careers",          "href": null },
+          { "label": "Contact",          "href": "/contact" }
         ]
       },
       {
-        "title": "Support",
+        "id": "resources",
+        "title": "Resources",
         "links": [
-          { "label": "Help Center", "href": "/contact" },
-          { "label": "Contact Us",  "href": "/contact" },
-          { "label": "Live Chat",   "href": "/contact" },
-          { "label": "Education",   "href": "#" },
-          { "label": "Blog",        "href": "#" }
+          { "label": "Blog",               "href": "/blog" },
+          { "label": "Trading Guides",     "href": null },
+          { "label": "FAQ",                "href": "/#faq" },
+          { "label": "Economic Calendar",  "href": null }
+        ]
+      },
+      {
+        "id": "legal",
+        "title": "Legal",
+        "links": [
+          { "label": "Terms & Conditions", "href": null },
+          { "label": "Privacy Policy",     "href": null },
+          { "label": "Risk Disclosure",    "href": null },
+          { "label": "Cookie Policy",      "href": null },
+          { "label": "Regulation",         "href": null }
         ]
       }
     ],
@@ -402,9 +472,21 @@
       "heading": "Download MT5",
       "subtext": "Trade on any device, anywhere.",
       "buttons": [
-        { "label": "Mac OS" },
-        { "label": "Android" },
-        { "label": "Windows" }
+        {
+          "icon": "windows",
+          "label": "Windows",
+          "href": "https://download.terminal.free/cdn/web/fin.vibes.capital/mt5/finvibes5setup.exe"
+        },
+        {
+          "icon": "android",
+          "label": "Android",
+          "href": "https://download.terminal.free/cdn/mobile/mt5/android?server=FinVibes-Trade"
+        },
+        {
+          "icon": "apple",
+          "label": "iOS",
+          "href": "https://download.terminal.free/cdn/mobile/mt5/ios?server=FinVibes-Trade"
+        }
       ]
     },
     "ctaBand": {
@@ -413,8 +495,7 @@
       "button": "Register Now"
     },
     "riskWarning": "Risk Warning: CFDs are complex instruments and come with a high risk of losing money rapidly due to leverage. A high percentage of retail investor accounts lose money when trading CFDs. You should consider whether you understand how CFDs work and whether you can afford to take the high risk of losing your money.",
-    "copyright": "© 2025 FinVibe. All rights reserved. Regulated Financial Services.",
-    "policyLinks": ["Privacy Policy", "Terms of Service", "Risk Disclosure", "Cookie Policy"]
+    "copyright": "© 2026 FinVibe. All rights reserved. Regulated Financial Services."
   },
 
   "mission": {
@@ -615,6 +696,23 @@
           "a": "Open a FinVibe Capital account, then start the MT5 download for your device: the desktop build of MetaTrader 5 for PC or Mac, or the MT5 app from the App Store for iPhone and Google Play for Android. You can also trade in the browser through the Web Terminal without installing anything. Log in with your FinVibe credentials and select the FinVibes-Trade server."
         }
       ]
+    }
+  },
+
+  "blog": {
+    "meta": {
+      "title": "FinVibe Insights | Market & Trading Insights",
+      "description": "Market insights, trading education and MetaTrader 5 guidance from FinVibe Capital, covering forex, metals, commodities and company updates."
+    },
+    "hero": {
+      "eyebrow": "The FinVibe Journal",
+      "heading": "FinVibe Insights",
+      "subtext": "Market insights, trading education and platform guidance from FinVibe Capital — covering forex, metals and commodities, how to get more from MetaTrader 5, and updates from the company.",
+      "note": "Every article is written for traders who want the mechanics explained plainly. Nothing here is investment advice."
+    },
+    "latest": {
+      "eyebrow": "The Archive",
+      "heading": "Latest Insights"
     }
   },
 
