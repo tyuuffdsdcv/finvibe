@@ -74,7 +74,9 @@ export const articles: Article[] = [
       'A plain look at the terminal FinVibe Capital runs on — order types, charting depth, automation and the devices it works across.',
     category: 'MT5',
     date: '2026-08-04',
-    image: null,
+    image: '/images/blog/metatrader-5-trading-terminal.webp',
+    imageAlt:
+      'MetaTrader 5 terminal layout: a candlestick chart with a moving average and volume histogram beside a depth of market order ladder',
     author: 'FinVibe Capital',
     featured: true,
     sample: true,
@@ -112,7 +114,9 @@ export const articles: Article[] = [
       'Forex, metals, commodities, indices and shares sit in a single account. Here is how the categories differ and what each covers.',
     category: 'Market Insights',
     date: '2026-07-28',
-    image: null,
+    image: '/images/blog/global-multi-asset-markets.webp',
+    imageAlt:
+      'A wireframe globe with market centres linked by trade routes, representing currency pairs, metals, commodities, indices and shares held in one account',
     author: 'FinVibe Capital',
     sample: true,
     content: [
@@ -144,7 +148,9 @@ export const articles: Article[] = [
       'Standard, VIP, Raw and Islamic accounts vary by minimum deposit, spread profile and commission. A short guide to reading the differences.',
     category: 'Education',
     date: '2026-07-21',
-    image: null,
+    image: '/images/blog/trading-account-tiers.webp',
+    imageAlt:
+      'Four ascending account tiers, each marked with a spread bracket that narrows as the tier rises',
     author: 'FinVibe Capital',
     sample: true,
     content: [
@@ -171,7 +177,9 @@ export const articles: Article[] = [
       'How signal subscriptions work inside MetaTrader 5, and what stays under your control when positions are mirrored automatically.',
     category: 'Trading',
     date: '2026-07-14',
-    image: null,
+    image: '/images/blog/copy-trading-signal-network.webp',
+    imageAlt:
+      'A signal provider price chart broadcasting to four subscriber accounts that mirror the same position line',
     author: 'FinVibe Capital',
     sample: true,
     content: [
@@ -198,7 +206,9 @@ export const articles: Article[] = [
       'The MT5 terminal carries an economic calendar and a live news feed. A short look at aligning entries with scheduled releases.',
     category: 'Forex',
     date: '2026-07-07',
-    image: null,
+    image: '/images/blog/economic-calendar-volatility.webp',
+    imageAlt:
+      'An economic release timeline with impact-rated event markers above a currency price line that turns volatile after the high-impact release',
     author: 'FinVibe Capital',
     sample: true,
     content: [
@@ -225,7 +235,9 @@ export const articles: Article[] = [
       'A short summary of our mission, the values behind it, and where to read the detail.',
     category: 'Company Updates',
     date: '2026-06-30',
-    image: null,
+    image: '/images/blog/finvibe-platform-architecture.webp',
+    imageAlt:
+      'Stacked layers of trading platform architecture carrying market data points and converging on a single point of light',
     author: 'FinVibe Capital',
     sample: true,
     content: [
