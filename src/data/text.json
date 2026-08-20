@@ -97,8 +97,7 @@
         "items": [
           { "label": "Blog",              "href": "/blog" },
           { "label": "Trading Guides",    "href": null },
-          { "label": "FAQ",               "href": "/#faq" },
-          { "label": "Economic Calendar", "href": null }
+          { "label": "FAQ",               "href": "/#faq" }
         ]
       }
     ],
@@ -452,8 +451,7 @@
         "links": [
           { "label": "Blog",               "href": "/blog" },
           { "label": "Trading Guides",     "href": null },
-          { "label": "FAQ",                "href": "/#faq" },
-          { "label": "Economic Calendar",  "href": null }
+          { "label": "FAQ",                "href": "/#faq" }
         ]
       },
       {

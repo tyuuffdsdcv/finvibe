@@ -240,10 +240,13 @@ export default function LockGate({ children }: { children: React.ReactNode }) {
     return () => { document.body.style.overflow = '' }
   }, [phase])
 
-  // While the gate is up the body is locked at `overflow: hidden`, so the
-  // browser silently drops the initial scroll-to-hash for anyone arriving at
-  // `/#markets`, `/#accounts` or `/#faq` from another route. Announce the open
-  // so `SmoothScroll`, which owns the Lenis instance, can re-apply it.
+  // The router applies a fragment once, before this page's effects run and
+  // long before the gate is dismissed, so anyone arriving at `/#markets`,
+  // `/#accounts`, `/#why` or `/#faq` from another route has that scroll
+  // discarded — the body is locked here, and GSAP has yet to insert the
+  // pin-spacers that decide where those sections actually sit. Announce the
+  // open so `SmoothScroll`, which owns the Lenis instance, can re-apply it
+  // against the settled layout.
   useEffect(() => {
     if (phase !== 'open') return
     window.dispatchEvent(new Event('lockgate:open'))

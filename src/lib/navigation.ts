@@ -45,12 +45,12 @@ import t from '@/data/text.json'
  *     → `/platform#get-started`, the step that covers downloading MT5 for
  *     desktop, mobile and web.
  *
- * NOTE: home-page anchors (`/#markets`, `/#accounts`, `/#faq`) scroll correctly
- * when the visitor is already on the home page. Arriving from another route
- * lands them on the LockGate splash, which holds `body { overflow: hidden }`
- * until it is dismissed, so the browser cannot apply the fragment scroll. See
- * the phase-1 report; resolving it means either persisting the gate or shipping
- * the real routes, both of which are out of scope here.
+ * NOTE: home-page anchors (`/#markets`, `/#accounts`, `/#why`, `/#faq`) work
+ * both from the home page and from any other route. Arriving from elsewhere
+ * lands on the LockGate splash, and the router spends its one-shot fragment
+ * scroll before the page has settled, so `SmoothScroll` re-applies the
+ * fragment when the gate opens — see the comment there for why one scroll
+ * cannot land it.
  */
 
 /**
