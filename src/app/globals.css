@@ -30,7 +30,21 @@ body {
   font-weight: 300;
   background: #000d38;
   color: #fff;
+
+  /* `clip`, not `hidden`, and the difference matters.
+     `overflow-x: hidden` on body pairs with an implied `overflow-y: visible`,
+     and CSS resolves that `visible` to `auto` — which turns body into its own
+     scroll container. Because body's height is its content height, that
+     container never scrolls, so every `position: sticky` descendant sits still
+     instead of sticking (the FAQ topic rail, the FAQ search bar, the news
+     filter bar, the article contents rail).
+     `clip` suppresses horizontal overflow identically but does NOT create a
+     scroll container, so sticky keeps working. `hidden` is declared first as a
+     fallback for browsers without `clip`; they lose sticky, not layout.
+     The rule on `html` above is left as `hidden` because root-element overflow
+     propagates to the viewport, which is exactly what is wanted there. */
   overflow-x: hidden;
+  overflow-x: clip;
 }
 
 /* ── Custom cursor ───────────────────────────────── */
@@ -160,3 +174,81 @@ body {
 .no-scrollbar::-webkit-scrollbar { display: none; }
 .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
 
+
+/* ── Marquee (news ticker) ───────────────────────────── */
+@keyframes marquee-x {
+  0%   { transform: translateX(0); }
+  100% { transform: translateX(-50%); }
+}
+.animate-marquee { animation: marquee-x 48s linear infinite; }
+.marquee-wrap:hover .animate-marquee { animation-play-state: paused; }
+
+/* Softens both ends of a horizontally scrolling strip. */
+.mask-fade-x {
+  mask-image: linear-gradient(to right, transparent, black 6%, black 94%, transparent);
+  -webkit-mask-image: linear-gradient(to right, transparent, black 6%, black 94%, transparent);
+}
+
+/* ── Sheen sweep (card hover) ────────────────────────── */
+@keyframes sheen-sweep {
+  0%   { transform: translateX(-120%) skewX(-18deg); }
+  100% { transform: translateX(220%)  skewX(-18deg); }
+}
+.sheen::after {
+  content: '';
+  position: absolute;
+  inset: 0 auto 0 0;
+  width: 45%;
+  pointer-events: none;
+  opacity: 0;
+  background: linear-gradient(90deg, transparent, rgba(206,255,0,.10), transparent);
+}
+.sheen:hover::after {
+  opacity: 1;
+  animation: sheen-sweep 1.1s cubic-bezier(0.22,1,0.36,1);
+}
+
+/* ── Editorial body type (article detail) ─────────────── */
+/* Applied to the opening paragraph only, via :first-of-type in the component. */
+.dropcap::first-letter {
+  float: left;
+  margin: 0.08em 0.12em 0 0;
+  font-family: var(--font-syne), sans-serif;
+  font-size: 3.4em;
+  line-height: 0.78;
+  font-weight: 700;
+  color: #ceff00;
+}
+
+/* ── Search term highlight ───────────────────────────── */
+mark.hl {
+  background: rgba(206,255,0,.18);
+  color: #ceff00;
+  border-radius: 2px;
+  padding: 0 .12em;
+}
+
+/* ── Vertical rhythm helper for stacked hairline rows ── */
+.rule-top { box-shadow: inset 0 1px 0 rgba(255,255,255,.08); }
+
+/* ── Reduced motion ──────────────────────────────────────
+   Every animation above is decorative: none of it conveys information that is
+   not also present in the markup, so it is safe to stop entirely for visitors
+   who have asked the OS to reduce motion. Transitions are shortened rather
+   than removed, so focus and hover states still read as state changes. */
+@media (prefers-reduced-motion: reduce) {
+  .animate-ticker-left,
+  .animate-ticker-right,
+  .animate-marquee,
+  .animate-float,
+  .animate-pulse-glow,
+  .animate-spin-slow,
+  .animate-blink,
+  .sheen:hover::after {
+    animation: none !important;
+  }
+  *, *::before, *::after {
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
