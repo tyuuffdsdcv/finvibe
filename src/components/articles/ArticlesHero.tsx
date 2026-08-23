@@ -50,26 +50,10 @@ export default function ArticlesHero() {
         <div className="absolute inset-x-0 bottom-0 h-32 bg-gradient-to-b from-transparent to-navy" />
       </div>
 
-      {/* Artwork, bleeding off the right edge. Sits behind the copy on every
-          breakpoint, and is dropped entirely below lg where it would collide
-          with the heading rather than sit beside it. */}
-      <div
-        aria-hidden="true"
-        className="ah-art pointer-events-none absolute -right-[8%] top-1/2 hidden h-[130%] w-[54%] -translate-y-1/2 lg:block"
-      >
-        <Image
-          src="/images/chrome-bull-arrow.webp"
-          alt=""
-          fill
-          priority
-          sizes="(max-width: 1024px) 0px, 55vw"
-          className="object-contain object-right opacity-[0.55]"
-        />
-        <div className="absolute inset-0 bg-gradient-to-r from-navy via-navy/45 to-transparent" />
-      </div>
-
       <div className="relative mx-auto max-w-[1440px] px-6 pb-20 pt-36 md:px-12 md:pb-24 md:pt-44 lg:px-24">
-        <div className="max-w-3xl">
+        {/* z-10 keeps the copy above the artwork, which becomes an absolute
+            layer later in the DOM at lg. */}
+        <div className="relative z-10 max-w-3xl">
           <div className="mb-7 flex items-center gap-3">
             <div className="ah-rule h-px w-6 origin-left bg-lime" />
             <p className="font-body text-[11px] uppercase tracking-[0.3em] text-lime/70">
@@ -101,6 +85,33 @@ export default function ArticlesHero() {
           <p className="ah-sub mt-4 max-w-2xl font-body text-sm leading-relaxed text-white/35">
             {a.hero.note}
           </p>
+        </div>
+
+        {/* Artwork.
+            One element, two layouts, so the image is present at every
+            breakpoint without duplicating it in the DOM. Below lg it is a
+            normal block under the copy at the asset's own 3:2 ratio, which is
+            why it is a sibling of the copy rather than a background layer. From
+            lg it becomes absolute and bleeds off the right edge behind the
+            heading. The asset has a genuinely transparent background, so it
+            needs no blend mode — only a mask feathering the left edge so it
+            dissolves before it reaches the type. */}
+        <div
+          aria-hidden="true"
+          className="ah-art pointer-events-none relative mx-auto mt-12 aspect-[3/2] w-full max-w-[460px] sm:max-w-[560px] lg:absolute lg:inset-y-0 lg:right-[-4%] lg:z-0 lg:mt-0 lg:aspect-auto lg:h-full lg:w-[56%] lg:max-w-none"
+        >
+          <div
+            className="relative h-full w-full lg:[mask-image:linear-gradient(to_right,transparent,black_34%)]"
+          >
+            <Image
+              src="/images/trading-desk-charts.png"
+              alt=""
+              fill
+              priority
+              sizes="(max-width: 640px) 460px, (max-width: 1024px) 560px, 56vw"
+              className="object-contain object-center lg:object-right"
+            />
+          </div>
         </div>
       </div>
     </section>

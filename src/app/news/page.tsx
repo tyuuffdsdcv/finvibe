@@ -85,43 +85,13 @@ export default async function NewsPage() {
             <div className="absolute -top-32 left-[-8%] h-[560px] w-[560px] rounded-full bg-lime/[0.055] blur-[130px]" />
             <div className="absolute bottom-[-40%] right-[-6%] h-[520px] w-[520px] rounded-full bg-lime/[0.03] blur-[120px]" />
 
-            {/* Rising candlesticks.
-                The asset is a 3:2 landscape render whose lime glow sweeps
-                diagonally across the middle of the frame, so it is placed as a
-                wide band rather than a right-hand object: `object-cover` with
-                centre alignment crops only the empty top and bottom margins and
-                keeps the whole diagonal visible. `object-right` would push an
-                already right-leaning composition off the edge.
-                `mix-blend-screen` drops the render's grey ground away against
-                the navy so only the glow survives — the same treatment the
-                platform hero uses on its terminal video — and the radial mask
-                feathers all four edges, so there is no visible rectangle and the
-                band dissolves before it reaches the headline. Dropped below lg,
-                where it would sit on top of the type rather than behind it. */}
-            <div className="absolute right-0 top-1/2 hidden h-[26rem] w-[56%] -translate-y-1/2 lg:block">
-              <div
-                className="relative h-full w-full mix-blend-screen"
-                style={{
-                  maskImage:
-                    'radial-gradient(ellipse 58% 64% at 54% 50%, black 18%, transparent 76%)',
-                  WebkitMaskImage:
-                    'radial-gradient(ellipse 58% 64% at 54% 50%, black 18%, transparent 76%)',
-                }}
-              >
-                <Image
-                  src="/images/lime-candles-rising.png"
-                  alt=""
-                  fill
-                  priority
-                  sizes="(max-width: 1024px) 0px, 56vw"
-                  className="object-cover object-center opacity-60"
-                />
-              </div>
-            </div>
           </div>
 
           <div className="relative mx-auto max-w-[1440px] px-6 pb-14 pt-36 md:px-12 md:pb-16 md:pt-44 lg:px-24">
-            <div className="grid grid-cols-1 items-end gap-12 lg:grid-cols-[1.2fr_0.8fr]">
+            {/* z-10 keeps the copy above the artwork, which becomes an absolute
+                layer later in the DOM at lg and would otherwise paint over the
+                publisher pills. */}
+            <div className="relative z-10 grid grid-cols-1 items-end gap-12 lg:grid-cols-[1.2fr_0.8fr]">
               <div>
                 <div className="mb-7 flex items-center gap-3">
                   <div className="h-px w-6 bg-lime" />
@@ -160,6 +130,31 @@ export default async function NewsPage() {
                     </li>
                   ))}
                 </ul>
+              </div>
+            </div>
+
+            {/* Artwork.
+                One element, two layouts, so the image is present at every
+                breakpoint without duplicating it in the DOM. Below lg it is a
+                normal block under the copy and the publisher pills, at close to
+                the asset's own 16:9 ratio. From lg it becomes absolute and sits
+                as a wide band behind the content, vertically centred.
+                The asset has a genuinely transparent background, so it needs no
+                blend mode; only a mask feathering the left edge, so it dissolves
+                before it reaches the headline. */}
+            <div
+              aria-hidden="true"
+              className="pointer-events-none relative mx-auto mt-10 aspect-[16/9] w-full max-w-[520px] sm:max-w-[620px] lg:absolute lg:inset-y-0 lg:right-0 lg:z-0 lg:mt-0 lg:aspect-auto lg:h-full lg:w-[62%] lg:max-w-none"
+            >
+              <div className="relative h-full w-full lg:[mask-image:linear-gradient(to_right,transparent,black_38%)]">
+                <Image
+                  src="/images/global-markets-globe.png"
+                  alt=""
+                  fill
+                  priority
+                  sizes="(max-width: 640px) 520px, (max-width: 1024px) 620px, 62vw"
+                  className="object-contain object-center lg:object-right"
+                />
               </div>
             </div>
           </div>

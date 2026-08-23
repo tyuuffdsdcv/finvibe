@@ -114,9 +114,12 @@ export default function FaqHero() {
             </a>
           </div>
 
-          {/* ── Art ── */}
-          <div className="fh-art relative hidden lg:block" aria-hidden="true">
-            <div className="relative mx-auto aspect-square w-full max-w-[440px]">
+          {/* ── Art ──
+              Visible at every breakpoint. This is the second cell of the hero
+              grid, so below lg it simply stacks under the copy rather than
+              sitting behind it, and only the size cap changes. */}
+          <div className="fh-art relative" aria-hidden="true">
+            <div className="relative mx-auto aspect-square w-full max-w-[248px] sm:max-w-[320px] lg:max-w-[440px]">
               {/* Concentric rings, echoing the mission page treatment */}
               <div className="absolute inset-0 rounded-full border border-lime/[0.08]" />
               <div className="absolute inset-[12%] rounded-full border border-lime/[0.10]" />
@@ -130,7 +133,7 @@ export default function FaqHero() {
                   alt=""
                   fill
                   priority
-                  sizes="(max-width: 1024px) 0px, 400px"
+                  sizes="(max-width: 640px) 248px, (max-width: 1024px) 320px, 400px"
                   className="object-contain drop-shadow-[0_0_60px_rgba(206,255,0,0.16)]"
                 />
               </div>
