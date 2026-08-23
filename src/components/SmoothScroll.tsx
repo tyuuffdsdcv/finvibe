@@ -20,6 +20,39 @@ gsap.registerPlugin(ScrollTrigger)
 const useIsomorphicLayoutEffect =
   typeof window !== 'undefined' ? useLayoutEffect : useEffect
 
+/**
+ * Holding the page back until a fragment destination has been applied.
+ *
+ * The incoming page has to mount at the top: GSAP builds the pinned Markets
+ * track and the CircuitSection triggers in passive effects, and building them
+ * below an as-yet-unbuilt pin is what used to crash the home page outright. But
+ * passive effects run *after* the first paint, so the top of the page — the
+ * hero — is on screen for the frames between mounting and the scroll. That is
+ * the "went back to the homepage, then jumped" flash.
+ *
+ * So the page is held invisible from the arrival commit, before that first
+ * paint, until the destination has actually been applied. `visibility`, not
+ * `display`, so every layout measurement GSAP and Lenis take stays valid; and
+ * `main`/`footer` rather than everything, so the fixed header does not blink.
+ * What shows underneath for those frames is `body`'s own navy.
+ *
+ * It is a hold, not a delay: it ends on the first alignment, or when the
+ * destination is released. Nothing is timed.
+ */
+const HOLD_STYLE_ID = 'finvibe-nav-hold'
+
+function holdPage() {
+  if (document.getElementById(HOLD_STYLE_ID)) return
+  const style = document.createElement('style')
+  style.id = HOLD_STYLE_ID
+  style.textContent = 'main,footer{visibility:hidden!important}'
+  document.head.appendChild(style)
+}
+
+function revealPage() {
+  document.getElementById(HOLD_STYLE_ID)?.remove()
+}
+
 /** Frames the target must hold still before the destination counts as reached. */
 const STABLE_FRAMES = 5
 
@@ -102,6 +135,8 @@ export default function SmoothScroll({ children }: { children: ReactNode }) {
 
     const release = () => {
       pendingHash = null
+      // Never leave the page held back by a destination no longer being sought.
+      revealPage()
       if (frame) {
         cancelAnimationFrame(frame)
         frame = 0
@@ -142,6 +177,9 @@ export default function SmoothScroll({ children }: { children: ReactNode }) {
           // clamps `scrollTo` against it, so re-measure before every jump.
           lenis.resize()
           lenis.scrollTo(el, { immediate: true })
+          // The visitor is now where they asked to be; later corrections keep
+          // the section pinned to the top and are not visible as movement.
+          revealPage()
         }
         frame = requestAnimationFrame(step)
       }
@@ -161,7 +199,12 @@ export default function SmoothScroll({ children }: { children: ReactNode }) {
       if (!hash) return
 
       pendingHash = hash
-      if (!resolve(hash)) return
+      if (!resolve(hash)) {
+        // Not on this page — either it is still arriving, in which case the
+        // route change re-arms, or the fragment names nothing at all.
+        if (readHash() === hash) revealPage()
+        return
+      }
 
       deadline = performance.now() + SETTLE_WINDOW_MS
       alignments = 0
@@ -263,6 +306,10 @@ export default function SmoothScroll({ children }: { children: ReactNode }) {
     // the next tick and the page ends up deep after all.
     lenisRef.current?.scrollTo(0, { immediate: true })
     window.scrollTo(0, 0)
+
+    // A fragment was asked for, so the top of this page is not the destination.
+    // Keep it off screen until the scroll below has been applied.
+    if (window.location.hash.length > 1) holdPage()
   }, [pathname])
 
   // Every App Router navigation, including the first render — the point at
