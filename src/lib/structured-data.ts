@@ -133,7 +133,12 @@ export const webSiteSchema: SchemaDocument = {
 
 /* ── Per-page builders ──────────────────────────────────────────────────── */
 
-type WebPageType = 'WebPage' | 'AboutPage' | 'ContactPage'
+/**
+ * `CollectionPage` is used by routes whose purpose is to aggregate links rather
+ * than to hold their own prose — `/news`, which lists third-party headlines, and
+ * `/articles`, which indexes the archive.
+ */
+type WebPageType = 'WebPage' | 'AboutPage' | 'ContactPage' | 'CollectionPage'
 
 interface WebPageOptions {
   path: string
@@ -216,7 +221,37 @@ export function buildFaqSchema(path: string, entries: readonly FaqEntry[]): Sche
   }
 }
 
-/* ── Blog ───────────────────────────────────────────────────────────────── */
+/* ── Articles ───────────────────────────────────────────────────────────── */
+
+/** The archive itself, as one `Blog` entity that every posting belongs to. */
+export const ARTICLES_ID = `${SITE_URL}/articles#blog`
+
+interface BlogOptions {
+  name: string
+  description: string
+}
+
+/**
+ * The `/articles` archive.
+ *
+ * Emitted unconditionally now that the store holds real editorial content. The
+ * previous `/blog` route deliberately withheld this node while every entry was
+ * placeholder copy; those placeholders were replaced in `src/data/articles.ts`,
+ * so there is no longer an article being described that does not exist.
+ */
+export function buildBlogSchema({ name, description }: BlogOptions): SchemaDocument {
+  return {
+    '@context': 'https://schema.org',
+    '@type': 'Blog',
+    '@id': ARTICLES_ID,
+    url: `${SITE_URL}/articles`,
+    name,
+    description,
+    isPartOf: ref(WEBSITE_ID),
+    publisher: ref(ORGANIZATION_ID),
+    inLanguage: 'en',
+  }
+}
 
 interface BlogPostingOptions {
   slug: string
@@ -226,16 +261,13 @@ interface BlogPostingOptions {
   date: string
   author: string
   section: string
+  /** Absolute or root-relative path to the cover image, when the entry has one. */
+  image?: string
+  /** Reading time in minutes, expressed as an ISO 8601 duration. */
+  readingMinutes?: number
 }
 
-/**
- * A `BlogPosting` for one published article.
- *
- * Only ever emitted for articles that are real. Entries flagged `sample` in
- * `src/data/blog.ts` are placeholders, and describing them in structured data
- * would tell search engines and AI systems that an article exists when it does
- * not — so the article route checks that flag before calling this.
- */
+/** A `BlogPosting` for one published article. */
 export function buildBlogPostingSchema({
   slug,
   title,
@@ -243,8 +275,10 @@ export function buildBlogPostingSchema({
   date,
   author,
   section,
+  image,
+  readingMinutes,
 }: BlogPostingOptions): SchemaDocument {
-  const url = `${SITE_URL}/blog/${slug}`
+  const url = `${SITE_URL}/articles/${slug}`
 
   return {
     '@context': 'https://schema.org',
@@ -258,8 +292,41 @@ export function buildBlogPostingSchema({
     mainEntityOfPage: { '@type': 'WebPage', '@id': `${url}#webpage` },
     author: { '@type': 'Organization', name: author },
     publisher: ref(ORGANIZATION_ID),
-    isPartOf: ref(`${SITE_URL}/blog#blog`),
+    isPartOf: ref(ARTICLES_ID),
     inLanguage: 'en',
+    ...(image ? { image: `${SITE_URL}${image}` } : {}),
+    ...(readingMinutes ? { timeRequired: `PT${readingMinutes}M` } : {}),
+  }
+}
+
+interface ListEntry {
+  path: string
+  name: string
+}
+
+/**
+ * An `ItemList` naming the archive's entries in the order the page renders them.
+ *
+ * Each element is a bare URL reference rather than an inlined article, because
+ * the full `BlogPosting` for each one is emitted on its own page. Repeating it
+ * here would describe the same entity twice in the graph.
+ */
+export function buildItemListSchema(
+  id: string,
+  entries: readonly ListEntry[]
+): SchemaDocument {
+  return {
+    '@context': 'https://schema.org',
+    '@type': 'ItemList',
+    '@id': id,
+    numberOfItems: entries.length,
+    itemListOrder: 'https://schema.org/ItemListOrderDescending',
+    itemListElement: entries.map((entry, index) => ({
+      '@type': 'ListItem',
+      position: index + 1,
+      name: entry.name,
+      url: `${SITE_URL}${entry.path}`,
+    })),
   }
 }
 

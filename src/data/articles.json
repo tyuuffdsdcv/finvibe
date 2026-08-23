@@ -1,0 +1,279 @@
+[
+  {
+    "slug": "forex-trading-explained",
+    "title": "Forex Trading Explained, One Pair at a Time",
+    "excerpt": "Every currency trade is two decisions wearing one ticket. Here is what EUR/USD actually means, where the profit comes from, and why the market never closes on a weekday.",
+    "category": "Forex",
+    "date": "2026-08-18",
+    "author": "FinVibe Capital",
+    "featured": true,
+    "cover": {
+      "src": "/images/finvibe-key-coins-wide.png",
+      "alt": "Chrome FinVibe key mark standing in a bed of silver dollar coins",
+      "fit": "bleed"
+    },
+    "takeaways": [
+      "A forex quote is a ratio: buying one currency always means selling the other.",
+      "Profit and loss come from the pair moving, not from either currency alone.",
+      "The market trades 24 hours a day, five days a week, in overlapping regional sessions.",
+      "FinVibe Capital lists 60+ pairs, all reachable from one MetaTrader 5 account."
+    ],
+    "content": [
+      {
+        "type": "p",
+        "text": "Most explanations of foreign exchange start with the size of the market. That number is impressive and completely useless to someone about to place a first order. A more useful place to start is the quote itself, because everything else in currency trading follows from how a quote is built."
+      },
+      {
+        "type": "h2",
+        "text": "A quote is a ratio, not a price"
+      },
+      {
+        "type": "p",
+        "text": "Currencies are never quoted alone. They are quoted in pairs, like EUR/USD, because a currency has no value except relative to another one. The first currency in the pair is the base; the second is the quote currency. The number you see is how many units of the quote currency one unit of the base is worth."
+      },
+      {
+        "type": "p",
+        "text": "This is why a forex position is always two decisions in one. Buying EUR/USD is simultaneously a bet that the euro strengthens and that the dollar weakens, relative to each other. You cannot hold an opinion about only half of a pair. Traders who lose money on a correct call usually got the direction of one currency right and were undone by the other."
+      },
+      {
+        "type": "h2",
+        "text": "Where the profit and loss actually comes from"
+      },
+      {
+        "type": "p",
+        "text": "Forex trading means buying one currency while selling another. You profit if the pair moves your way and lose if it moves against you. That is the whole mechanism, and its simplicity is what makes the market so unforgiving: there is no dividend, no coupon, no carry from simply being right about a country. The pair either moves or it does not."
+      },
+      {
+        "type": "p",
+        "text": "Movement is measured in pips, the smallest standard increment in a quote. On most pairs a pip is the fourth decimal place. The value of a pip to your account depends on your position size, which is why two traders can be equally right about direction and end the day with completely different results."
+      },
+      {
+        "type": "callout",
+        "title": "Position size does the arithmetic",
+        "text": "Direction decides whether you are right. Position size decides how much being right is worth, and how much being wrong costs. Every FinVibe account trades from 0.01 lots, so the size of a first position is a deliberate choice rather than a floor imposed on you."
+      },
+      {
+        "type": "h2",
+        "text": "Why the market has no closing bell"
+      },
+      {
+        "type": "p",
+        "text": "The forex market runs 24 hours a day, five days a week. There is no single exchange to open or close, only a rolling handover between regional trading centres as the working day moves west around the globe. Liquidity is thickest where sessions overlap and thinnest in the gaps between them."
+      },
+      {
+        "type": "p",
+        "text": "For a trader this matters in two practical ways. Spreads tend to widen when a pair is being quoted by fewer participants, so the same trade can cost more at one hour than another. And a position held overnight is exposed to hours of price action you were not awake to see, which is the argument for setting a stop before you close the laptop rather than after."
+      },
+      {
+        "type": "h2",
+        "text": "Majors, minors and the case for boredom"
+      },
+      {
+        "type": "p",
+        "text": "Pairs are loosely grouped by how heavily they are traded. Major pairs involve the most liquid currencies and generally carry the tightest spreads. Beyond them sit crosses and less-traded pairs, where the spread is usually wider and the moves can be sharper."
+      },
+      {
+        "type": "list",
+        "items": [
+          "Majors: the most heavily traded pairs, typically the tightest spreads and deepest liquidity.",
+          "Crosses: pairs that do not involve the US dollar, often moving on regional rather than global news.",
+          "Thinner pairs: wider spreads and faster gaps, which magnify both the cost of entry and the size of a mistake."
+        ]
+      },
+      {
+        "type": "p",
+        "text": "New traders are frequently drawn to the pairs that move most, on the reasonable-sounding theory that bigger moves mean bigger profits. The same logic applies in reverse, and it applies to the spread you pay on the way in. Starting with a liquid major and a small position is not timidity. It is buying yourself cheaper mistakes while the mistakes are still guaranteed."
+      },
+      {
+        "type": "h2",
+        "text": "What is actually available"
+      },
+      {
+        "type": "stats",
+        "items": [
+          {
+            "value": "60+",
+            "label": "Forex pairs"
+          },
+          {
+            "value": "1,000+",
+            "label": "Total instruments"
+          },
+          {
+            "value": "24/5",
+            "label": "Market hours"
+          },
+          {
+            "value": "0.01",
+            "label": "Minimum lot size"
+          }
+        ]
+      },
+      {
+        "type": "p",
+        "text": "At FinVibe Capital, currency pairs sit in the same MetaTrader 5 account as metals, commodities, indices and shares, so a currency view and a hedge against it do not require two logins. If you have not placed a trade before, a demo account carries live market prices with virtual funds, which is the only genuinely risk-free way to find out whether your idea survives contact with a real quote."
+      }
+    ]
+  },
+  {
+    "slug": "leverage-explained-both-directions",
+    "title": "Leverage Works in Both Directions",
+    "excerpt": "At 1:500, a thousand dollars controls half a million. The multiplier that makes small accounts viable is the same one that closes them, and the difference is entirely in position sizing.",
+    "category": "Education",
+    "date": "2026-08-11",
+    "author": "FinVibe Capital",
+    "cover": {
+      "src": "/images/barrs.png",
+      "alt": "Field of lime green and navy bar-chart columns",
+      "fit": "bleed"
+    },
+    "takeaways": [
+      "Leverage changes how much margin a position needs, not how much the market moves.",
+      "FinVibe offers dynamic leverage up to 1:500 across account types.",
+      "Available leverage is a ceiling, not a target: the size you choose is the real decision.",
+      "A stop loss is what converts an open-ended risk into a known one."
+    ],
+    "content": [
+      {
+        "type": "p",
+        "text": "Leverage is the most misunderstood number in a trading account, mostly because it is presented as a feature when it behaves like a setting. It does not make a market move further. It changes how much of your own money has to sit behind a position of a given size."
+      },
+      {
+        "type": "h2",
+        "text": "What the ratio actually says"
+      },
+      {
+        "type": "p",
+        "text": "Leverage lets you control a larger position with a smaller deposit. At 1:500, $1,000 controls $500,000. FinVibe Capital offers dynamic leverage up to 1:500. Read that as a statement about margin efficiency, not about opportunity: the same market move produces the same percentage change on the position either way."
+      },
+      {
+        "type": "p",
+        "text": "What changes is the relationship between that move and your account. A one percent move against a $500,000 position is $5,000. If the account behind it holds $1,000, the position was never survivable, regardless of whether the analysis was sound. Leverage did not cause the loss. It permitted a position the account could not absorb."
+      },
+      {
+        "type": "quote",
+        "text": "Leverage magnifies both profits and losses. The ceiling your broker offers is not a recommendation about the size you should trade."
+      },
+      {
+        "type": "h2",
+        "text": "Margin, and the call you do not want"
+      },
+      {
+        "type": "p",
+        "text": "The margin on a position is the portion of your balance held aside while it is open. As an open position moves against you, the equity available to support it falls. Cross a threshold and the platform begins closing positions to protect the remaining balance, at whatever price the market is offering at that moment rather than at a level you chose."
+      },
+      {
+        "type": "p",
+        "text": "This is the mechanism that turns a drawdown into a closed account, and it is entirely avoidable. It requires only that positions be sized so that a realistic adverse move is uncomfortable rather than terminal."
+      },
+      {
+        "type": "h2",
+        "text": "Sizing before entering"
+      },
+      {
+        "type": "list",
+        "items": [
+          "Decide the loss you will accept on the trade before you decide the size.",
+          "Place the stop where the idea is wrong, not where the loss is tolerable, then size the position to fit that distance.",
+          "Treat available leverage as a ceiling you rarely approach, not a default to fill.",
+          "Size in the smallest increment that still expresses the idea. Every account here trades from 0.01 lots."
+        ]
+      },
+      {
+        "type": "callout",
+        "title": "Always use a stop loss",
+        "text": "A stop converts an open-ended exposure into a number you agreed to in advance. Without one, the size of a loss is set by how long you can bear to watch, which is not a risk parameter."
+      },
+      {
+        "type": "p",
+        "text": "None of this is an argument against leverage. Without it, most retail accounts could not take a position large enough to be worth the effort. It is an argument for treating the ratio as what it is: a tool that makes small accounts viable, and that punishes the assumption that available capacity should be used."
+      },
+      {
+        "type": "p",
+        "text": "If the arithmetic above is unfamiliar, work it through on a demo account first. Virtual funds and live prices let you find out what a 1:500 position feels like when it moves against you, at a cost of nothing."
+      }
+    ]
+  },
+  {
+    "slug": "the-real-cost-of-a-trade",
+    "title": "The Real Cost of a Trade",
+    "excerpt": "Your main trading cost is not a fee on a statement. It is the gap between the buy price and the sell price, charged the instant you open a position, on every position you ever open.",
+    "category": "Education",
+    "date": "2026-08-04",
+    "author": "FinVibe Capital",
+    "cover": {
+      "src": "/images/Money.jpg",
+      "alt": "Arc of glowing green dollar coins turning through darkness",
+      "fit": "bleed"
+    },
+    "takeaways": [
+      "The spread is the difference between the buy and sell price, and is the main cost of trading.",
+      "A position starts marginally negative by exactly the spread, before the market moves at all.",
+      "FinVibe offers spreads from 0.0 pips with zero commission on Standard, Islamic and VIP accounts.",
+      "RAW passes through raw spreads with minimal commission, which suits high-frequency styles."
+    ],
+    "content": [
+      {
+        "type": "p",
+        "text": "Ask a new trader what trading costs and they will usually name a commission. Ask an experienced one and they will talk about the spread, because that is where almost all of the money goes, and because it is charged in a way that is easy to stop noticing."
+      },
+      {
+        "type": "h2",
+        "text": "Two prices, always"
+      },
+      {
+        "type": "p",
+        "text": "Every instrument quotes two prices at once: the price you can sell at and the higher price you can buy at. The spread is the gap between the buy and sell price and is your main trading cost. It is not billed. It is embedded in the quote."
+      },
+      {
+        "type": "p",
+        "text": "The practical consequence is that a position opens fractionally negative. Buy at the ask and the position is immediately valued at the bid, which is lower by the spread. Before the market has done anything at all, the trade is behind by the cost of entering it. Every trade you place has to cover that gap before it earns anything."
+      },
+      {
+        "type": "callout",
+        "title": "The cost scales with activity, not conviction",
+        "text": "A position held for three months pays the spread once. The same capital turned over thirty times pays it thirty times. Frequency, not size, is what makes execution cost the dominant line item in a trading record."
+      },
+      {
+        "type": "h2",
+        "text": "Two ways to be charged"
+      },
+      {
+        "type": "p",
+        "text": "Brokers recover execution costs in one of two shapes, and the choice between them is really a choice about your trading frequency."
+      },
+      {
+        "type": "list",
+        "items": [
+          "Spread-only: the cost sits inside the quote and there is no separate charge. FinVibe offers spreads from 0.0 pips with zero commission on Standard, Islamic and VIP accounts.",
+          "Raw spread plus commission: the underlying spread is passed through and a small explicit fee is added. This is the RAW account, with ultra-low raw spreads and minimal commission."
+        ]
+      },
+      {
+        "type": "p",
+        "text": "Neither is cheaper in the abstract. Raw pricing tends to win for traders who place many trades and need the tightest possible entry on each one, which is why it is the structure scalpers ask for. Spread-only pricing is simpler and generally suits lower-frequency trading, where a fraction of a pip on entry matters less than not having to model a second cost line."
+      },
+      {
+        "type": "h2",
+        "text": "What to check before you compare"
+      },
+      {
+        "type": "p",
+        "text": "A headline spread is a best case. Spreads move with liquidity, so the figure that matters is the one on the instrument you actually trade, at the hour you actually trade it. Comparing a major pair during a session overlap against a thin pair in a quiet hour tells you almost nothing."
+      },
+      {
+        "type": "list",
+        "items": [
+          "Look at the spread on your instruments, not the advertised minimum on the most liquid pair.",
+          "Check it during the hours you trade, including around scheduled data releases.",
+          "Add commission where it applies, then compare total cost per round trip rather than per side.",
+          "Confirm there is nothing else. FinVibe charges no hidden fees on top of the structures above."
+        ]
+      },
+      {
+        "type": "p",
+        "text": "Costs are the one variable in trading that is knowable in advance. Direction is not, timing is not, and volatility certainly is not. Getting the knowable part right is unglamorous and it is where a surprising share of long-run difference between two traders is decided."
+      }
+    ]
+  }
+]

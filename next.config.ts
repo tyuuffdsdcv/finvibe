@@ -74,6 +74,25 @@ const nextConfig: NextConfig = {
     // path under /images. Add entries here before optimising any remote image.
   },
 
+  /**
+   * `/blog` was renamed to `/articles` when the sample post store was replaced
+   * with real editorial content. Both redirects are permanent (308), so any
+   * ranking or inbound link the old paths accumulated transfers rather than
+   * dying at a 404, and the slug redirect keeps deep links to individual posts
+   * working. Article slugs were preserved across the move for exactly that
+   * reason.
+   *
+   * `/faq` is not a route this site ever served, but it is the path visitors and
+   * external links guess at, so it is pointed at the real one.
+   */
+  async redirects() {
+    return [
+      { source: "/blog", destination: "/articles", permanent: true },
+      { source: "/blog/:slug", destination: "/articles/:slug", permanent: true },
+      { source: "/faq", destination: "/faqs", permanent: true },
+    ];
+  },
+
   async headers() {
     return [
       {

@@ -32,11 +32,26 @@
     "form": {
       "heading": "Send a Message",
       "fields": {
-        "firstName": { "label": "First Name", "placeholder": "John" },
-        "lastName": { "label": "Last Name", "placeholder": "Doe" },
-        "phone": { "label": "Phone Number", "placeholder": "+1 (758) 000-0000" },
-        "email": { "label": "Email", "placeholder": "john@example.com" },
-        "message": { "label": "Message", "placeholder": "How can we help you?" }
+        "firstName": {
+          "label": "First Name",
+          "placeholder": "John"
+        },
+        "lastName": {
+          "label": "Last Name",
+          "placeholder": "Doe"
+        },
+        "phone": {
+          "label": "Phone Number",
+          "placeholder": "+1 (758) 000-0000"
+        },
+        "email": {
+          "label": "Email",
+          "placeholder": "john@example.com"
+        },
+        "message": {
+          "label": "Message",
+          "placeholder": "How can we help you?"
+        }
       },
       "submitIdle": "Send Message",
       "submitBusy": "Sending…",
@@ -47,62 +62,121 @@
       }
     }
   },
-
   "navbar": {
     "menus": [
       {
         "id": "markets",
         "label": "Markets",
         "items": [
-          { "label": "Forex",       "href": "/#markets" },
-          { "label": "Metals",      "href": "/#markets" },
-          { "label": "Commodities", "href": "/#markets" },
-          { "label": "Shares",      "href": "/#markets" },
-          { "label": "Indices",     "href": "/#markets" }
+          {
+            "label": "Forex",
+            "href": "/#markets"
+          },
+          {
+            "label": "Metals",
+            "href": "/#markets"
+          },
+          {
+            "label": "Commodities",
+            "href": "/#markets"
+          },
+          {
+            "label": "Shares",
+            "href": "/#markets"
+          },
+          {
+            "label": "Indices",
+            "href": "/#markets"
+          }
         ]
       },
       {
         "id": "platform",
         "label": "Platform",
         "items": [
-          { "label": "MetaTrader 5", "href": "/platform" },
-          { "label": "WebTrader",    "href": "/platform#core-services" }
+          {
+            "label": "MetaTrader 5",
+            "href": "/platform"
+          },
+          {
+            "label": "WebTrader",
+            "href": "/platform#core-services"
+          }
         ]
       },
       {
         "id": "accounts",
         "label": "Accounts",
         "items": [
-          { "label": "Standard", "href": "/#accounts" },
-          { "label": "VIP",      "href": "/#accounts" },
-          { "label": "Raw",      "href": "/#accounts" },
-          { "label": "Islamic",  "href": "/#accounts" }
+          {
+            "label": "Standard",
+            "href": "/#accounts"
+          },
+          {
+            "label": "VIP",
+            "href": "/#accounts"
+          },
+          {
+            "label": "Raw",
+            "href": "/#accounts"
+          },
+          {
+            "label": "Islamic",
+            "href": "/#accounts"
+          }
         ]
       },
       {
         "id": "company",
         "label": "Company",
         "items": [
-          { "label": "About Us",         "href": "/mission" },
-          { "label": "Mission & Vision", "href": "/mission" },
-          { "label": "Why FinVibe",      "href": "/#why" },
-          { "label": "Careers",          "href": null },
-          { "label": "Contact",          "href": "/contact" }
+          {
+            "label": "About Us",
+            "href": "/mission"
+          },
+          {
+            "label": "Mission & Vision",
+            "href": "/mission"
+          },
+          {
+            "label": "Why FinVibe",
+            "href": "/#why"
+          },
+          {
+            "label": "Careers",
+            "href": null
+          },
+          {
+            "label": "Contact",
+            "href": "/contact"
+          }
         ]
       },
       {
         "id": "resources",
         "label": "Resources",
         "items": [
-          { "label": "Blog",              "href": "/blog" },
-          { "label": "Trading Guides",    "href": null },
-          { "label": "FAQ",               "href": "/#faq" }
+          {
+            "label": "Articles",
+            "href": "/articles"
+          },
+          {
+            "label": "Market News",
+            "href": "/news"
+          },
+          {
+            "label": "FAQs",
+            "href": "/faqs"
+          },
+          {
+            "label": "Trading Guides",
+            "href": "/articles"
+          }
         ]
       }
     ],
     "cta": "Register Now"
   },
-
   "lockGate": {
     "brand": "✦  FinVibe  ✦",
     "headline": "UNLOCK",
@@ -117,7 +191,6 @@
       "subheadline": "Strategic Growth"
     }
   },
-
   "homeFaq": {
     "eyebrow": "Frequently Asked",
     "heading": [
@@ -136,23 +209,47 @@
     ]
   },
   "hero": {
-    "headline": ["ONLINE", "TRADING", "PLATFORM"],
+    "headline": [
+      "ONLINE",
+      "TRADING",
+      "PLATFORM"
+    ],
     "subtext": "FinVibe Capital is a multi-asset trading platform for Forex, metals, commodities, indices and shares — built for investors who value strategy, insight and disciplined execution.",
     "ctas": [
-      { "label": "Start Trading", "href": "#markets" },
-      { "label": "Explore Markets", "href": "#markets" }
+      {
+        "label": "Start Trading",
+        "href": "#markets"
+      },
+      {
+        "label": "Explore Markets",
+        "href": "#markets"
+      }
     ],
     "stats": [
-      { "label": "EUR / USD", "value": "+2.4%", "meta": "Today" },
-      { "label": "Live Traders", "value": "1,247" },
-      { "label": "XAU/USD", "value": "$2,345" }
+      {
+        "label": "EUR / USD",
+        "value": "+2.4%",
+        "meta": "Today"
+      },
+      {
+        "label": "Live Traders",
+        "value": "1,247"
+      },
+      {
+        "label": "XAU/USD",
+        "value": "$2,345"
+      }
     ],
     "scrollHint": "Trade smarter. Grow confidently.",
     "scrollLabel": "Scroll"
   },
-
   "about": {
-    "heading": ["Your", "Money,", "Our", "Platform!"],
+    "heading": [
+      "Your",
+      "Money,",
+      "Our",
+      "Platform!"
+    ],
     "subtext": "Online trading should be fast, transparent and fair. Every account runs on the same execution, the same pricing and the same conditions, whatever your balance.",
     "cta": "Discover Our Markets",
     "badge": "Premium Growth Ecosystem",
@@ -189,9 +286,11 @@
       }
     ]
   },
-
   "markets": {
-    "heading": ["TAKE YOUR PORTFOLIO", "TO THE NEXT LEVEL!!"],
+    "heading": [
+      "TAKE YOUR PORTFOLIO",
+      "TO THE NEXT LEVEL!!"
+    ],
     "subtext": "Trade over 1,000 instruments from a single account: Forex currency pairs, spot metals such as gold and silver, energy and agricultural commodities, global indices, and shares in the world's largest listed companies.",
     "tradeNow": "Trade Now",
     "items": [
@@ -232,12 +331,23 @@
       }
     ]
   },
-
   "pricing": {
     "eyebrow": "Account Types",
     "heading": {
-      "line1": ["Choose", "Your", "Account", "Type"],
-      "line2": ["the", "Power", "is", "in", "Your", "Hands!"]
+      "line1": [
+        "Choose",
+        "Your",
+        "Account",
+        "Type"
+      ],
+      "line2": [
+        "the",
+        "Power",
+        "is",
+        "in",
+        "Your",
+        "Hands!"
+      ]
     },
     "subtext": "From beginners to seasoned traders, we've got you covered with account options that offer exciting opportunities for financial growth.",
     "mostPopular": "Most Popular",
@@ -293,29 +403,66 @@
       }
     ]
   },
-
   "keySection": {
-    "taglines": ["EXPERIENCE", "MAGICAL", "TRADING", "WITH MT5"],
+    "taglines": [
+      "EXPERIENCE",
+      "MAGICAL",
+      "TRADING",
+      "WITH MT5"
+    ],
     "body": "Trade on desktop and mobile with 80+ indicators and real-time analytics. Access transparent market depth, multiple markets from one platform, and execute instantly with one-click orders. You also get customizable charts to match your personal trading style every day.",
     "downloads": [
-      { "label": "Mac OS" },
-      { "label": "Android" },
-      { "label": "Windows" }
+      {
+        "label": "Mac OS"
+      },
+      {
+        "label": "Android"
+      },
+      {
+        "label": "Windows"
+      }
     ],
     "quote": "The key that unlocks strategic financial growth.",
-    "brandLabel": ["Fin", "Vibe", "2024"]
+    "brandLabel": [
+      "Fin",
+      "Vibe",
+      "2024"
+    ]
   },
-
   "circuitSection": {
-    "heading": ["Unlock", "Deepest", "Liquidity", "for", "Powerful", "Growth"],
-    "stats": [
-      { "value": "1000+", "label": "Products" },
-      { "value": "0", "label": "Spreads As Low As" },
-      { "value": "1:500", "label": "Leverage Up To" }
+    "heading": [
+      "Unlock",
+      "Deepest",
+      "Liquidity",
+      "for",
+      "Powerful",
+      "Growth"
     ],
-    "traceLabels": ["FOREX", "SHARES", "METALS", "COMMODITIES", "INDICES", "AI INSIGHTS", "EXECUTION", "MOBILE APP"]
+    "stats": [
+      {
+        "value": "1000+",
+        "label": "Products"
+      },
+      {
+        "value": "0",
+        "label": "Spreads As Low As"
+      },
+      {
+        "value": "1:500",
+        "label": "Leverage Up To"
+      }
+    ],
+    "traceLabels": [
+      "FOREX",
+      "SHARES",
+      "METALS",
+      "COMMODITIES",
+      "INDICES",
+      "AI INSIGHTS",
+      "EXECUTION",
+      "MOBILE APP"
+    ]
   },
-
   "whyFinVibe": {
     "eyebrow": "Get Started",
     "heading": {
@@ -345,26 +492,42 @@
       }
     ]
   },
-
   "partners": {
     "eyebrow": "Ecosystem",
     "heading": "Our Trusted Partners",
     "subtext": "Our expanding network of partners reflects the trust, innovation, and value we deliver every single day."
   },
-
   "cta": {
     "tag": "Your Move",
     "heading": {
-      "lines": [["YOUR"], ["MONEY,"], ["OUR", "MISSION"]],
+      "lines": [
+        [
+          "YOUR"
+        ],
+        [
+          "MONEY,"
+        ],
+        [
+          "OUR",
+          "MISSION"
+        ]
+      ],
       "accent": "MISSION"
     },
     "subtext": "Trade with ultra-low commissions, fast execution and transparent pricing on a platform built for serious investors. Open your account and start trading today.",
     "buttons": [
-      { "label": "Start Trading Now", "href": "https://my.finvibescapital.com/register", "primary": true },
-      { "label": "Explore Markets", "href": "/platform", "primary": false }
+      {
+        "label": "Start Trading Now",
+        "href": "https://my.finvibescapital.com/register",
+        "primary": true
+      },
+      {
+        "label": "Explore Markets",
+        "href": "/platform",
+        "primary": false
+      }
     ]
   },
-
   "reutersNews": {
     "eyebrow": "Market Intelligence",
     "heading": "Reuters News",
@@ -375,7 +538,6 @@
     "readMore": "Read more",
     "errorMsg": "Unable to load news at this time. Please try again later."
   },
-
   "riskDisclaimer": {
     "title": "Risk Disclosure & Disclaimer",
     "paragraphs": [
@@ -397,7 +559,6 @@
       "North Korea (DPRK)"
     ]
   },
-
   "footer": {
     "brandTagline": "Not just a brokerage. A premium growth ecosystem built for modern investors.",
     "navCols": [
@@ -405,62 +566,144 @@
         "id": "markets",
         "title": "Markets",
         "links": [
-          { "label": "Forex",       "href": "/#markets" },
-          { "label": "Metals",      "href": "/#markets" },
-          { "label": "Commodities", "href": "/#markets" },
-          { "label": "Shares",      "href": "/#markets" },
-          { "label": "Indices",     "href": "/#markets" }
+          {
+            "label": "Forex",
+            "href": "/#markets"
+          },
+          {
+            "label": "Metals",
+            "href": "/#markets"
+          },
+          {
+            "label": "Commodities",
+            "href": "/#markets"
+          },
+          {
+            "label": "Shares",
+            "href": "/#markets"
+          },
+          {
+            "label": "Indices",
+            "href": "/#markets"
+          }
         ]
       },
       {
         "id": "platforms",
         "title": "Platforms",
         "links": [
-          { "label": "MetaTrader 5", "href": "/platform" },
-          { "label": "WebTrader",    "href": "/platform#core-services" },
-          { "label": "Download",     "href": "/platform#get-started" }
+          {
+            "label": "MetaTrader 5",
+            "href": "/platform"
+          },
+          {
+            "label": "WebTrader",
+            "href": "/platform#core-services"
+          },
+          {
+            "label": "Download",
+            "href": "/platform#get-started"
+          }
         ]
       },
       {
         "id": "accounts",
         "title": "Accounts",
         "links": [
-          { "label": "Standard", "href": "/#accounts" },
-          { "label": "VIP",      "href": "/#accounts" },
-          { "label": "Raw",      "href": "/#accounts" },
-          { "label": "Islamic",  "href": "/#accounts" },
-          { "label": "Compare",  "href": "/#accounts" }
+          {
+            "label": "Standard",
+            "href": "/#accounts"
+          },
+          {
+            "label": "VIP",
+            "href": "/#accounts"
+          },
+          {
+            "label": "Raw",
+            "href": "/#accounts"
+          },
+          {
+            "label": "Islamic",
+            "href": "/#accounts"
+          },
+          {
+            "label": "Compare",
+            "href": "/#accounts"
+          }
         ]
       },
       {
         "id": "company",
         "title": "Company",
         "links": [
-          { "label": "About Us",         "href": "/mission" },
-          { "label": "Mission & Vision", "href": "/mission" },
-          { "label": "Why FinVibe",      "href": "/#why" },
-          { "label": "Careers",          "href": null },
-          { "label": "Contact",          "href": "/contact" }
+          {
+            "label": "About Us",
+            "href": "/mission"
+          },
+          {
+            "label": "Mission & Vision",
+            "href": "/mission"
+          },
+          {
+            "label": "Why FinVibe",
+            "href": "/#why"
+          },
+          {
+            "label": "Careers",
+            "href": null
+          },
+          {
+            "label": "Contact",
+            "href": "/contact"
+          }
         ]
       },
       {
         "id": "resources",
         "title": "Resources",
         "links": [
-          { "label": "Blog",               "href": "/blog" },
-          { "label": "Trading Guides",     "href": null },
-          { "label": "FAQ",                "href": "/#faq" }
+          {
+            "label": "Articles",
+            "href": "/articles"
+          },
+          {
+            "label": "Market News",
+            "href": "/news"
+          },
+          {
+            "label": "FAQs",
+            "href": "/faqs"
+          },
+          {
+            "label": "Trading Guides",
+            "href": "/articles"
+          }
         ]
       },
       {
         "id": "legal",
         "title": "Legal",
         "links": [
-          { "label": "Terms & Conditions", "href": null },
-          { "label": "Privacy Policy",     "href": null },
-          { "label": "Risk Disclosure",    "href": null },
-          { "label": "Cookie Policy",      "href": null },
-          { "label": "Regulation",         "href": null }
+          {
+            "label": "Terms & Conditions",
+            "href": null
+          },
+          {
+            "label": "Privacy Policy",
+            "href": null
+          },
+          {
+            "label": "Risk Disclosure",
+            "href": null
+          },
+          {
+            "label": "Cookie Policy",
+            "href": null
+          },
+          {
+            "label": "Regulation",
+            "href": null
+          }
         ]
       }
     ],
@@ -493,38 +736,89 @@
     "riskWarning": "Risk Warning: CFDs are complex instruments and come with a high risk of losing money rapidly due to leverage. A high percentage of retail investor accounts lose money when trading CFDs. You should consider whether you understand how CFDs work and whether you can afford to take the high risk of losing your money.",
     "copyright": "© 2026 FinVibe. All rights reserved. Regulated Financial Services."
   },
-
   "mission": {
     "meta": {
       "title": "Mission & Values - FinVibe Capital",
       "description": "Our mission is to empower traders with the tools, speed, and confidence they need to succeed in fast-moving financial markets."
     },
     "hero": {
-      "heading": ["FinVibe", "Capital", "Worldwide"],
+      "heading": [
+        "FinVibe",
+        "Capital",
+        "Worldwide"
+      ],
       "missionText": "FinVibe Capital exists to give traders the tools, speed and confidence to compete in fast-moving markets. Operated by Fin Vibes Capital Limited from Rodney Bay, Gros Islet, Saint Lucia, we provide a multi-asset trading environment covering Forex, metals, commodities, indices and shares on the MetaTrader 5 platform. Through advanced technology, fast execution and transparent conditions, we let traders concentrate on decisions rather than infrastructure."
     },
     "built": {
       "eyebrow": "Built for Traders",
-      "heading": ["DESIGNED", "FOR", "GROWTH"],
+      "heading": [
+        "DESIGNED",
+        "FOR",
+        "GROWTH"
+      ],
       "intro": "FinVibe Capital is built on the belief that trading should be accessible, fair and efficient for everyone, from first-time traders to experienced professionals. Every account receives the same execution quality, the same pricing and the same market access, regardless of balance.",
       "improvementsLabel": "We continuously improve our platform by:",
       "improvements": [
-        { "num": "01", "text": "Enhancing execution speed and stability", "fill": 88 },
-        { "num": "02", "text": "Expanding market access across global instruments", "fill": 76 },
-        { "num": "03", "text": "Providing trader-focused features and tools", "fill": 92 },
-        { "num": "04", "text": "Delivering responsive and reliable support", "fill": 82 }
+        {
+          "num": "01",
+          "text": "Enhancing execution speed and stability",
+          "fill": 88
+        },
+        {
+          "num": "02",
+          "text": "Expanding market access across global instruments",
+          "fill": 76
+        },
+        {
+          "num": "03",
+          "text": "Providing trader-focused features and tools",
+          "fill": 92
+        },
+        {
+          "num": "04",
+          "text": "Delivering responsive and reliable support",
+          "fill": 82
+        }
       ]
     },
     "values": {
       "eyebrow": "What Drives Us",
-      "heading": ["OUR", "CORE", "VALUES"],
+      "heading": [
+        "OUR",
+        "CORE",
+        "VALUES"
+      ],
       "items": [
-        { "num": "01", "title": "Transparency", "body": "No hidden fees and no confusing conditions. Spreads, commissions and overnight financing are disclosed up front, so you can calculate the true cost of a position before you open it." },
-        { "num": "02", "title": "Integrity", "body": "We hold client funds and client interests seriously, communicate openly about market conditions, and set out the risks of leveraged trading plainly rather than burying them in footnotes." },
-        { "num": "03", "title": "Innovation", "body": "Markets evolve and so does our infrastructure. We invest continuously in execution speed, platform stability and the analytical tools traders rely on to find and manage an edge." },
-        { "num": "04", "title": "Client Focus", "body": "Our traders come first, always. From seamless performance to dedicated support, every decision we make improves your experience." },
-        { "num": "05", "title": "Reliability", "body": "In trading, every second matters. Our infrastructure is built for speed, stability, and consistent execution even during high market volatility." },
-        { "num": "06", "title": "Global Opportunity", "body": "We open the doors to global financial markets. Trade Forex, commodities, indices, metals, and more from one powerful platform." }
+        {
+          "num": "01",
+          "title": "Transparency",
+          "body": "No hidden fees and no confusing conditions. Spreads, commissions and overnight financing are disclosed up front, so you can calculate the true cost of a position before you open it."
+        },
+        {
+          "num": "02",
+          "title": "Integrity",
+          "body": "We hold client funds and client interests seriously, communicate openly about market conditions, and set out the risks of leveraged trading plainly rather than burying them in footnotes."
+        },
+        {
+          "num": "03",
+          "title": "Innovation",
+          "body": "Markets evolve and so does our infrastructure. We invest continuously in execution speed, platform stability and the analytical tools traders rely on to find and manage an edge."
+        },
+        {
+          "num": "04",
+          "title": "Client Focus",
+          "body": "Our traders come first, always. From seamless performance to dedicated support, every decision we make improves your experience."
+        },
+        {
+          "num": "05",
+          "title": "Reliability",
+          "body": "In trading, every second matters. Our infrastructure is built for speed, stability, and consistent execution even during high market volatility."
+        },
+        {
+          "num": "06",
+          "title": "Global Opportunity",
+          "body": "We open the doors to global financial markets. Trade Forex, commodities, indices, metals, and more from one powerful platform."
+        }
       ]
     },
     "faq": {
@@ -541,14 +835,17 @@
       ]
     }
   },
-
   "platform": {
     "meta": {
       "title": "MetaTrader 5 Trading Platform - FinVibe Capital",
       "description": "Experience the next generation of trading with MetaTrader 5. Multi-asset platform, advanced charting, and algorithmic trading all in one powerful terminal."
     },
     "hero": {
-      "headline": ["METATRADER", "5 TRADING", "PLATFORM"],
+      "headline": [
+        "METATRADER",
+        "5 TRADING",
+        "PLATFORM"
+      ],
       "subtext": "The MT5 trading platform brings multi-asset markets, advanced charting and algorithmic trading together in one terminal — on desktop, web and mobile.",
       "cta1": "Explore MT5",
       "cta2": "Core Features"
@@ -556,23 +853,48 @@
     "whatIsMT5": {
       "eyebrow": "The Platform",
       "headingLines": [
-        { "line": "WHAT IS", "accent": false },
-        { "line": "METATRADER", "accent": false },
-        { "line": "5?", "accent": true }
+        {
+          "line": "WHAT IS",
+          "accent": false
+        },
+        {
+          "line": "METATRADER",
+          "accent": false
+        },
+        {
+          "line": "5?",
+          "accent": true
+        }
       ],
       "desc1": "MetaTrader 5 (MT5) is a multi-asset trading platform developed by MetaQuotes Software. It is the upgraded successor to MT4, built for trading Forex, stocks, indices, commodities and cryptocurrencies from a single interface, with 21 timeframes, 80+ built-in indicators and native support for algorithmic strategies.",
       "desc2": "Whether you are starting out or trading professionally, the MT5 trading platform provides the tools for technical analysis, automated execution and portfolio management. FinVibe Capital offers MetaTrader 5 for PC and Mac, on iOS and Android, and through the browser-based Web Terminal, so your account, charts and open positions stay synchronised across devices.",
       "desc3": "MT4 vs MT5 — which is better? MT4 was designed primarily for Forex, while MT5 is a multi-asset platform. MT5 adds 21 timeframes against MT4's 9, an integrated economic calendar, Depth of Market, a faster multi-threaded strategy tester and both hedging and netting account modes. Traders who only trade currency pairs and rely on legacy MQL4 robots may still prefer MT4; for everyone trading multiple asset classes, MT5 is the more capable choice and the platform we support.",
       "assets": [
-        { "icon": "💱", "label": "Forex (Currencies)" },
-        { "icon": "🥇", "label": "Commodities" },
-        { "icon": "📈", "label": "Stocks & Indices" },
-        { "icon": "₿", "label": "Cryptocurrencies" }
+        {
+          "icon": "💱",
+          "label": "Forex (Currencies)"
+        },
+        {
+          "icon": "🥇",
+          "label": "Commodities"
+        },
+        {
+          "icon": "📈",
+          "label": "Stocks & Indices"
+        },
+        {
+          "icon": "₿",
+          "label": "Cryptocurrencies"
+        }
       ]
     },
     "coreServices": {
       "eyebrow": "The Platform",
-      "heading": ["CORE", "SERVICES", "IN MT5"],
+      "heading": [
+        "CORE",
+        "SERVICES",
+        "IN MT5"
+      ],
       "subtext": "Discover the powerful features that make MT5 the preferred choice for professional traders worldwide.",
       "services": [
         {
@@ -580,56 +902,103 @@
           "title": "Trading Execution",
           "subtitle": "Order Management",
           "desc": "Fast, transparent order execution with market, limit and stop orders, one-click trading and Depth of Market so you can see available liquidity before you commit to a price.",
-          "features": ["Market, Limit & Stop Orders", "One-Click Trading", "Depth of Market (DOM)"]
+          "features": [
+            "Market, Limit & Stop Orders",
+            "One-Click Trading",
+            "Depth of Market (DOM)"
+          ]
         },
         {
           "num": "02",
           "title": "Advanced Charting",
           "subtitle": "Technical Analysis",
           "desc": "Professional charting with 21 timeframes and more than 80 built-in indicators, plus custom indicators written in MQL5 — a significant step up from the 9 timeframes available in MT4.",
-          "features": ["21 Timeframes (vs 9 in MT4)", "80+ Built-in Indicators", "Custom Indicator Support"]
+          "features": [
+            "21 Timeframes (vs 9 in MT4)",
+            "80+ Built-in Indicators",
+            "Custom Indicator Support"
+          ]
         },
         {
           "num": "03",
           "title": "Automated Trading",
           "subtitle": "Algorithmic Tools",
           "desc": "Build, backtest and run Expert Advisors in MQL5. The multi-threaded strategy tester lets you validate a system against years of historical data before risking live capital.",
-          "features": ["Expert Advisors (EAs)", "Strategy Backtesting", "Algorithmic Trading"]
+          "features": [
+            "Expert Advisors (EAs)",
+            "Strategy Backtesting",
+            "Algorithmic Trading"
+          ]
         },
         {
           "num": "04",
           "title": "Copy Trading",
           "subtitle": "Signal Services",
           "desc": "Subscribe to signal providers through the MQL5 community and mirror their positions automatically, with full control to unsubscribe or close trades yourself at any time.",
-          "features": ["Copy Professional Traders", "Signal Subscriptions", "Beginner-Friendly"]
+          "features": [
+            "Copy Professional Traders",
+            "Signal Subscriptions",
+            "Beginner-Friendly"
+          ]
         },
         {
           "num": "05",
           "title": "Market News & Calendar",
           "subtitle": "Fundamental Data",
           "desc": "An economic calendar and real-time news feed are built into the terminal, so you can align entries with scheduled releases without leaving the trading platform.",
-          "features": ["Economic Calendar", "Real-Time News Feed", "Fundamental Analysis"]
+          "features": [
+            "Economic Calendar",
+            "Real-Time News Feed",
+            "Fundamental Analysis"
+          ]
         },
         {
           "num": "06",
           "title": "Multi-Device Access",
           "subtitle": "Cross-Platform",
           "desc": "Download MetaTrader 5 for PC and Mac, install the iOS or Android app, or trade in the browser through the Web Terminal — one account, synchronised across every device.",
-          "features": ["Windows & Mac Desktop", "iOS & Android Apps", "Web Terminal"]
+          "features": [
+            "Windows & Mac Desktop",
+            "iOS & Android Apps",
+            "Web Terminal"
+          ]
         }
       ]
     },
     "mt5Ecosystem": {
       "eyebrow": "MT5 Marketplace",
-      "heading": ["ECOSYSTEM", "PRODUCTS"],
+      "heading": [
+        "ECOSYSTEM",
+        "PRODUCTS"
+      ],
       "subtext": "Explore the marketplace of tools, indicators, and automation solutions within the MT5 platform.",
       "productCountTag": "4 Product Categories",
       "availableLabel": "Available in MQL5",
       "products": [
-        { "num": "01", "title": "Expert Advisors (EAs)", "desc": "Fully automated trading robots that execute trades 24/7 based on pre-programmed strategies. Available in the MQL5 marketplace.", "tag": "Automation" },
-        { "num": "02", "title": "Technical Indicators", "desc": "RSI, MACD, Moving Averages, and thousands of custom indicators for precise market analysis and signal generation.", "tag": "Analysis" },
-        { "num": "03", "title": "Trading Signals", "desc": "Paid and free signal providers. Copy trades automatically from successful traders directly to your account.", "tag": "Copy Trading" },
-        { "num": "04", "title": "Scripts & Tools", "desc": "Utility scripts for instant trade management: close all trades, set SL/TP, manage risk with one click.", "tag": "Utilities" }
+        {
+          "num": "01",
+          "title": "Expert Advisors (EAs)",
+          "desc": "Fully automated trading robots that execute trades 24/7 based on pre-programmed strategies. Available in the MQL5 marketplace.",
+          "tag": "Automation"
+        },
+        {
+          "num": "02",
+          "title": "Technical Indicators",
+          "desc": "RSI, MACD, Moving Averages, and thousands of custom indicators for precise market analysis and signal generation.",
+          "tag": "Analysis"
+        },
+        {
+          "num": "03",
+          "title": "Trading Signals",
+          "desc": "Paid and free signal providers. Copy trades automatically from successful traders directly to your account.",
+          "tag": "Copy Trading"
+        },
+        {
+          "num": "04",
+          "title": "Scripts & Tools",
+          "desc": "Utility scripts for instant trade management: close all trades, set SL/TP, manage risk with one click.",
+          "tag": "Utilities"
+        }
       ],
       "cta": {
         "eyebrow": "Explore Everything",
@@ -639,35 +1008,93 @@
     },
     "whyMT5": {
       "eyebrow": "Key Advantages",
-      "heading": ["WHY TRADERS", "CHOOSE MT5"],
+      "heading": [
+        "WHY TRADERS",
+        "CHOOSE MT5"
+      ],
       "subtext": "Key advantages that set MetaTrader 5 apart from other trading platforms.",
       "advantages": [
-        { "num": "01", "title": "Faster Execution", "desc": "64-bit multi-threaded architecture processes orders and calculations faster than MT4's 32-bit single-threaded design" },
-        { "num": "02", "title": "Multi-Asset Support", "desc": "Trade Forex, stocks, indices, commodities and futures from one terminal, rather than the Forex-focused scope of MT4" },
-        { "num": "03", "title": "Built-in Economic Calendar", "desc": "A macro calendar ships inside the terminal, so scheduled releases sit alongside your charts instead of in a separate tab" },
-        { "num": "04", "title": "Advanced Backtesting", "desc": "The multi-threaded strategy tester supports real-tick modelling and multi-currency testing for far more realistic results" },
-        { "num": "05", "title": "Flexible Position Management", "desc": "Choose hedging or netting account modes, so the platform matches your strategy and local regulatory requirements" },
-        { "num": "06", "title": "Depth of Market (DoM)", "desc": "See live bid and ask liquidity at each price level before committing, for more informed entries and exits" }
+        {
+          "num": "01",
+          "title": "Faster Execution",
+          "desc": "64-bit multi-threaded architecture processes orders and calculations faster than MT4's 32-bit single-threaded design"
+        },
+        {
+          "num": "02",
+          "title": "Multi-Asset Support",
+          "desc": "Trade Forex, stocks, indices, commodities and futures from one terminal, rather than the Forex-focused scope of MT4"
+        },
+        {
+          "num": "03",
+          "title": "Built-in Economic Calendar",
+          "desc": "A macro calendar ships inside the terminal, so scheduled releases sit alongside your charts instead of in a separate tab"
+        },
+        {
+          "num": "04",
+          "title": "Advanced Backtesting",
+          "desc": "The multi-threaded strategy tester supports real-tick modelling and multi-currency testing for far more realistic results"
+        },
+        {
+          "num": "05",
+          "title": "Flexible Position Management",
+          "desc": "Choose hedging or netting account modes, so the platform matches your strategy and local regulatory requirements"
+        },
+        {
+          "num": "06",
+          "title": "Depth of Market (DoM)",
+          "desc": "See live bid and ask liquidity at each price level before committing, for more informed entries and exits"
+        }
       ]
     },
     "getStarted": {
       "eyebrow": "Quick Start",
-      "heading": ["START TRADING", "IN 3 STEPS"],
+      "heading": [
+        "START TRADING",
+        "IN 3 STEPS"
+      ],
       "steps": [
-        { "title": "Register", "desc": "Open your FinVibe Capital account, then download MT5 for Windows or Mac, install the iPhone or Android app, or open the Web Terminal." },
-        { "title": "Fund", "desc": "Deposit through multiple secure payment methods and choose the account type that matches your strategy and starting capital." },
-        { "title": "Trade", "desc": "Log in with your credentials, analyse the charts, place your first order, or subscribe to a signal provider and copy professional traders." }
+        {
+          "title": "Register",
+          "desc": "Open your FinVibe Capital account, then download MT5 for Windows or Mac, install the iPhone or Android app, or open the Web Terminal."
+        },
+        {
+          "title": "Fund",
+          "desc": "Deposit through multiple secure payment methods and choose the account type that matches your strategy and starting capital."
+        },
+        {
+          "title": "Trade",
+          "desc": "Log in with your credentials, analyse the charts, place your first order, or subscribe to a signal provider and copy professional traders."
+        }
       ]
     },
     "realityCheck": {
       "eyebrow": "Before You Trade",
-      "heading": ["KNOW THE", "REALITY"],
+      "heading": [
+        "KNOW THE",
+        "REALITY"
+      ],
       "subtext": "Four truths every aspiring trader must accept before putting real capital on the line.",
       "items": [
-        { "num": "01", "title": "Reality Check", "desc": "MT5 is a professional toolset, not a profit engine — the platform executes your decisions, it does not make them" },
-        { "num": "02", "title": "Strategy Required", "desc": "You need a tested edge with defined entries, exits and position sizing. Backtest it in the strategy tester before trading live" },
-        { "num": "03", "title": "Risk Management", "desc": "Leverage magnifies losses as much as gains. Use stops, size positions deliberately and never risk capital you cannot afford to lose" },
-        { "num": "04", "title": "Experience Matters", "desc": "Skill compounds with screen time. Start on a demo account, keep a trading journal, and scale exposure only as results justify it" }
+        {
+          "num": "01",
+          "title": "Reality Check",
+          "desc": "MT5 is a professional toolset, not a profit engine — the platform executes your decisions, it does not make them"
+        },
+        {
+          "num": "02",
+          "title": "Strategy Required",
+          "desc": "You need a tested edge with defined entries, exits and position sizing. Backtest it in the strategy tester before trading live"
+        },
+        {
+          "num": "03",
+          "title": "Risk Management",
+          "desc": "Leverage magnifies losses as much as gains. Use stops, size positions deliberately and never risk capital you cannot afford to lose"
+        },
+        {
+          "num": "04",
+          "title": "Experience Matters",
+          "desc": "Skill compounds with screen time. Start on a demo account, keep a trading journal, and scale exposure only as results justify it"
+        }
       ],
       "disclaimerBold": "Trading involves substantial risk.",
       "disclaimerRest": "Always educate yourself before investing real capital."
@@ -694,34 +1121,36 @@
       ]
     }
   },
-
-  "blog": {
-    "meta": {
-      "title": "FinVibe Insights | Market & Trading Insights",
-      "description": "Market insights, trading education and MetaTrader 5 guidance from FinVibe Capital, covering forex, metals, commodities and company updates."
-    },
-    "hero": {
-      "eyebrow": "The FinVibe Journal",
-      "heading": "FinVibe Insights",
-      "subtext": "Market insights, trading education and platform guidance from FinVibe Capital — covering forex, metals and commodities, how to get more from MetaTrader 5, and updates from the company.",
-      "note": "Every article is written for traders who want the mechanics explained plainly. Nothing here is investment advice."
-    },
-    "latest": {
-      "eyebrow": "The Archive",
-      "heading": "Latest Insights"
-    }
-  },
-
   "stats": {
     "eyebrow": "By The Numbers",
     "items": [
-      { "value": 50000, "suffix": "+", "label": "Active Traders", "sub": "Worldwide" },
-      { "value": 300, "suffix": "+", "label": "Instruments", "sub": "Across 5 Classes" },
-      { "value": 2, "suffix": "B+", "label": "Monthly Volume", "sub": "USD Traded", "prefix": "$" },
-      { "value": 1, "suffix": "ms", "label": "Execution Speed", "sub": "Ultra-Fast Fills" }
+      {
+        "value": 50000,
+        "suffix": "+",
+        "label": "Active Traders",
+        "sub": "Worldwide"
+      },
+      {
+        "value": 300,
+        "suffix": "+",
+        "label": "Instruments",
+        "sub": "Across 5 Classes"
+      },
+      {
+        "value": 2,
+        "suffix": "B+",
+        "label": "Monthly Volume",
+        "sub": "USD Traded",
+        "prefix": "$"
+      },
+      {
+        "value": 1,
+        "suffix": "ms",
+        "label": "Execution Speed",
+        "sub": "Ultra-Fast Fills"
+      }
     ]
   },
-
   "liveRates": {
     "eyebrow": "Real-Time Data",
     "heading": "Live Market Rates",
@@ -732,54 +1161,254 @@
       {
         "title": "Forex",
         "symbols": [
-          { "s": "FX:EURUSD", "d": "EUR / USD" },
-          { "s": "FX:GBPUSD", "d": "GBP / USD" },
-          { "s": "FX:USDJPY", "d": "USD / JPY" },
-          { "s": "FX:USDCHF", "d": "USD / CHF" },
-          { "s": "FX:AUDUSD", "d": "AUD / USD" },
-          { "s": "FX:USDCAD", "d": "USD / CAD" }
+          {
+            "s": "FX:EURUSD",
+            "d": "EUR / USD"
+          },
+          {
+            "s": "FX:GBPUSD",
+            "d": "GBP / USD"
+          },
+          {
+            "s": "FX:USDJPY",
+            "d": "USD / JPY"
+          },
+          {
+            "s": "FX:USDCHF",
+            "d": "USD / CHF"
+          },
+          {
+            "s": "FX:AUDUSD",
+            "d": "AUD / USD"
+          },
+          {
+            "s": "FX:USDCAD",
+            "d": "USD / CAD"
+          }
         ]
       },
       {
         "title": "Indices",
         "symbols": [
-          { "s": "FOREXCOM:SPXUSD", "d": "S&P 500" },
-          { "s": "FOREXCOM:NSXUSD", "d": "Nasdaq 100" },
-          { "s": "FOREXCOM:DJI", "d": "Dow Jones" },
-          { "s": "INDEX:DEU40", "d": "DAX Index" },
-          { "s": "INDEX:NKY", "d": "Nikkei 225" },
-          { "s": "INDEX:UKX", "d": "FTSE 100" }
+          {
+            "s": "FOREXCOM:SPXUSD",
+            "d": "S&P 500"
+          },
+          {
+            "s": "FOREXCOM:NSXUSD",
+            "d": "Nasdaq 100"
+          },
+          {
+            "s": "FOREXCOM:DJI",
+            "d": "Dow Jones"
+          },
+          {
+            "s": "INDEX:DEU40",
+            "d": "DAX Index"
+          },
+          {
+            "s": "INDEX:NKY",
+            "d": "Nikkei 225"
+          },
+          {
+            "s": "INDEX:UKX",
+            "d": "FTSE 100"
+          }
         ]
       },
       {
         "title": "Commodities",
         "symbols": [
-          { "s": "COMEX:GC1!", "d": "Gold" },
-          { "s": "COMEX:SI1!", "d": "Silver" },
-          { "s": "NYMEX:CL1!", "d": "Crude Oil WTI" },
-          { "s": "NYMEX:NG1!", "d": "Natural Gas" }
+          {
+            "s": "COMEX:GC1!",
+            "d": "Gold"
+          },
+          {
+            "s": "COMEX:SI1!",
+            "d": "Silver"
+          },
+          {
+            "s": "NYMEX:CL1!",
+            "d": "Crude Oil WTI"
+          },
+          {
+            "s": "NYMEX:NG1!",
+            "d": "Natural Gas"
+          }
         ]
       },
       {
         "title": "Crypto",
         "symbols": [
-          { "s": "BINANCE:BTCUSDT", "d": "Bitcoin" },
-          { "s": "BINANCE:ETHUSDT", "d": "Ethereum" },
-          { "s": "BINANCE:SOLUSDT", "d": "Solana" },
-          { "s": "BINANCE:BNBUSDT", "d": "BNB" }
+          {
+            "s": "BINANCE:BTCUSDT",
+            "d": "Bitcoin"
+          },
+          {
+            "s": "BINANCE:ETHUSDT",
+            "d": "Ethereum"
+          },
+          {
+            "s": "BINANCE:SOLUSDT",
+            "d": "Solana"
+          },
+          {
+            "s": "BINANCE:BNBUSDT",
+            "d": "BNB"
+          }
         ]
       }
     ]
   },
-
   "suggestion": {
     "scrollHint": "Scroll to Unlock",
     "headline": "Strategic Growth Unlocked",
     "subtext": "Not just a brokerage. A premium growth ecosystem built for modern investors who value strategy, insights, and results.",
     "features": [
-      { "title": "AI-Powered Signals", "desc": "Real-time intelligence that reads the market before it moves." },
-      { "title": "Live Market Data", "desc": "Tick-by-tick precision on every instrument, globally." },
-      { "title": "Elite Analytics", "desc": "Institutional-grade dashboards built for decisive action." }
+      {
+        "title": "AI-Powered Signals",
+        "desc": "Real-time intelligence that reads the market before it moves."
+      },
+      {
+        "title": "Live Market Data",
+        "desc": "Tick-by-tick precision on every instrument, globally."
+      },
+      {
+        "title": "Elite Analytics",
+        "desc": "Institutional-grade dashboards built for decisive action."
+      }
     ]
+  },
+  "faqs": {
+    "meta": {
+      "title": "Trading FAQs | Accounts, Spreads, MT5 & Deposits | FinVibe Capital",
+      "description": "Answers to the most asked online trading questions — account types, minimum deposit, leverage, spreads, MT5 download, Islamic accounts, deposits and withdrawals."
+    },
+    "hero": {
+      "eyebrow": "Answers, not brochures",
+      "heading": [
+        "FREQUENTLY",
+        "ASKED",
+        "QUESTIONS"
+      ],
+      "h1": "Frequently Asked Questions About Online Trading",
+      "subtext": "Everything traders ask us most, answered plainly and in one place: how accounts work, what trading actually costs, which markets you can reach, and how to get MetaTrader 5 running on your device.",
+      "note": "Fifteen questions. No sales copy. If your question is not here, our team will answer it directly.",
+      "searchCta": "Search the answers"
+    },
+    "search": {
+      "label": "Search the FAQs",
+      "placeholder": "Try “minimum deposit”, “leverage” or “Islamic”…",
+      "clear": "Clear search",
+      "resultsHeading": "Search results",
+      "emptyHeading": "No answer for that yet",
+      "emptyBody": "Nothing in the FAQ matches those words. Our team answers questions directly, usually the same day."
+    },
+    "rail": {
+      "heading": "Topics",
+      "allTopics": "All topics"
+    },
+    "cta": {
+      "eyebrow": "Still deciding?",
+      "heading": "A question we have not answered yet?",
+      "subtext": "Ask our team directly. If it is something other traders are asking too, it ends up on this page.",
+      "primary": "Contact the team",
+      "secondary": "Open an account"
+    },
+    "riskWarning": "Risk Warning: CFDs are complex instruments and come with a high risk of losing money rapidly due to leverage. A high percentage of retail investor accounts lose money when trading CFDs. Nothing on this page is investment advice."
+  },
+  "news": {
+    "meta": {
+      "title": "Market News | Live Forex, Commodities & Economy Headlines | FinVibe Capital",
+      "description": "Live financial market news for traders: forex, commodities, equities and economic releases, aggregated from Investing.com, CNBC, BBC News and The Guardian."
+    },
+    "hero": {
+      "eyebrow": "The wire",
+      "heading": [
+        "MARKET",
+        "NEWS"
+      ],
+      "h1": "Live Market News for Traders",
+      "subtext": "Forex, commodities, equities and economic releases, pulled continuously from the wires and sorted newest first. Filter by the market you actually trade.",
+      "liveLabel": "Live",
+      "updatedLabel": "Updated",
+      "refresh": "Refresh wire"
+    },
+    "filters": {
+      "label": "Filter headlines by market",
+      "all": "All markets"
+    },
+    "lead": {
+      "eyebrow": "Leading now"
+    },
+    "grid": {
+      "eyebrow": "Across the markets",
+      "heading": "Headline grid"
+    },
+    "wire": {
+      "eyebrow": "The full wire",
+      "heading": "Everything, newest first",
+      "showMore": "Load more headlines"
+    },
+    "labels": {
+      "readArticle": "Read the story",
+      "readMore": "Read more",
+      "source": "Source",
+      "externalNote": "Headlines link to the original publisher. FinVibe Capital does not author or edit them.",
+      "showing": "Showing",
+      "headlines": "headlines",
+      "headline": "headline",
+      "partial": "Some feeds did not respond, so this wire is partial.",
+      "errorTitle": "The wire is quiet",
+      "errorBody": "No headlines could be loaded right now. This is usually temporary — try refreshing in a moment.",
+      "emptyFilter": "No headlines in this market right now. Try another filter."
+    },
+    "disclaimer": "Market news is provided for information only. It is sourced from third-party publishers, is not authored by FinVibe Capital, and is not investment advice or a recommendation to trade."
+  },
+  "articles": {
+    "meta": {
+      "title": "Trading Articles & Guides | Forex, Metals, MT5 | FinVibe Capital",
+      "description": "Plain-English trading articles from FinVibe Capital: how forex works, what leverage and spreads really cost, choosing an account type, and getting the most from MetaTrader 5."
+    },
+    "hero": {
+      "eyebrow": "The FinVibe Journal",
+      "heading": [
+        "TRADING",
+        "ARTICLES"
+      ],
+      "h1": "Trading Articles and Guides",
+      "subtext": "Mechanics, not motivation. Each article explains one part of how trading actually works — what a spread costs you, what leverage does to a position, how the MT5 terminal is put together — written for people who would rather understand than be sold to.",
+      "note": "Written and published by FinVibe Capital. Educational only, and never a recommendation to trade."
+    },
+    "featured": {
+      "eyebrow": "Editor’s pick",
+      "readTime": "min read"
+    },
+    "archive": {
+      "eyebrow": "The archive",
+      "heading": "Every article",
+      "filterLabel": "Filter articles by category",
+      "showing": "Showing",
+      "article": "article",
+      "articles": "articles",
+      "inCategory": "in"
+    },
+    "detail": {
+      "takeaways": "The short version",
+      "contents": "In this article",
+      "back": "Back to all articles",
+      "related": "Keep reading",
+      "previous": "Previous",
+      "next": "Next",
+      "byline": "By",
+      "progressLabel": "Reading progress"
+    },
+    "cta": {
+      "eyebrow": "Put it into practice",
+      "heading": "Test any of this without risking a cent",
+      "subtext": "A demo account carries live market prices and virtual funds on MetaTrader 5. It is the only genuinely free way to find out whether an idea survives a real quote.",
+      "primary": "Open an account",
+      "secondary": "Explore MetaTrader 5"
+    }
   }
 }
