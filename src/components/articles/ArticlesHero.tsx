@@ -95,7 +95,14 @@ export default function ArticlesHero() {
             lg it becomes absolute and bleeds off the right edge behind the
             heading. The asset has a genuinely transparent background, so it
             needs no blend mode — only a mask feathering the left edge so it
-            dissolves before it reaches the type. */}
+            dissolves before it reaches the type.
+
+            NOTE ON REPLACING THIS IMAGE: give the new file a new name.
+            `/images/:path*` is served with `max-age=604800` (see
+            `next.config.ts`), so overwriting a file in place leaves every
+            browser and CDN serving the previous version for up to a week. A
+            new filename is a new URL, which is the only reliable way to make a
+            swap visible immediately. */}
         <div
           aria-hidden="true"
           className="ah-art pointer-events-none relative mx-auto mt-12 aspect-[3/2] w-full max-w-[460px] sm:max-w-[560px] lg:absolute lg:inset-y-0 lg:right-[-4%] lg:z-0 lg:mt-0 lg:aspect-auto lg:h-full lg:w-[56%] lg:max-w-none"
@@ -104,7 +111,7 @@ export default function ArticlesHero() {
             className="relative h-full w-full lg:[mask-image:linear-gradient(to_right,transparent,black_34%)]"
           >
             <Image
-              src="/images/trading-desk-charts.png"
+              src="/images/trading-desk-uptrend.png"
               alt=""
               fill
               priority
