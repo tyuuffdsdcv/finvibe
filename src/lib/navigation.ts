@@ -45,10 +45,10 @@ import t from '@/data/text.json'
  *     → `/platform#get-started`, the step that covers downloading MT5 for
  *     desktop, mobile and web.
  *
- * NOTE: every `href` here carrying a `#` is scrolled by `SmoothScroll`, not by
- * the router — `NavLink` renders those with `scroll={false}`. See
- * `lib/hash-destination.ts` for why the router's own fragment scroll both
- * missed the section and, on the home page, crashed it outright.
+ * NOTE: every `href` here is placed by `SmoothScroll`, not by the router —
+ * `NavLink` renders them with `scroll={false}`. See `lib/nav-destination.ts`
+ * for why the router's own fragment scroll both missed the section and, on the
+ * home page, crashed it outright.
  */
 
 /**

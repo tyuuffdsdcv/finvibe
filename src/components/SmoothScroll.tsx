@@ -1,15 +1,24 @@
 'use client'
-import { useEffect, useRef, type ReactNode } from 'react'
+import { useEffect, useLayoutEffect, useRef, type ReactNode } from 'react'
 import { usePathname } from 'next/navigation'
 import Lenis from 'lenis'
 import gsap from 'gsap'
 import { ScrollTrigger } from 'gsap/ScrollTrigger'
 import {
-  HASH_DESTINATION_EVENT,
-  type HashDestination,
-} from '@/lib/hash-destination'
+  NAV_DESTINATION_EVENT,
+  type NavDestination,
+} from '@/lib/nav-destination'
 
 gsap.registerPlugin(ScrollTrigger)
+
+/**
+ * `useLayoutEffect` on the client, a no-op on the server.
+ *
+ * The arrival reset below has to run in the commit phase, and React warns
+ * about `useLayoutEffect` in components it also renders on the server.
+ */
+const useIsomorphicLayoutEffect =
+  typeof window !== 'undefined' ? useLayoutEffect : useEffect
 
 /** Frames the target must hold still before the destination counts as reached. */
 const STABLE_FRAMES = 5
@@ -28,6 +37,10 @@ const SETTLE_WINDOW_MS = 4000
 
 export default function SmoothScroll({ children }: { children: ReactNode }) {
   const routeChangeRef = useRef<(() => void) | null>(null)
+  /** Lenis owns the scroll position, so the arrival reset has to go through it. */
+  const lenisRef = useRef<Lenis | null>(null)
+  /** Set by a navigation-link click that leaves the current page. */
+  const resetOnArrivalRef = useRef(false)
   const pathname = usePathname()
 
   useEffect(() => {
@@ -38,6 +51,7 @@ export default function SmoothScroll({ children }: { children: ReactNode }) {
     })
 
     lenis.on('scroll', ScrollTrigger.update)
+    lenisRef.current = lenis
 
     const rafFn = (time: number) => lenis.raf(time * 1000)
     gsap.ticker.add(rafFn)
@@ -45,10 +59,11 @@ export default function SmoothScroll({ children }: { children: ReactNode }) {
 
     // ── Fragment navigation (`/#markets`, `/#accounts`, `/#why`, `/#faq`, … ) ──
     //
-    // Fragment links render with `scroll={false}` (see `NavLink` and
-    // `lib/hash-destination.ts`), so the router never scrolls for them and this
+    // Navigation links render with `scroll={false}` (see `NavLink` and
+    // `lib/nav-destination.ts`), so the router never scrolls for them and this
     // is the only thing that does. Every destination therefore starts from a
-    // page mounted at the top, with GSAP's pins built against a normal layout.
+    // page placed at the top by the arrival reset below, with GSAP's pins built
+    // against a normal layout.
     //
     // One scroll still cannot land it. The home page keeps growing after mount:
     // GSAP inserts the pin-spacer for the `Markets` horizontal track, media and
@@ -188,32 +203,21 @@ export default function SmoothScroll({ children }: { children: ReactNode }) {
      * Acting immediately matters only for a same-page fragment: that has no
      * route arrival to react to, and `history.pushState` fires no `hashchange`.
      * A destination on another page is only remembered — arming against a
-     * same-named section of the page being left would scroll the wrong page.
+     * same-named section of the page being left would scroll the wrong page,
+     * and moving the page being left is exactly the jump this used to cause.
      */
     const onDestination = (event: Event) => {
-      const { path, hash } = (event as CustomEvent<HashDestination>).detail
+      const { path, hash } = (event as CustomEvent<NavDestination>).detail
 
       if (path === window.location.pathname) {
-        arm(hash)
+        if (hash) arm(hash)
         return
       }
 
       pendingHash = hash
-
-      // `scroll={false}` means the router leaves the offset alone, so a click
-      // from far down a page — the footer, most of all — would mount the
-      // incoming page already scrolled deep. That is precisely what took the
-      // home page down: GSAP builds the pinned Markets track and the
-      // CircuitSection triggers on mount, and doing that below an as-yet
-      // unbuilt pin sends ScrollTrigger into a nested refresh of a
-      // half-initialised trigger. The page must arrive at the top; this runs
-      // during the click, before the navigation commits.
-      // Through Lenis, not `window.scrollTo` alone: Lenis drives the scroll
-      // position from its own rAF loop, so a native call is written straight
-      // back over on the next tick and the page arrives deep after all. The
-      // native call still follows, to cover the frame before Lenis ticks.
-      lenis.scrollTo(0, { immediate: true })
-      window.scrollTo(0, 0)
+      // Nothing moves here. The page being left stays exactly where the visitor
+      // put it; the incoming page is placed on arrival, by the layout effect.
+      resetOnArrivalRef.current = true
     }
 
     // The home page holds the splash over a page that is still settling, so the
@@ -221,18 +225,45 @@ export default function SmoothScroll({ children }: { children: ReactNode }) {
     window.addEventListener('lockgate:open', armFromUrl)
     // Browser history moves between fragments, which are not route changes.
     window.addEventListener('hashchange', armFromUrl)
-    window.addEventListener(HASH_DESTINATION_EVENT, onDestination)
+    window.addEventListener(NAV_DESTINATION_EVENT, onDestination)
 
     return () => {
       routeChangeRef.current = null
+      lenisRef.current = null
       window.removeEventListener('lockgate:open', armFromUrl)
       window.removeEventListener('hashchange', armFromUrl)
-      window.removeEventListener(HASH_DESTINATION_EVENT, onDestination)
+      window.removeEventListener(NAV_DESTINATION_EVENT, onDestination)
       release()
       gsap.ticker.remove(rafFn)
       lenis.destroy()
     }
   }, [])
+
+  // Place the incoming page, on the commit that swaps it in.
+  //
+  // Layout effects run once the DOM has been replaced but *before the browser
+  // paints*, and before every passive effect in the tree — including the
+  // `useEffect` calls in which `Markets`, `Pricing`, `CircuitSection` and
+  // `WhyFinVibe` build their ScrollTriggers. So the reset is both invisible, no
+  // frame is ever painted of a page sitting at an offset it did not choose, and
+  // early enough that GSAP measures a page that starts at the top.
+  //
+  // Doing this on the click instead is what made navigation look wrong: the
+  // page being left jumped to its own top and stayed on screen that way for the
+  // few hundred milliseconds the next route took to arrive.
+  //
+  // Only a navigation-link click arms it, so Back and Forward are untouched and
+  // keep the browser's own scroll restoration.
+  useIsomorphicLayoutEffect(() => {
+    if (!resetOnArrivalRef.current) return
+    resetOnArrivalRef.current = false
+
+    // Through Lenis as well as natively: Lenis drives the scroll position from
+    // its own rAF loop, so a native call alone is written straight back over on
+    // the next tick and the page ends up deep after all.
+    lenisRef.current?.scrollTo(0, { immediate: true })
+    window.scrollTo(0, 0)
+  }, [pathname])
 
   // Every App Router navigation, including the first render — the point at
   // which a cross-page destination's section finally exists to scroll to.

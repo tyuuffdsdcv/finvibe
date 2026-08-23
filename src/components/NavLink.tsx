@@ -1,7 +1,7 @@
 'use client'
 import Link from 'next/link'
 import type { NavEntry } from '@/lib/navigation'
-import { announceHashDestination, parseHashDestination } from '@/lib/hash-destination'
+import { announceDestination, parseDestination } from '@/lib/nav-destination'
 
 /**
  * One navigation entry — header dropdown, mobile accordion or footer column.
@@ -30,14 +30,13 @@ export default function NavLink({
     return <span className={className}>{label}</span>
   }
 
-  const destination = parseHashDestination(href)
+  const destination = parseDestination(href)
 
   return (
     <Link
       href={href}
-      // Fragment links hand their scrolling to `SmoothScroll` — see
-      // `lib/hash-destination.ts` for why the router's own one cannot land it.
-      // Plain routes keep the default, so they still arrive at the top.
+      // `SmoothScroll` places every navigation-link arrival — see
+      // `lib/nav-destination.ts` for why the router's own scroll cannot do it.
       scroll={destination ? false : undefined}
       onClick={(event) => {
         onNavigate?.()
@@ -48,17 +47,22 @@ export default function NavLink({
           event.metaKey || event.ctrlKey || event.shiftKey || event.altKey
         if (!destination || opensElsewhere) return
 
-        // A fragment on the page already shown needs no routing at all, and
-        // routing it produces a wrong URL: asked for `/#markets` while the URL
-        // reads `/#faq`, the App Router pushes `/#faq#markets`. Write the URL
-        // the way a plain anchor would. `pushState` is supported by the router
-        // and keeps `usePathname` in sync; the scroll is announced as ever.
         if (destination.path === window.location.pathname) {
-          event.preventDefault()
-          window.history.pushState(null, '', destination.path + destination.hash)
+          // A fragment on the page already shown needs no routing at all, and
+          // routing it produces a wrong URL: asked for `/#markets` while the
+          // URL reads `/#faq`, the App Router pushes `/#faq#markets`. Write the
+          // URL the way a plain anchor would — `pushState` is supported by the
+          // router and keeps `usePathname` in sync — and announce the scroll.
+          if (destination.hash) {
+            event.preventDefault()
+            window.history.pushState(null, '', destination.path + destination.hash)
+            announceDestination(destination)
+          }
+          // A plain link to the page already shown has nothing to do.
+          return
         }
 
-        announceHashDestination(destination)
+        announceDestination(destination)
       }}
       className={className}
     >
