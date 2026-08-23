@@ -4,6 +4,10 @@ import { usePathname } from 'next/navigation'
 import Lenis from 'lenis'
 import gsap from 'gsap'
 import { ScrollTrigger } from 'gsap/ScrollTrigger'
+import {
+  HASH_DESTINATION_EVENT,
+  type HashDestination,
+} from '@/lib/hash-destination'
 
 gsap.registerPlugin(ScrollTrigger)
 
@@ -23,7 +27,7 @@ const MAX_ALIGNMENTS = 90
 const SETTLE_WINDOW_MS = 4000
 
 export default function SmoothScroll({ children }: { children: ReactNode }) {
-  const armRef = useRef<(() => void) | null>(null)
+  const routeChangeRef = useRef<(() => void) | null>(null)
   const pathname = usePathname()
 
   useEffect(() => {
@@ -41,18 +45,18 @@ export default function SmoothScroll({ children }: { children: ReactNode }) {
 
     // ── Fragment navigation (`/#markets`, `/#accounts`, `/#why`, `/#faq`, … ) ──
     //
-    // The App Router applies a fragment exactly once, from `componentDidMount`
-    // in its layout-router, and it lands accurately — measured on a real click
-    // from /blog, the router put `#accounts` flush against the viewport top.
-    // The fragment is never lost: `location.hash` still reads `#accounts` when
-    // the gate opens. What breaks is the *page underneath it*.
+    // Fragment links render with `scroll={false}` (see `NavLink` and
+    // `lib/hash-destination.ts`), so the router never scrolls for them and this
+    // is the only thing that does. Every destination therefore starts from a
+    // page mounted at the top, with GSAP's pins built against a normal layout.
     //
-    // After that single scroll the home page keeps growing: GSAP inserts the
-    // pin-spacer for the `Markets` horizontal track, media and fonts resolve,
-    // and the document goes from ~12800px to ~13500px. `#accounts` moves down
-    // with it while the scroll position stays where the router left it, so the
-    // visitor ends up above the section — and the further the layout is from
-    // settled when the splash lifts, the further off they land.
+    // One scroll still cannot land it. The home page keeps growing after mount:
+    // GSAP inserts the pin-spacer for the `Markets` horizontal track, media and
+    // fonts resolve, and the document goes from ~12800px to ~13900px. A section
+    // moves down with it while the scroll position stays put, so the visitor
+    // ends up above the section — and on the home page the splash holds
+    // `body { overflow: hidden }` throughout, discarding scrolls entirely until
+    // it lifts.
     //
     // So a destination is held until the layout stops moving, rather than
     // applied at one instant. It is re-applied whenever the document resizes or
@@ -130,11 +134,20 @@ export default function SmoothScroll({ children }: { children: ReactNode }) {
       frame = requestAnimationFrame(step)
     }
 
-    const arm = () => {
-      const hash = readHash() ?? pendingHash
-      if (!hash || !resolve(hash)) return
+    /**
+     * Take a destination and start holding it.
+     *
+     * A destination announced by a click usually names a section of a page that
+     * has not mounted yet, so an unresolvable target is remembered rather than
+     * dropped: the route arrival below re-arms it once the section exists.
+     */
+    const arm = (requested?: string) => {
+      const hash = requested ?? readHash() ?? pendingHash
+      if (!hash) return
 
       pendingHash = hash
+      if (!resolve(hash)) return
+
       deadline = performance.now() + SETTLE_WINDOW_MS
       alignments = 0
 
@@ -154,28 +167,77 @@ export default function SmoothScroll({ children }: { children: ReactNode }) {
       align()
     }
 
-    armRef.current = arm
+    /** Re-apply whatever the URL, or a still-pending click, already asked for. */
+    const armFromUrl = () => arm()
+
+    /**
+     * A route arrival. The URL is authoritative here, so a hash-less arrival
+     * also cancels a destination the visitor has navigated away from.
+     */
+    const onRouteChange = () => {
+      const hash = readHash()
+      if (hash) arm(hash)
+      else release()
+    }
+    routeChangeRef.current = onRouteChange
+
+    /**
+     * A fragment link was clicked. The URL has not been rewritten yet, so the
+     * destination is taken from the click itself.
+     *
+     * Acting immediately matters only for a same-page fragment: that has no
+     * route arrival to react to, and `history.pushState` fires no `hashchange`.
+     * A destination on another page is only remembered — arming against a
+     * same-named section of the page being left would scroll the wrong page.
+     */
+    const onDestination = (event: Event) => {
+      const { path, hash } = (event as CustomEvent<HashDestination>).detail
+
+      if (path === window.location.pathname) {
+        arm(hash)
+        return
+      }
+
+      pendingHash = hash
+
+      // `scroll={false}` means the router leaves the offset alone, so a click
+      // from far down a page — the footer, most of all — would mount the
+      // incoming page already scrolled deep. That is precisely what took the
+      // home page down: GSAP builds the pinned Markets track and the
+      // CircuitSection triggers on mount, and doing that below an as-yet
+      // unbuilt pin sends ScrollTrigger into a nested refresh of a
+      // half-initialised trigger. The page must arrive at the top; this runs
+      // during the click, before the navigation commits.
+      // Through Lenis, not `window.scrollTo` alone: Lenis drives the scroll
+      // position from its own rAF loop, so a native call is written straight
+      // back over on the next tick and the page arrives deep after all. The
+      // native call still follows, to cover the frame before Lenis ticks.
+      lenis.scrollTo(0, { immediate: true })
+      window.scrollTo(0, 0)
+    }
 
     // The home page holds the splash over a page that is still settling, so the
     // destination is applied again once the gate lifts.
-    window.addEventListener('lockgate:open', arm)
-    window.addEventListener('hashchange', arm)
+    window.addEventListener('lockgate:open', armFromUrl)
+    // Browser history moves between fragments, which are not route changes.
+    window.addEventListener('hashchange', armFromUrl)
+    window.addEventListener(HASH_DESTINATION_EVENT, onDestination)
 
     return () => {
-      armRef.current = null
-      window.removeEventListener('lockgate:open', arm)
-      window.removeEventListener('hashchange', arm)
+      routeChangeRef.current = null
+      window.removeEventListener('lockgate:open', armFromUrl)
+      window.removeEventListener('hashchange', armFromUrl)
+      window.removeEventListener(HASH_DESTINATION_EVENT, onDestination)
       release()
       gsap.ticker.remove(rafFn)
       lenis.destroy()
     }
   }, [])
 
-  // Every App Router navigation, including the first render. The router applies
-  // a fragment once, in its layout phase, before the incoming page's effects
-  // have built their pinned sections — so each arrival re-arms the destination.
+  // Every App Router navigation, including the first render — the point at
+  // which a cross-page destination's section finally exists to scroll to.
   useEffect(() => {
-    armRef.current?.()
+    routeChangeRef.current?.()
   }, [pathname])
 
   return <>{children}</>

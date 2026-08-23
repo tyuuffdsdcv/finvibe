@@ -27,9 +27,9 @@ import t from '@/data/text.json'
  *     `ScrollTrigger` pinned horizontal track, and a fragment jump into a
  *     transformed, pinned element fights the pin.
  *
- *   Platform → WebTrader / Mobile App
- *     both → `/platform#core-services`, whose "Multi-Device Access" service
- *     names the Web Terminal and the iOS/Android apps explicitly.
+ *   Platform → WebTrader
+ *     → `/platform#core-services`, whose "Multi-Device Access" service names
+ *     the Web Terminal explicitly. `MetaTrader 5` takes the page itself.
  *
  *   Accounts → Standard / VIP / Raw / Islamic / Compare
  *     all → `/#accounts`, the home-page account-types section, whose four
@@ -45,12 +45,10 @@ import t from '@/data/text.json'
  *     → `/platform#get-started`, the step that covers downloading MT5 for
  *     desktop, mobile and web.
  *
- * NOTE: home-page anchors (`/#markets`, `/#accounts`, `/#why`, `/#faq`) work
- * both from the home page and from any other route. Arriving from elsewhere
- * lands on the LockGate splash, and the router spends its one-shot fragment
- * scroll before the page has settled, so `SmoothScroll` re-applies the
- * fragment when the gate opens — see the comment there for why one scroll
- * cannot land it.
+ * NOTE: every `href` here carrying a `#` is scrolled by `SmoothScroll`, not by
+ * the router — `NavLink` renders those with `scroll={false}`. See
+ * `lib/hash-destination.ts` for why the router's own fragment scroll both
+ * missed the section and, on the home page, crashed it outright.
  */
 
 /**

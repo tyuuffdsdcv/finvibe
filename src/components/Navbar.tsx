@@ -3,7 +3,8 @@ import { useEffect, useRef, useState } from 'react'
 import { motion, AnimatePresence } from 'framer-motion'
 import Link from 'next/link'
 import t from '@/data/text.json'
-import { ACCOUNT_URLS, HEADER_MENUS, type NavEntry } from '@/lib/navigation'
+import NavLink from '@/components/NavLink'
+import { ACCOUNT_URLS, HEADER_MENUS } from '@/lib/navigation'
 
 const NAV_CTA = t.navbar.cta
 
@@ -185,7 +186,11 @@ export default function Navbar() {
                   >
                     {menu.items.map((item) => (
                       <li key={item.label}>
-                        <DropdownItem item={item} onNavigate={() => setOpenMenu(null)} />
+                        <NavLink
+                          item={item}
+                          className={DROPDOWN_ITEM_CLASS}
+                          onNavigate={() => setOpenMenu(null)}
+                        />
                       </li>
                     ))}
                   </ul>
@@ -279,7 +284,11 @@ export default function Navbar() {
                     >
                       {menu.items.map((item) => (
                         <li key={item.label}>
-                          <MobileItem item={item} onNavigate={() => setMenuOpen(false)} />
+                          <NavLink
+                            item={item}
+                            className={MOBILE_ITEM_CLASS}
+                            onNavigate={() => setMenuOpen(false)}
+                          />
                         </li>
                       ))}
                     </ul>
@@ -330,30 +339,6 @@ export default function Navbar() {
 const DROPDOWN_ITEM_CLASS =
   'block px-5 py-2 font-body text-sm text-navy/60 hover:bg-lime/15 hover:text-navy transition-colors duration-300'
 
-function DropdownItem({ item, onNavigate }: { item: NavEntry; onNavigate: () => void }) {
-  if (!item.href) {
-    return <span className={DROPDOWN_ITEM_CLASS}>{item.label}</span>
-  }
-
-  return (
-    <Link href={item.href} onClick={onNavigate} className={DROPDOWN_ITEM_CLASS}>
-      {item.label}
-    </Link>
-  )
-}
-
 /** One class string for both states, so a placeholder cannot drift visually. */
 const MOBILE_ITEM_CLASS =
   'font-body text-lg uppercase tracking-widest text-white/60 hover:text-lime transition-colors duration-300'
-
-function MobileItem({ item, onNavigate }: { item: NavEntry; onNavigate: () => void }) {
-  if (!item.href) {
-    return <span className={MOBILE_ITEM_CLASS}>{item.label}</span>
-  }
-
-  return (
-    <Link href={item.href} onClick={onNavigate} className={MOBILE_ITEM_CLASS}>
-      {item.label}
-    </Link>
-  )
-}

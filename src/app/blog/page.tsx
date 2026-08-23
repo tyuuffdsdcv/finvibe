@@ -1,6 +1,7 @@
 import type { Metadata } from 'next'
 import Link from 'next/link'
 import Navbar from '@/components/Navbar'
+import NavLink from '@/components/NavLink'
 import Footer from '@/components/Footer'
 import RiskDisclaimer from '@/components/platform/RiskDisclaimer'
 import JsonLd from '@/components/JsonLd'
@@ -130,12 +131,12 @@ export default function BlogPage() {
                 MetaTrader 5 trading platform
               </Link>
               , see the{' '}
-              <Link
-                href="/#markets"
+              {/* A cross-page fragment, so it goes through `NavLink` for the
+                  same scroll handling the header and footer use. */}
+              <NavLink
+                item={{ label: 'instruments available to trade', href: '/#markets' }}
                 className="text-lime transition-colors duration-300 hover:text-white"
-              >
-                instruments available to trade
-              </Link>
+              />
               , read{' '}
               <Link
                 href="/mission"

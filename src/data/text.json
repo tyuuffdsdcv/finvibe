@@ -66,8 +66,7 @@
         "label": "Platform",
         "items": [
           { "label": "MetaTrader 5", "href": "/platform" },
-          { "label": "WebTrader",    "href": "/platform#core-services" },
-          { "label": "Mobile App",   "href": "/platform#core-services" }
+          { "label": "WebTrader",    "href": "/platform#core-services" }
         ]
       },
       {
@@ -419,7 +418,6 @@
         "links": [
           { "label": "MetaTrader 5", "href": "/platform" },
           { "label": "WebTrader",    "href": "/platform#core-services" },
-          { "label": "Mobile App",   "href": "/platform#core-services" },
           { "label": "Download",     "href": "/platform#get-started" }
         ]
       },
