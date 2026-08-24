@@ -5,6 +5,7 @@ import './globals.css'
 import SmoothScroll from '@/components/SmoothScroll'
 import JsonLd from '@/components/JsonLd'
 import { organizationSchema, webSiteSchema } from '@/lib/structured-data'
+import { SPLASH_SESSION_SCRIPT } from '@/lib/splash-session'
 
 const syne = Syne({
   subsets: ['latin'],
@@ -107,6 +108,12 @@ export default function RootLayout({
   return (
     <html lang="en" className={`${syne.variable} ${dm.variable}`}>
       <body suppressHydrationWarning>
+
+        {/* Runs before hydration, so a reload inside a session that has already
+            completed the splash never paints it — see `lib/splash-session.ts`. */}
+        <Script id="finvibe-splash-session" strategy="beforeInteractive">
+          {SPLASH_SESSION_SCRIPT}
+        </Script>
 
         {/* Site-wide structured data (Organization + WebSite) */}
         <JsonLd data={[organizationSchema, webSiteSchema]} />
