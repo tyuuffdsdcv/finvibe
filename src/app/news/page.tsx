@@ -149,17 +149,23 @@ export default async function NewsPage() {
                 browser and CDN serving the previous version for up to a week.
                 A new filename is a new URL, which is the only reliable way to
                 make a swap visible immediately. */}
+            {/* SIZING NOTE: the rendered globe is governed by `lg:h-*`, not
+                `lg:w-*`. The box is proportionally wider than the asset's 16:9,
+                so `object-contain` fits it to the box height and leaves slack
+                on the width — reducing the width alone changes nothing until it
+                drops below the fitted width. Scale this by moving the height,
+                and keep the width comfortably clear of the headline. */}
             <div
               aria-hidden="true"
-              className="pointer-events-none relative mx-auto mt-10 aspect-[16/9] w-full max-w-[520px] sm:max-w-[620px] lg:absolute lg:inset-y-0 lg:right-0 lg:z-0 lg:mt-0 lg:aspect-auto lg:h-full lg:w-[62%] lg:max-w-none"
+              className="pointer-events-none relative mx-auto mt-10 aspect-[16/9] w-full max-w-[380px] sm:max-w-[440px] lg:absolute lg:right-0 lg:top-1/2 lg:z-0 lg:mt-0 lg:aspect-auto lg:h-[64%] lg:w-[50%] lg:max-w-none lg:-translate-y-1/2"
             >
-              <div className="relative h-full w-full lg:[mask-image:linear-gradient(to_right,transparent,black_38%)]">
+              <div className="relative h-full w-full lg:[mask-image:linear-gradient(to_right,transparent,black_30%)]">
                 <Image
-                  src="/images/market-globe-uptrend.png"
+                  src="/images/market-globe-lime.png"
                   alt=""
                   fill
                   priority
-                  sizes="(max-width: 640px) 520px, (max-width: 1024px) 620px, 62vw"
+                  sizes="(max-width: 640px) 380px, (max-width: 1024px) 440px, 50vw"
                   className="object-contain object-center lg:object-right"
                 />
               </div>

@@ -111,7 +111,7 @@ export default function ArticlesHero() {
             className="relative h-full w-full lg:[mask-image:linear-gradient(to_right,transparent,black_34%)]"
           >
             <Image
-              src="/images/trading-desk-uptrend.png"
+              src="/images/trading-desk-lime.png"
               alt=""
               fill
               priority
