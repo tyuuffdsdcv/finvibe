@@ -101,10 +101,6 @@
           {
             "label": "WebTrader",
             "href": "/platform#core-services"
-          },
-          {
-            "label": "Mobile App",
-            "href": "/platform#core-services"
           }
         ]
       },
@@ -175,10 +171,6 @@
           {
             "label": "Trading Guides",
             "href": "/articles"
-          },
-          {
-            "label": "Economic Calendar",
-            "href": "/platform#core-services"
           }
         ]
       }
@@ -609,10 +601,6 @@
             "href": "/platform#core-services"
           },
           {
-            "label": "Mobile App",
-            "href": "/platform#core-services"
-          },
-          {
             "label": "Download",
             "href": "/platform#get-started"
           }
@@ -689,10 +677,6 @@
           {
             "label": "Trading Guides",
             "href": "/articles"
-          },
-          {
-            "label": "Economic Calendar",
-            "href": "/platform#core-services"
           }
         ]
       },

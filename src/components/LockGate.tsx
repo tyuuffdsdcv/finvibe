@@ -1,11 +1,42 @@
 'use client'
-import { useState, useEffect, useRef, useCallback, memo } from 'react'
+import { useState, useEffect, useLayoutEffect, useRef, useCallback, memo } from 'react'
 import { motion, AnimatePresence } from 'framer-motion'
 import t from '@/data/text.json'
+import {
+  CONTENT_ATTRIBUTE,
+  OVERLAY_ATTRIBUTE,
+  clearSplashSkipStyle,
+  enteredOnHomepage,
+  hasSeenSplash,
+  markSplashSeen,
+  splashCompletedInThisDocument,
+} from '@/lib/splash-session'
 
 const lg = t.lockGate
 
 type Phase = 'locked' | 'turning' | 'open'
+
+/**
+ * `useLayoutEffect` on the client, a no-op on the server.
+ *
+ * The session check has to run in the commit phase — see where it is used.
+ */
+const useIsomorphicLayoutEffect =
+  typeof window !== 'undefined' ? useLayoutEffect : useEffect
+
+/**
+ * Should the gate be skipped outright, before it renders anything?
+ *
+ * True when the visitor did not enter the site here — they came in on another
+ * route and clicked through — or when they have already opened the gate earlier
+ * in this document. Both answers are available during render; the session check
+ * is not, so it is handled separately on mount.
+ */
+const skipGate = () => !enteredOnHomepage() || splashCompletedInThisDocument()
+
+/** Spread onto each gate layer; the pre-paint stylesheet targets these. */
+const OVERLAY_MARKER = { [OVERLAY_ATTRIBUTE]: '' }
+const CONTENT_MARKER = { [CONTENT_ATTRIBUTE]: '' }
 
 const ORBS = [
   { id: 0,  x: 5,  y: 10, size: 3, delay: 0,   dur: 4   },
@@ -221,7 +252,15 @@ function LockSVG({ phase, proximity }: { phase: Phase; proximity: number }) {
 // ── Main component ────────────────────────────────────────────────────────────
 
 export default function LockGate({ children }: { children: React.ReactNode }) {
-  const [phase, setPhase] = useState<Phase>('locked')
+  // The gate starts open — never rendered, not even for the one commit it would
+  // take to animate away — unless this really is an arrival at the home page.
+  // Both checks are safe during render: on the server, and while hydrating, they
+  // agree with the markup the server sent.
+  const [phase, setPhase] = useState<Phase>(() =>
+    skipGate() ? 'open' : 'locked'
+  )
+  /** True when the splash is being skipped, so nothing of it is shown. */
+  const [bypassed, setBypassed] = useState(skipGate)
   const [proximity, setProximity] = useState(0)
   const lockWrapRef = useRef<HTMLDivElement>(null)
   const phaseRef = useRef<Phase>('locked')
@@ -229,6 +268,29 @@ export default function LockGate({ children }: { children: React.ReactNode }) {
   useEffect(() => {
     phaseRef.current = phase
   }, [phase])
+
+  // The reload case: a new document, so the module flag above is false and the
+  // server has already sent the gate's markup. Storage is the only record that
+  // this session finished the splash, and it cannot be read while rendering
+  // without disagreeing with that markup — so it is read here instead.
+  //
+  // A layout effect, not a passive one: it runs once the DOM is in place but
+  // *before the browser paints*. The stylesheet rule keyed on the root element
+  // keeps the gate off that first paint; this is what tells React, so the
+  // scroll lock is never applied and `lockgate:open` still fires.
+  useIsomorphicLayoutEffect(() => {
+    // Anything render could answer has already been answered above; only a
+    // fresh document that would otherwise show the gate needs the storage one.
+    if (!skipGate() && hasSeenSplash()) {
+      setBypassed(true)
+      setPhase('open')
+      return
+    }
+    // The gate is going to play. React owns its visibility from here, so a
+    // pre-paint rule written from since-cleared session state must not linger
+    // and hide it.
+    clearSplashSkipStyle()
+  }, [])
 
   // Lock scroll while gate is active
   useEffect(() => {
@@ -240,14 +302,22 @@ export default function LockGate({ children }: { children: React.ReactNode }) {
     return () => { document.body.style.overflow = '' }
   }, [phase])
 
-  // While the gate is up the body is locked at `overflow: hidden`, so the
-  // browser silently drops the initial scroll-to-hash for anyone arriving at
-  // `/#markets`, `/#accounts` or `/#faq` from another route. Announce the open
-  // so `SmoothScroll`, which owns the Lenis instance, can re-apply it.
+  // The router applies a fragment once, before this page's effects run and
+  // long before the gate is dismissed, so anyone arriving at `/#markets`,
+  // `/#accounts`, `/#why` or `/#faq` from another route has that scroll
+  // discarded — the body is locked here, and GSAP has yet to insert the
+  // pin-spacers that decide where those sections actually sit. Announce the
+  // open so `SmoothScroll`, which owns the Lenis instance, can re-apply it
+  // against the settled layout.
   useEffect(() => {
     if (phase !== 'open') return
+    // Recorded only for a splash the visitor actually completed: never while it
+    // is turning, so an abandoned visit still gets it next time, and never when
+    // the gate was skipped, so arriving from another route does not spend the
+    // session's one showing.
+    if (!bypassed) markSplashSeen()
     window.dispatchEvent(new Event('lockgate:open'))
-  }, [phase])
+  }, [phase, bypassed])
 
   const handleUnlock = useCallback(() => {
     if (phaseRef.current !== 'locked') return
@@ -293,9 +363,12 @@ export default function LockGate({ children }: { children: React.ReactNode }) {
     <div style={{ position: 'relative' }}>
       {/* ── Page content (hidden until open) ── */}
       <motion.div
+        {...CONTENT_MARKER}
         initial={{ opacity: 0 }}
         animate={{ opacity: phase === 'open' ? 1 : 0 }}
-        transition={{ duration: 1.1, delay: 0.5 }}
+        // The reveal keeps its timing; a skipped gate has nothing to reveal, so
+        // the page is simply there.
+        transition={bypassed ? { duration: 0 } : { duration: 1.1, delay: 0.5 }}
         style={{ pointerEvents: phase === 'open' ? 'auto' : 'none' }}
       >
         {children}
@@ -306,6 +379,7 @@ export default function LockGate({ children }: { children: React.ReactNode }) {
         {phase !== 'open' && (
           <motion.div
             key="cl"
+            {...OVERLAY_MARKER}
             exit={{ x: '-100%' }}
             transition={{ duration: 1.4, ease: [0.76, 0, 0.24, 1], delay: 0.12 }}
             style={{
@@ -324,6 +398,7 @@ export default function LockGate({ children }: { children: React.ReactNode }) {
         {phase !== 'open' && (
           <motion.div
             key="cr"
+            {...OVERLAY_MARKER}
             exit={{ x: '100%' }}
             transition={{ duration: 1.4, ease: [0.76, 0, 0.24, 1], delay: 0.12 }}
             style={{
@@ -342,6 +417,7 @@ export default function LockGate({ children }: { children: React.ReactNode }) {
         {phase !== 'open' && (
           <motion.div
             key="lock-ui"
+            {...OVERLAY_MARKER}
             exit={{ opacity: 0, scale: 1.06, filter: 'blur(22px)' }}
             transition={{ duration: 0.65 }}
             style={{
@@ -459,6 +535,7 @@ export default function LockGate({ children }: { children: React.ReactNode }) {
         {phase === 'turning' && (
           <motion.div
             key="unlocked-flash"
+            {...OVERLAY_MARKER}
             initial={{ opacity: 0 }}
             animate={{ opacity: [0, 1, 1, 0] }}
             transition={{ duration: 2.4, times: [0, 0.18, 0.62, 1] }}
@@ -514,6 +591,7 @@ export default function LockGate({ children }: { children: React.ReactNode }) {
         {phase === 'turning' && (
           <motion.div
             key="flash-bg"
+            {...OVERLAY_MARKER}
             initial={{ opacity: 0 }}
             animate={{ opacity: [0, 0.55, 0] }}
             transition={{ duration: 0.8, delay: 0.2 }}

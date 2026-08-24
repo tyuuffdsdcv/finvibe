@@ -1,6 +1,7 @@
 import Link from 'next/link'
 import t from '@/data/text.json'
-import { ACCOUNT_URLS, FOOTER_COLUMNS, MT5_DOWNLOADS, type NavEntry } from '@/lib/navigation'
+import NavLink from '@/components/NavLink'
+import { ACCOUNT_URLS, FOOTER_COLUMNS, MT5_DOWNLOADS } from '@/lib/navigation'
 
 const f = t.footer
 
@@ -20,28 +21,6 @@ const DOWNLOAD_ICONS: Record<string, React.ReactElement> = {
 /** One class string for both states, so a placeholder cannot drift visually. */
 const FOOTER_LINK_CLASS =
   'font-body text-sm text-black/35 hover:text-navy transition-colors duration-300'
-
-/**
- * A footer entry.
- *
- * Entries whose page does not exist yet are declared with `href: null` in the
- * navigation source of truth and render as a plain span: visually identical to
- * a link, but not navigable and not in the tab order, so nothing points at a
- * URL that would 404. It stays a `<span>` rather than a disabled `<button>`
- * because there is no action to perform — announcing it as a control would
- * promise behaviour it does not have.
- */
-function FooterLink({ link }: { link: NavEntry }) {
-  if (!link.href) {
-    return <span className={FOOTER_LINK_CLASS}>{link.label}</span>
-  }
-
-  return (
-    <Link href={link.href} className={FOOTER_LINK_CLASS}>
-      {link.label}
-    </Link>
-  )
-}
 
 export default function Footer() {
   return (
@@ -82,7 +61,7 @@ export default function Footer() {
                 <ul aria-labelledby={`footer-col-${col.id}`} className="space-y-3">
                   {col.links.map((link) => (
                     <li key={link.label}>
-                      <FooterLink link={link} />
+                      <NavLink item={link} className={FOOTER_LINK_CLASS} />
                     </li>
                   ))}
                 </ul>
