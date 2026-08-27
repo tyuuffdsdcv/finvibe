@@ -281,7 +281,7 @@ export default function FaqBrowser() {
               <SearchResults matches={matches} openIds={openIds} onToggle={toggle} query={query} />
             ) : (
               <div className="pb-24 md:pb-32">
-                {groups.map(({ topic, items }) => (
+                {groups.map(({ topic, items }, groupIndex) => (
                   <section
                     key={topic.id}
                     id={`topic-${topic.id}`}
@@ -289,24 +289,45 @@ export default function FaqBrowser() {
                       sectionRefs.current[topic.id] = el
                     }}
                     aria-labelledby={`topic-heading-${topic.id}`}
-                    className="scroll-mt-32 pt-4 first:pt-0"
+                    // Real separation between topics. The previous `pt-4` left
+                    // only 16px between sections, because the `mt-14` on the
+                    // header below it never applied: that div is always the
+                    // first child of this section, so its `first:mt-0` always
+                    // won. Spacing now lives here, where nothing cancels it.
+                    className="scroll-mt-32 pt-16 first:pt-0 md:pt-20"
                   >
-                    <div className="mb-2 mt-14 flex items-baseline gap-4 first:mt-0">
+                    {/* Chapter rule. Rendered from the second topic onward, so
+                        the first section does not open with a divider. Keyed off
+                        the map index rather than a `first:` variant, because
+                        this is the section's first child and `first:` would
+                        match every one of them. */}
+                    {groupIndex > 0 && (
+                      <div
+                        aria-hidden="true"
+                        className="mb-9 h-px w-full bg-gradient-to-r from-lime/60 via-lime/15 to-transparent"
+                      />
+                    )}
+
+                    {/* Topic headings are lime and roughly twice the size of a
+                        question, so a section title cannot be mistaken for one
+                        of the questions under it. Question text stays white for
+                        the same reason — see FaqItemRow. */}
+                    <div className="mb-3.5 flex items-baseline gap-4">
                       <span
                         aria-hidden="true"
-                        className="font-heading text-xs tabular-nums text-lime/50"
+                        className="font-heading text-sm tabular-nums text-lime/60 md:text-base"
                       >
                         {topic.index}
                       </span>
                       <h3
                         id={`topic-heading-${topic.id}`}
-                        className="font-heading text-[clamp(1.35rem,2.6vw,2.1rem)] uppercase leading-none tracking-tight text-white"
+                        className="font-heading text-[clamp(1.7rem,3.4vw,2.9rem)] uppercase leading-[0.95] tracking-tight text-lime"
                       >
                         {topic.label}
                       </h3>
                     </div>
 
-                    <p className="mb-6 max-w-2xl pl-8 font-body text-sm leading-relaxed text-white/40">
+                    <p className="mb-8 max-w-2xl pl-8 font-body text-sm leading-relaxed text-white/45 md:pl-10">
                       {topic.blurb}
                     </p>
 
@@ -373,8 +394,10 @@ function SearchResults({
 
   return (
     <div className="pb-24 md:pb-32">
-      <div className="mb-2 flex items-baseline gap-4">
-        <h3 className="font-heading text-[clamp(1.35rem,2.6vw,2.1rem)] uppercase leading-none tracking-tight text-white">
+      {/* Matches the topic heading treatment, so search results read as a
+          section in their own right rather than as an oversized question. */}
+      <div className="mb-3.5 flex items-baseline gap-4">
+        <h3 className="font-heading text-[clamp(1.7rem,3.4vw,2.9rem)] uppercase leading-[0.95] tracking-tight text-lime">
           {f.search.resultsHeading}
         </h3>
       </div>

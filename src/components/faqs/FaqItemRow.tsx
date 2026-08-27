@@ -72,11 +72,14 @@ export default function FaqItemRow({
                 {topicLabel}
               </span>
             )}
-            <span
-              className={`block font-heading text-[clamp(1.05rem,1.9vw,1.5rem)] uppercase leading-snug tracking-tight transition-colors duration-300 ${
-                open ? 'text-lime' : 'text-white group-hover:text-white'
-              }`}
-            >
+            {/* Question text stays white in every state.
+                Lime is reserved for the topic section headings, which sit
+                directly above these rows — colouring an open question lime made
+                it read as another heading. The open state is carried instead by
+                the index numeral, the ring turning from + to ×, and the answer
+                itself appearing. Hover is lime only while the pointer is on the
+                row, which is too transient to be mistaken for a heading. */}
+            <span className="block font-heading text-[clamp(1.05rem,1.9vw,1.5rem)] uppercase leading-snug tracking-tight text-white transition-colors duration-300 group-hover:text-lime">
               <Highlight text={item.q} query={query} />
             </span>
           </span>
