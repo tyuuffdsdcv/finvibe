@@ -87,6 +87,21 @@ export interface DownloadLink {
 }
 
 /**
+ * An official FinVibe social profile.
+ *
+ * Unlike `NavEntry`, `href` is non-nullable: a social account either exists and
+ * is linked, or it is not listed at all. Only the three profiles FinVibe
+ * actually operates are here — the URLs are the brand's own and are not to be
+ * inferred or reconstructed, so a new entry means a supplied link, never a
+ * guessed one.
+ */
+export interface SocialLink {
+  icon: 'facebook' | 'instagram' | 'youtube'
+  label: string
+  href: string
+}
+
+/**
  * Every approved dropdown and entry, unfiltered. Nothing is hidden.
  *
  * The header is dropdowns only — there are no standalone top-level entries.
@@ -100,6 +115,19 @@ export const HEADER_MENUS = t.navbar.menus as NavMenu[]
 export const FOOTER_COLUMNS = t.footer.navCols as FooterColumn[]
 
 export const MT5_DOWNLOADS = t.footer.mt5.buttons as DownloadLink[]
+
+/**
+ * The three official FinVibe profiles, in the order they appear in the footer.
+ *
+ * Declared here rather than in `text.json` for the same reason as
+ * `ACCOUNT_URLS` below: these are fixed external brand destinations, not
+ * authored site copy, and there is no label to translate or re-word.
+ */
+export const SOCIAL_LINKS: SocialLink[] = [
+  { icon: 'facebook', label: 'Facebook', href: 'https://www.facebook.com/finvibescapital/' },
+  { icon: 'instagram', label: 'Instagram', href: 'https://www.instagram.com/finvibecapital.official' },
+  { icon: 'youtube', label: 'YouTube', href: 'https://www.youtube.com/@FinVibe-c2j' },
+]
 
 /** Client area — a separate deployment, so these are always external anchors. */
 export const ACCOUNT_URLS = {
