@@ -62,6 +62,26 @@ export default function Footer() {
             <p className="font-body text-sm text-black/40 leading-relaxed max-w-xs">
               {f.brandTagline}
             </p>
+
+            {/* Closes the brand block: logo, tagline, then the profiles. `mt-6`
+                matches the gap the logo already keeps above the tagline, so the
+                three sit as one unit rather than as a new section. */}
+            <nav aria-label="FinVibe Capital on social media" className="mt-6 flex items-center gap-5">
+              {SOCIAL_LINKS.map((social) => (
+                <a
+                  key={social.icon}
+                  href={social.href}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  aria-label={`FinVibe Capital on ${social.label}`}
+                  className="text-black/35 hover:text-navy transition-colors duration-300 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-navy"
+                >
+                  <svg className="w-5 h-5" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                    {SOCIAL_ICONS[social.icon]}
+                  </svg>
+                </a>
+              ))}
+            </nav>
           </div>
 
           {/* Nav columns */}
@@ -155,27 +175,6 @@ export default function Footer() {
       <div className="border-t border-gray-100">
         <div className="max-w-[1440px] mx-auto px-6 md:px-12 lg:px-24 py-4 flex flex-col md:flex-row items-center justify-between gap-3">
           <p className="font-body text-xs text-black/30">{f.copyright}</p>
-
-          {/* The bottom bar was already a two-slot `justify-between` row with
-              only the copyright in it, so the social marks take the free slot:
-              inline at md and up, stacked and centred below that by the same
-              `flex-col` the row already carried. */}
-          <nav aria-label="FinVibe Capital on social media" className="flex items-center gap-5">
-            {SOCIAL_LINKS.map((social) => (
-              <a
-                key={social.icon}
-                href={social.href}
-                target="_blank"
-                rel="noopener noreferrer"
-                aria-label={`FinVibe Capital on ${social.label}`}
-                className="text-black/35 hover:text-navy transition-colors duration-300 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-navy"
-              >
-                <svg className="w-5 h-5" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
-                  {SOCIAL_ICONS[social.icon]}
-                </svg>
-              </a>
-            ))}
-          </nav>
         </div>
       </div>
 
