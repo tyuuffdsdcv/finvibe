@@ -170,12 +170,9 @@ export default function About() {
         {/* ── Pillars ── */}
         <div className="about-pillars mt-20 md:mt-28 grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-px bg-white/[0.08]">
           {PILLARS.map((p) => (
-            <div key={p.num} className="about-pillar group bg-navy p-8 md:p-10 hover:bg-white/[0.04] transition-colors duration-500 cursor-default">
+            <div key={p.num} className="about-pillar bg-navy p-8 md:p-10 hover:bg-white/[0.04] transition-colors duration-500 cursor-default">
               <div className="flex items-start justify-between mb-6">
                 <span className="font-heading text-[11px] text-white/50 uppercase tracking-widest">{p.num}</span>
-                <span className="w-8 h-8 rounded-full border border-white/20 flex items-center justify-center text-white/40 group-hover:border-lime group-hover:text-lime transition-all duration-300">
-                  →
-                </span>
               </div>
               <h3 className="font-heading text-xl uppercase tracking-wide text-white mb-3">{p.title}</h3>
               <p className="font-body text-white/50 text-sm leading-relaxed">{p.body}</p>
