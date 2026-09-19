@@ -34,11 +34,11 @@
 }
 
 .heroCopy { max-width: 680px; padding-top: 98px; }
-.heroRule { display: block; width: 152px; height: 4px; background: var(--lime); margin-bottom: 32px; }
-.heroTitle { font-family: var(--font-heading); font-size: 32px; line-height: 0.9; letter-spacing: -0.02em; font-weight: 800; text-transform: uppercase; margin: 0 0 28px; }
+.heroRule { display: block; width: 152px; height: 4px; background: var(--lime); margin-bottom: 30px; }
+.heroTitle { font-family: var(--font-heading); font-size: 32px; line-height: 0.9; letter-spacing: -0.02em; font-weight: 700; text-transform: uppercase; margin: 0 0 32px; }
 .heroTitle > span { display: block; }
-.heroLead { max-width: 680px; font-family: var(--font-heading); font-weight: 400; text-transform: uppercase; font-size: clamp(40px, 3.1vw, 48px); line-height: 0.92; letter-spacing: -0.025em; margin: 0 0 42px; }
-.heroBody { max-width: 650px; color: var(--muted); font-family: var(--font-body); font-size: 19px; line-height: 1.32; font-weight: 300; margin-bottom: 108px; }
+.heroLead { max-width: 680px; font-family: var(--font-body); font-weight: 400; text-transform: uppercase; font-size: clamp(18px, 1.65vw, 24px); line-height: 1.05; letter-spacing: -0.01em; margin: 0 0 32px; }
+.heroBody { max-width: 650px; color: var(--muted); font-family: var(--font-body); font-size: 19px; line-height: 1.55; font-weight: 300; margin-bottom: 72px; }
 
 .limeButton,
 .darkButton,
@@ -52,8 +52,8 @@
   text-decoration: none;
   text-transform: uppercase;
   font-family: var(--font-heading);
-  font-size: 11px;
-  letter-spacing: 0.2em;
+  font-size: 18px;
+  letter-spacing: 0.05em;
   transition: transform 220ms ease, background-color 220ms ease, color 220ms ease;
 }
 
@@ -66,23 +66,23 @@
 .heroVisual::after { content: ''; position: absolute; left: 5%; right: 5%; bottom: 6%; height: 8px; background: var(--lime); opacity: 0.9; }
 .heroVisual .image { max-height: 558px; }
 
-.sectionLabel { color: var(--muted); font-family: var(--font-heading); font-weight: 800; font-size: 20px; line-height: 0.95; text-transform: uppercase; letter-spacing: -0.02em; }
+.sectionLabel { color: var(--muted); font-family: var(--font-body); font-weight: 500; font-size: 11px; line-height: 1; text-transform: uppercase; letter-spacing: 0.3em; }
 
 .why { min-height: 783px; padding-top: 18px; padding-bottom: 0; border-bottom: 1px solid var(--hairline); }
-.whyHeadline { display: flex; flex-direction: column; font-family: var(--font-heading); font-size: clamp(44px, 5vw, 80px); line-height: 0.95; letter-spacing: -0.025em; text-transform: uppercase; font-weight: 400; margin-top: 58px; }
+.whyHeadline { display: flex; flex-direction: column; font-family: var(--font-heading); font-size: clamp(44px, 3.2vw, 52px); line-height: 0.95; letter-spacing: -0.02em; text-transform: uppercase; font-weight: 400; margin-top: 58px; }
 .valuesGrid { display: grid; grid-template-columns: repeat(4, 1fr); margin-top: 80px; border-top: 1px solid var(--hairline); border-bottom: 1px solid var(--hairline); }
 .valueCard { min-height: 254px; padding: 14px 42px 28px; border-left: 1px solid var(--hairline); }
 .valueCard:first-child { border-left: 0; }
-.valueNumber { font-family: var(--font-heading); font-size: 24px; line-height: 1; letter-spacing: -0.02em; font-weight: 400; margin-bottom: 40px; }
-.valueCard h2 { font-family: var(--font-heading); font-weight: 800; font-size: 24px; line-height: 1.05; letter-spacing: -0.02em; text-transform: uppercase; margin: 0 0 40px; }
-.valueCard p { color: var(--muted); max-width: 300px; font-family: var(--font-body); font-size: 18px; line-height: 0.95; font-weight: 300; }
+.valueNumber { font-family: var(--font-body); font-size: 11px; line-height: 1; font-weight: 500; letter-spacing: 0.18em; margin-bottom: 32px; }
+.valueCard h2 { font-family: var(--font-heading); font-weight: 500; font-size: 22px; line-height: 1.05; letter-spacing: -0.015em; text-transform: uppercase; margin: 0 0 40px; }
+.valueCard p { color: var(--muted); max-width: 300px; font-family: var(--font-body); font-size: 18px; line-height: 1.45; font-weight: 300; }
 
 .life { min-height: 1129px; padding-top: 122px; padding-bottom: 62px; border-bottom: 1px solid var(--hairline); }
 .lifeImageWrap { width: min(941px, 100%); height: 693px; margin: 48px auto 0; }
 .mindsGrid { display: grid; grid-template-columns: 1.25fr 1.25fr 0.9fr; gap: 52px; align-items: start; margin-top: 64px; padding: 0 34px 42px; border-bottom: 1px solid var(--hairline); }
-.mindsTitle { font-family: var(--font-heading); font-size: clamp(42px, 5vw, 80px); line-height: 0.95; letter-spacing: -0.025em; text-transform: uppercase; font-weight: 400; margin: 0; }
+.mindsTitle { font-family: var(--font-heading); font-size: clamp(42px, 3vw, 48px); line-height: 0.95; letter-spacing: -0.02em; text-transform: uppercase; font-weight: 400; margin: 0; }
 .mindsRule { display: block; width: 152px; height: 4px; background: var(--lime); margin-top: 28px; }
-.mindsGrid > p { color: var(--muted); font-family: var(--font-body); font-size: 19px; line-height: 1.23; font-weight: 300; }
+.mindsGrid > p { color: var(--muted); font-family: var(--font-body); font-size: 19px; line-height: 1.55; font-weight: 300; }
 .mindsClosing { font-weight: 800 !important; }
 
 .beliefs { min-height: 898px; padding-top: 96px; padding-bottom: 142px; }
@@ -90,20 +90,20 @@
 .beliefsVisual { height: 578px; }
 .beliefsGrid { display: grid; grid-template-columns: repeat(3, 1fr); border-left: 1px solid var(--hairline); border-top: 1px solid var(--hairline); }
 .beliefCard { min-height: 254px; padding: 66px 60px 28px; border-right: 1px solid var(--hairline); border-bottom: 1px solid var(--hairline); }
-.beliefCard h2 { margin: 0 0 40px; font-family: var(--font-heading); font-weight: 800; font-size: 20px; line-height: 1.05; letter-spacing: -0.02em; text-transform: uppercase; }
-.beliefCard p { color: var(--muted); font-family: var(--font-body); font-size: 18px; line-height: 0.95; max-width: 300px; }
+.beliefCard h2 { margin: 0 0 40px; font-family: var(--font-heading); font-weight: 500; font-size: 20px; line-height: 1.05; letter-spacing: -0.015em; text-transform: uppercase; }
+.beliefCard p { color: var(--muted); font-family: var(--font-body); font-size: 18px; line-height: 1.45; max-width: 300px; }
 .gridBreak { display: none; }
 
 .cta { position: relative; background: var(--lime); color: var(--navy); min-height: 558px; overflow: hidden; }
 .ctaPattern { position: absolute; inset: 0; background-image: url('https://www.figma.com/api/mcp/asset/58748647-a778-4fec-ac7b-5897885f77ae.svg'); background-repeat: repeat; background-position: center; background-size: 1942px 558px; opacity: 1; pointer-events: none; }
 .ctaInner { position: relative; z-index: 1; min-height: 558px; display: grid; grid-template-columns: 1.05fr 1fr; gap: 80px; align-items: center; padding-top: 66px; padding-bottom: 52px; }
 .cta .heroRule { background: var(--navy); margin-bottom: 28px; }
-.ctaTitle { font-family: var(--font-heading); font-size: clamp(42px, 5vw, 80px); line-height: 0.95; letter-spacing: -0.025em; font-weight: 400; text-transform: uppercase; margin: 0; }
+.ctaTitle { font-family: var(--font-heading); font-size: clamp(42px, 3vw, 52px); line-height: 0.95; letter-spacing: -0.02em; font-weight: 400; text-transform: uppercase; margin: 0; }
 .ctaActions { display: grid; grid-template-columns: 1fr 1fr; gap: 0 16px; align-items: start; }
 .darkButton { background: var(--navy); color: var(--lime); }
 .lightButton { background: var(--lime); color: var(--navy); border: 1px solid var(--navy); }
-.ctaActions p { grid-column: 1 / -1; margin: 18px 16px 0; font-family: var(--font-body); font-size: 17px; line-height: 1.15; }
-.ctaActions strong { font-family: var(--font-heading); font-weight: 800; letter-spacing: -0.015em; }
+.ctaActions p { grid-column: 1 / -1; margin: 18px 16px 0; font-family: var(--font-body); font-size: 17px; line-height: 1.5; }
+.ctaActions strong { font-family: var(--font-body); font-weight: 700; }
 
 @media (max-width: 1200px) {
   .container { width: min(100% - 48px, 1100px); }
@@ -133,26 +133,26 @@
 @media (max-width: 600px) {
   .container { width: calc(100% - 28px); }
   .hero { padding-top: 44px; }
-  .heroTitle { font-size: 24px; line-height: 0.92; }
-  .heroLead { font-size: 36px; line-height: 0.94; letter-spacing: -0.02em; }
+  .heroTitle { font-size: 24px; }
+  .heroLead { font-size: 17px; line-height: 1.1; }
   .heroBody { font-size: 16px; line-height: 1.32; }
   .limeButton, .darkButton, .lightButton { min-height: 58px; font-size: 14px; padding-inline: 18px; }
-  .sectionLabel { font-size: 14px; }
-  .whyHeadline, .mindsTitle, .ctaTitle { font-size: 34px; line-height: 0.95; letter-spacing: -0.02em; }
+  .sectionLabel { font-size: 11px; }
+  .whyHeadline, .mindsTitle, .ctaTitle { font-size: 34px; line-height: 0.95; }
   .valuesGrid { grid-template-columns: 1fr; }
   .valueCard, .valueCard:nth-child(3) { border-left: 0; border-top: 1px solid var(--hairline); min-height: 0; padding: 26px 18px 30px; }
   .valueCard:first-child { border-top: 0; }
   .valueCard h2 { margin-bottom: 24px; line-height: 1.05; }
-  .valueCard p { font-size: 15px; line-height: 1.15; }
+  .valueCard p { font-size: 15px; line-height: 1.45; }
   .lifeImageWrap { height: 430px; margin-top: 36px; }
   .mindsGrid { margin-top: 36px; gap: 28px; }
-  .mindsGrid > p { font-size: 16px; }
+  .mindsGrid > p { font-size: 16px; line-height: 1.5; }
   .beliefsLayout { gap: 30px; }
   .beliefsVisual { height: 420px; }
   .beliefsGrid { grid-template-columns: 1fr; }
   .beliefCard { min-height: 0; padding: 28px 22px 26px; }
   .beliefCard h2 { margin-bottom: 24px; font-size: 17px; line-height: 1.05; }
-  .beliefCard p { font-size: 15px; line-height: 1.15; }
+  .beliefCard p { font-size: 15px; line-height: 1.45; }
   .cta { min-height: 480px; }
   .ctaInner { min-height: 480px; gap: 30px; padding-block: 50px 40px; }
   .ctaActions { grid-template-columns: 1fr; gap: 12px; }
