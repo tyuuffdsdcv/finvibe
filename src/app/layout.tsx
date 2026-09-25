@@ -71,6 +71,15 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
           {`
             (function(d,t) {
               var BASE_URL = "https://chat.finvibescapital.com";
+
+              window.chatwootSettings = {
+                hideMessageBubble: false,
+                position: "right",
+                locale: "en",
+                type: "expanded_bubble",
+                launcherTitle: "Let's talk",
+              };
+
               var g = d.createElement(t), s = d.getElementsByTagName(t)[0];
               g.src = BASE_URL + "/packs/js/sdk.js";
               g.async = true;
