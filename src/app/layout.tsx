@@ -67,25 +67,23 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         <SmoothScroll>{children}</SmoothScroll>
 
         {/* Chatwoot website live chat */}
-        <Script id="chatwoot-chat-widget" strategy="afterInteractive">{`
-          (function () {
-            var BASE_URL = "${process.env.NEXT_PUBLIC_CHATWOOT_BASE_URL || 'https://chat.finvibescapital.com'}";
-            var WEBSITE_TOKEN = "${process.env.NEXT_PUBLIC_CHATWOOT_WEBSITE_TOKEN || ''}";
-            if (!WEBSITE_TOKEN) {
-              console.warn('Chatwoot widget is not configured: NEXT_PUBLIC_CHATWOOT_WEBSITE_TOKEN is missing.');
-              return;
-            }
-            window.chatwootSettings = { hideMessageBubble: false, position: 'right', locale: 'en', type: 'standard' };
-            var script = document.createElement('script');
-            script.src = BASE_URL + '/packs/js/sdk.js';
-            script.defer = true;
-            script.async = true;
-            script.onload = function () {
-              window.chatwootSDK.run({ websiteToken: WEBSITE_TOKEN, baseUrl: BASE_URL });
-            };
-            document.head.appendChild(script);
-          })();
-        `}</Script>
+        <Script id="chatwoot-chat-widget" strategy="afterInteractive">
+          {`
+            (function(d,t) {
+              var BASE_URL = "https://chat.finvibescapital.com";
+              var g = d.createElement(t), s = d.getElementsByTagName(t)[0];
+              g.src = BASE_URL + "/packs/js/sdk.js";
+              g.async = true;
+              s.parentNode.insertBefore(g, s);
+              g.onload = function() {
+                window.chatwootSDK.run({
+                  websiteToken: 'fEqjqnDqSqemcCorCY3vkYBZ',
+                  baseUrl: BASE_URL
+                });
+              };
+            })(document, "script");
+          `}
+        </Script>
       </body>
     </html>
   )
