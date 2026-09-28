@@ -24,12 +24,9 @@ export default function FeaturedArticle({ article }: { article: Article }) {
       <div className="mx-auto max-w-[1440px] px-6 pb-20 md:px-12 md:pb-24 lg:px-24">
         <div className="mb-10 flex items-center gap-3">
           <div className="h-px w-6 bg-lime" />
-          <h2
-            id="featured-heading"
-            className="font-body text-[11px] uppercase tracking-[0.3em] text-lime/70"
-          >
+          <p className="font-body text-[11px] uppercase tracking-[0.3em] text-lime/70">
             {a.featured.eyebrow}
-          </h2>
+          </p>
         </div>
 
         <article>
@@ -52,9 +49,12 @@ export default function FeaturedArticle({ article }: { article: Article }) {
                 readingMinutes={getReadingMinutes(article)}
               />
 
-              <h3 className="font-heading text-[clamp(1.7rem,3.4vw,3rem)] uppercase leading-[1.02] tracking-tight text-white transition-colors duration-300 group-hover:text-lime">
+              <h2
+                id="featured-heading"
+                className="font-heading text-[clamp(1.7rem,3.4vw,3rem)] uppercase leading-[1.02] tracking-tight text-white transition-colors duration-300 group-hover:text-lime"
+              >
                 {article.title}
-              </h3>
+              </h2>
 
               <p className="font-body text-sm leading-relaxed text-white/60 md:text-base">
                 {article.excerpt}
