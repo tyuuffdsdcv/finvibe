@@ -122,21 +122,21 @@ export default function CTA() {
         </motion.div>
 
         {/* Headline */}
-        <div className="cta-headline mb-10">
+        <h2 className="cta-headline mb-10">
           {cta.heading.lines.map((line, li) => (
-            <div key={li} className="flex flex-wrap gap-x-[0.25em]">
+            <span key={li} className="flex flex-wrap gap-x-[0.25em]">
               {line.map((word) => (
-                <div key={word} className="overflow-hidden">
+                <span key={word} className="overflow-hidden">
                   <span className="cta-word block font-heading text-[clamp(3.5rem,9vw,9.5rem)] leading-[0.88] tracking-tighter uppercase text-white">
                     {word === cta.heading.accent ? (
                       <span className="text-lime">{word}</span>
                     ) : word}
                   </span>
-                </div>
+                </span>
               ))}
-            </div>
+            </span>
           ))}
-        </div>
+        </h2>
 
         <p className="cta-sub mb-12 text-white/40 font-body text-lg leading-relaxed max-w-lg">
           {cta.subtext}
