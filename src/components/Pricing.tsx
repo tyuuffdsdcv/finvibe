@@ -143,8 +143,8 @@ export default function Pricing() {
               {p.eyebrow}
             </p>
 
-            <div className="pc-tagline mb-4">
-              <div className="overflow-hidden mb-2">
+            <h2 className="pc-tagline mb-4">
+              <span className="block overflow-hidden mb-2">
                 {p.heading.line1.map((w) => (
                   <div key={w} className="inline-block overflow-hidden mr-[0.25em] last:mr-0">
                     <span className="block font-heading text-[clamp(2rem,4vw,4rem)] leading-[0.95] tracking-tight text-white">
@@ -153,7 +153,7 @@ export default function Pricing() {
                   </div>
                 ))}
               </div>
-              <div className="overflow-hidden">
+              <span className="block overflow-hidden">
                 {p.heading.line2.map((w, i) => (
                   <div key={`${w}-${i}`} className="inline-block overflow-hidden mr-[0.25em] last:mr-0">
                     <span className="pc-word block font-heading text-[clamp(2rem,4vw,4rem)] leading-[0.95] tracking-tight text-white/50">
@@ -162,7 +162,7 @@ export default function Pricing() {
                   </div>
                 ))}
               </div>
-            </div>
+            </h2>
 
             <div className="pc-divider origin-left w-full h-px bg-white/[0.1] mb-4" />
 
