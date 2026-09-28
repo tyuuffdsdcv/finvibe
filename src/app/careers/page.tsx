@@ -79,7 +79,7 @@ export default function CareersPage() {
         </section>
 
         <section className={`${styles.why} ${styles.container}`} id="why-fin-vibe">
-          <div className={styles.sectionLabel}>WHY FINVIBE?</div>
+          <h2 className={styles.sectionLabel}>WHY FINVIBE?</h2>
           <div className={styles.whyHeadline}>
             <span>THINK BIGGER.</span>
             <span>MOVE FASTER.</span>
@@ -90,7 +90,7 @@ export default function CareersPage() {
             {values.map((value) => (
               <article key={value.number} className={styles.valueCard}>
                 <div className={styles.valueNumber}>{value.number}</div>
-                <h2>{value.title}</h2>
+                <h3>{value.title}</h3>
                 <p>{value.body}</p>
               </article>
             ))}
@@ -98,18 +98,18 @@ export default function CareersPage() {
         </section>
 
         <section className={`${styles.life} ${styles.container}`} id="life-at-finvibe">
-          <div className={styles.sectionLabel}>LIFE AT FINVIBE</div>
+          <h2 className={styles.sectionLabel}>LIFE AT FINVIBE</h2>
           <div className={styles.lifeImageWrap}>
             <img src={FIGMA_ASSETS.life} alt="A FinVibe team member working" className={styles.image} />
           </div>
 
           <div className={styles.mindsGrid}>
             <div>
-              <h2 className={styles.mindsTitle}>
+              <h3 className={styles.mindsTitle}>
                 DIFFERENT MINDS.
                 <br />
                 <span className={styles.lime}>ONE DIRECTION.</span>
-              </h2>
+              </h3>
               <span className={styles.mindsRule} aria-hidden="true" />
             </div>
             <p>
@@ -126,7 +126,7 @@ export default function CareersPage() {
         </section>
 
         <section className={`${styles.beliefs} ${styles.container}`} id="what-we-believe">
-          <div className={styles.sectionLabel}>WHAT WE BELIEVE</div>
+          <h2 className={styles.sectionLabel}>WHAT WE BELIEVE</h2>
           <div className={styles.beliefsLayout}>
             <div className={styles.beliefsVisual}>
               <img src={FIGMA_ASSETS.beliefs} alt="FinVibe colleagues collaborating" className={styles.image} />
@@ -135,7 +135,7 @@ export default function CareersPage() {
             <div className={styles.beliefsGrid}>
               {beliefs.map((item, index) => (
                 <article key={item.title} className={styles.beliefCard}>
-                  <h2>{item.title}</h2>
+                  <h3>{item.title}</h3>
                   <p>{item.body}</p>
                   {index === 2 ? <span className={styles.gridBreak} aria-hidden="true" /> : null}
                 </article>
