@@ -37,7 +37,6 @@ export default function PartnerRegisterPage(){
      <div className={styles.select}><select defaultValue="USD"><option>USD</option><option>EUR</option><option>GBP</option></select><Chevron/></div>
      <div className={styles.dob}><span>Date Of Birth *</span><div className={styles.select}><select defaultValue=""><option value="">Year</option>{Array.from({length:70},(_,i)=><option key={i}>{2025-i}</option>)}</select><Chevron/></div><div className={styles.select}><select defaultValue=""><option value="">Month</option>{Array.from({length:12},(_,i)=><option key={i}>{String(i+1).padStart(2,'0')}</option>)}</select><Chevron/></div><div className={styles.select}><select defaultValue=""><option value="">Day</option>{Array.from({length:31},(_,i)=><option key={i}>{String(i+1).padStart(2,'0')}</option>)}</select><Chevron/></div></div>
      <input type="email" placeholder="Email *" required/>
-     <div className={styles.select}><select defaultValue="Platinum"><option>Platinum</option><option>Gold</option><option>Silver</option></select><Chevron/></div>
      <div className={styles.action}><button type="submit">Next <span>→</span></button></div>
      <p className={styles.login}>Already have an account? <strong>Login.</strong></p>
      {submitted&&<p className={styles.status}>Registration flow is ready for portal integration.</p>}
