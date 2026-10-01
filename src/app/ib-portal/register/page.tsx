@@ -12,7 +12,7 @@ export default function PartnerRegisterPage(){
  return <main className={styles.page}>
   <div className={styles.background} aria-hidden="true"/>
   <div className={styles.brandBar}>
-   <img src="/ib-portal/register/logo.png" alt="FinVibe" className={styles.brand}/>
+   <img src="/logo/Logo _Acid Green-1.svg" alt="FinVibe" className={styles.brand}/>
    <div className={styles.language}><span>🇬🇧</span><span>EN</span><Chevron/></div>
   </div>
   <div className={styles.rule}/>
