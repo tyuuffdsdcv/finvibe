@@ -28,20 +28,31 @@ export default function PartnerRegisterPage(){
       <span className={styles.line}></span>
       <span className={styles.dot}>3</span>
     </div>
-    <h2>Account Setup</h2>
-    <form onSubmit={submit} className={styles.form}>
-     <div className={styles.two}><input placeholder="First Name *" required/><input placeholder="Last Name *" required/></div>
-     <div className={styles.control}><input type={showPassword?'text':'password'} placeholder="Password *" required/><button type="button" onClick={()=>setShowPassword(!showPassword)} aria-label="Toggle password"><Eye hidden={!showPassword}/></button></div>
-     <div className={styles.control}><input type={showConfirm?'text':'password'} placeholder="Password Confirmation *" required/><button type="button" onClick={()=>setShowConfirm(!showConfirm)} aria-label="Toggle password confirmation"><Eye hidden={!showConfirm}/></button></div>
-     <div className={styles.select}><select defaultValue="MetaTrader 5"><option>MetaTrader 5</option><option>WebTrader</option></select><Chevron/></div>
-     <div className={styles.select}><select defaultValue="USD" aria-label="Currency"><option>USD</option></select><Chevron/></div>
-     <div className={styles.dob}><span>Date Of Birth *</span><div className={styles.select}><select defaultValue=""><option value="">Year</option>{Array.from({length:70},(_,i)=><option key={i}>{2025-i}</option>)}</select><Chevron/></div><div className={styles.select}><select defaultValue=""><option value="">Month</option>{Array.from({length:12},(_,i)=><option key={i}>{String(i+1).padStart(2,'0')}</option>)}</select><Chevron/></div><div className={styles.select}><select defaultValue=""><option value="">Day</option>{Array.from({length:31},(_,i)=><option key={i}>{String(i+1).padStart(2,'0')}</option>)}</select><Chevron/></div></div>
-     <input type="email" placeholder="Email *" required/>
-     <div className={styles.action}><button type="submit">Next <span>→</span></button></div>
-     <p className={styles.login}>Already have an account? <strong>Login.</strong></p>
-     {submitted&&<p className={styles.status}>Registration flow is ready for portal integration.</p>}
-    </form>
-   </div>
+    {!submitted ? (
+     <>
+      <h2>Account Setup</h2>
+      <form onSubmit={submit} className={styles.form}>
+       <div className={styles.two}><input placeholder="First Name *" required/><input placeholder="Last Name *" required/></div>
+       <div className={styles.control}><input type={showPassword?'text':'password'} placeholder="Password *" required/><button type="button" onClick={()=>setShowPassword(!showPassword)} aria-label="Toggle password"><Eye hidden={!showPassword}/></button></div>
+       <div className={styles.control}><input type={showConfirm?'text':'password'} placeholder="Password Confirmation *" required/><button type="button" onClick={()=>setShowConfirm(!showConfirm)} aria-label="Toggle password confirmation"><Eye hidden={!showConfirm}/></button></div>
+       <div className={styles.select}><select defaultValue="MetaTrader 5"><option>MetaTrader 5</option><option>WebTrader</option></select><Chevron/></div>
+       <div className={styles.select}><select defaultValue="USD" aria-label="Currency"><option>USD</option></select><Chevron/></div>
+       <div className={styles.dob}><span>Date Of Birth *</span><div className={styles.select}><select defaultValue=""><option value="">Year</option>{Array.from({length:70},(_,i)=><option key={i}>{2025-i}</option>)}</select><Chevron/></div><div className={styles.select}><select defaultValue=""><option value="">Month</option>{Array.from({length:12},(_,i)=><option key={i}>{String(i+1).padStart(2,'0')}</option>)}</select><Chevron/></div><div className={styles.select}><select defaultValue=""><option value="">Day</option>{Array.from({length:31},(_,i)=><option key={i}>{String(i+1).padStart(2,'0')}</option>)}</select><Chevron/></div></div>
+       <input type="email" placeholder="Email *" required/>
+       <div className={styles.action}><button type="submit">Next <span>→</span></button></div>
+       <p className={styles.login}>Already have an account? <strong>Login.</strong></p>
+      </form>
+     </>
+    ) : (
+     <div className={styles.success} role="status" aria-live="polite">
+      <div className={styles.successIcon} aria-hidden="true">
+       <svg viewBox="0 0 48 48"><circle cx="24" cy="24" r="20"/><path d="m15 24 6 6 12-13"/></svg>
+      </div>
+      <h2>Thank you!</h2>
+      <p>Your request has been submitted successfully.</p>
+      <span>Our team will review your details and get back to you shortly.</span>
+     </div>
+    )}   </div>
   </section>
  </main>
 }
