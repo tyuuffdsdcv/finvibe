@@ -12,13 +12,13 @@ export default function PartnerRegisterPage(){
  return <main className={styles.page}>
   <div className={styles.background} aria-hidden="true"/>
   <div className={styles.brandBar}>
-   <img src="/logo/Logo _Acid Green-1.svg" alt="FinVibe" className={styles.brand}/>
+   <img src="/logo/Logo _Acid Green.svg" alt="FinVibe" className={styles.brand}/>
    <div className={styles.language}><span>🇬🇧</span><span>EN</span><Chevron/></div>
   </div>
   <div className={styles.rule}/>
   <section className={styles.center} aria-labelledby="registration-title">
    <div className={styles.card}>
-    <img src="/logo/Logo _Acid Green-1.svg" alt="FinVibe" className={styles.cardLogo}/>
+    <img src="/logo/Logo _Acid Green.svg" alt="FinVibe" className={styles.cardLogo}/>
     <h1 id="registration-title"><strong>Registration.</strong> <span>Use form below</span></h1>
     <p className={styles.sub}>Please fill in your details to create your partner account.</p>
     <div className={styles.progress} aria-label="Registration step 1 of 3">
