@@ -132,7 +132,7 @@
         "items": [
           {
             "label": "Login",
-            "href": null
+            "href": "/ib-portal/login"
           },
           {
             "label": "Register Now",
