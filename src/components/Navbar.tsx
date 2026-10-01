@@ -200,15 +200,6 @@ export default function Navbar() {
 
           </div>
 
-          {/* IB Portal placeholder — destination will be added when the portal page is designed. */}
-          <span
-            className="hidden lg:inline-flex items-center font-body text-sm uppercase tracking-widest text-navy/60 select-none"
-            aria-disabled="true"
-            title="IB Portal — coming soon"
-          >
-            IB Portal
-          </span>
-
           {/* CTA */}
           <div className="hidden lg:flex items-center gap-4">
             <a
@@ -306,19 +297,6 @@ export default function Navbar() {
               })}
 
             </nav>
-
-            <motion.div
-              initial={{ opacity: 0, y: 20 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ delay: 0.3 }}
-            >
-              <span
-                className="font-heading text-sm uppercase tracking-widest text-white/60 select-none"
-                aria-disabled="true"
-              >
-                IB Portal
-              </span>
-            </motion.div>
 
             <motion.div
               initial={{ opacity: 0, y: 20 }}
