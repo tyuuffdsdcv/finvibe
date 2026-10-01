@@ -150,18 +150,18 @@ export default function Pricing() {
                     <span className="block font-heading text-[clamp(2rem,4vw,4rem)] leading-[0.95] tracking-tight text-white">
                       {w}
                     </span>
-                  </div>
+                  </span>
                 ))}
-              </div>
+              </span>
               <span className="block overflow-hidden">
                 {p.heading.line2.map((w, i) => (
                   <span key={`${w}-${i}`} className="inline-block overflow-hidden mr-[0.25em] last:mr-0">
                     <span className="pc-word block font-heading text-[clamp(2rem,4vw,4rem)] leading-[0.95] tracking-tight text-white/50">
                       {w}
                     </span>
-                  </div>
+                  </span>
                 ))}
-              </div>
+              </span>
             </h2>
 
             <div className="pc-divider origin-left w-full h-px bg-white/[0.1] mb-4" />
