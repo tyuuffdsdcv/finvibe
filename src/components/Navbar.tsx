@@ -167,7 +167,7 @@ export default function Navbar() {
                     aria-controls={`nav-menu-${menu.id}`}
                     onClick={() => setOpenMenu(isOpen ? null : menu.id)}
                     onKeyDown={(event) => onTriggerKeyDown(event, menu.id)}
-                    className={`hover-line flex items-center gap-1 ${TOP_LEVEL} ${
+                    className={`hover-line flex items-center gap-1 whitespace-nowrap ${TOP_LEVEL} ${
                       isOpen ? 'text-navy' : 'text-navy/60 hover:text-navy'
                     }`}
                   >
