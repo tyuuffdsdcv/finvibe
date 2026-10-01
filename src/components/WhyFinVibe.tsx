@@ -95,21 +95,23 @@ export default function WhyFinVibe() {
           {wf.eyebrow}
         </p>
 
-        <div className="overflow-hidden mb-3">
-          <div className="clip-line overflow-hidden inline-block">
-            <span className="why-heading-word block font-heading text-[clamp(2.2rem,5vw,5rem)] leading-[0.95] tracking-tight text-white">
-              {wf.heading.line1}
+        <h2 className="mb-8">
+          <span className="block overflow-hidden mb-3">
+            <span className="clip-line overflow-hidden inline-block">
+              <span className="why-heading-word block font-heading text-[clamp(2.2rem,5vw,5rem)] leading-[0.95] tracking-tight text-white">
+                {wf.heading.line1}
+              </span>
             </span>
-          </div>
-        </div>
+          </span>
 
-        <div className="overflow-hidden mb-8">
-          <div className="clip-line overflow-hidden inline-block">
-            <span className="why-heading-word block font-heading text-[clamp(2.2rem,5vw,5rem)] leading-[0.95] tracking-tight text-lime">
-              {wf.heading.line2}
+          <span className="block overflow-hidden">
+            <span className="clip-line overflow-hidden inline-block">
+              <span className="why-heading-word block font-heading text-[clamp(2.2rem,5vw,5rem)] leading-[0.95] tracking-tight text-lime">
+                {wf.heading.line2}
+              </span>
             </span>
-          </div>
-        </div>
+          </span>
+        </h2>
 
         <p className="why-body font-body text-white/40 text-base leading-relaxed max-w-xl mx-auto">
           {wf.subtext}
