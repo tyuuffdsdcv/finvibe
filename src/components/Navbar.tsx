@@ -144,7 +144,7 @@ export default function Navbar() {
             : 'py-6 bg-white shadow-sm border-b border-gray-100'
         }`}
       >
-        <div className="max-w-[1440px] mx-auto px-6 md:px-12 lg:px-24 flex items-center justify-between">
+        <div className="max-w-[1440px] mx-auto px-6 md:px-12 lg:px-24 flex items-center gap-8 lg:gap-10">
           {/* Logo */}
           <Link href="/" className="flex items-center" aria-label="FinVibe Capital — home">
             <img src="/logo/Logo _Acid Green-1.svg" alt="FinVibe" className="h-9 w-auto" />
@@ -153,7 +153,7 @@ export default function Navbar() {
           {/* Desktop links. The switch is lg, not md: four dropdown triggers
               plus both CTAs overflow the row between 768px and ~860px, so
               tablet widths use the accordion instead. */}
-          <div ref={desktopNavRef} className="hidden lg:flex items-center gap-8">
+          <div ref={desktopNavRef} className="hidden lg:flex flex-1 items-center justify-center gap-6 xl:gap-8">
             {HEADER_MENUS.map((menu) => {
               const isOpen = openMenu === menu.id
               return (
@@ -201,7 +201,7 @@ export default function Navbar() {
           </div>
 
           {/* CTA */}
-          <div className="hidden lg:flex items-center gap-4">
+          <div className="hidden lg:flex shrink-0 items-center gap-4">
             <a
               href={ACCOUNT_URLS.login}
               target="_blank"
