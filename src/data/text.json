@@ -132,11 +132,11 @@
         "items": [
           {
             "label": "Login",
-            "href": "/ib-portal/login"
+            "href": "https://finvibescapital-ib.ibcommissions.com/login"
           },
           {
             "label": "Register Now",
-            "href": "/ib-portal/register"
+            "href": "https://finvibescapital-ib.ibcommissions.com/register"
           }
         ]
       },
