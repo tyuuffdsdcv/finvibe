@@ -172,6 +172,19 @@ export default function Footer() {
                 {button.label}
               </a>
             ))}
+            <a
+              href="https://webtrade.finvibescapital.com/terminal?utm_campaign=webterminal&utm_source=finvibescapital.com&mode=demo&lang=en&theme-mode=0&theme=greenRed&marketwatch=XAUUSD,XAGUSD%2CEURUSD%2CGBPUSD%2CUSDCHF%2CUSOIL%2CUKOIL%2CDJ30"
+              target="_blank"
+              rel="noopener noreferrer"
+              aria-label="Open WebTrader"
+              className="group flex items-center gap-2 border border-black/15 text-black/55 hover:border-navy hover:text-navy font-heading text-xs uppercase tracking-widest px-5 py-2.5 transition-all duration-300"
+            >
+              <svg className="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+                <circle cx="12" cy="12" r="9" />
+                <path d="M3 12h18M12 3a14.7 14.7 0 0 1 0 18M12 3a14.7 14.7 0 0 0 0 18" />
+              </svg>
+              WebTrader
+            </a>
           </div>
         </div>
       </div>
