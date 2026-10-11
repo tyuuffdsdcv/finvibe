@@ -261,7 +261,7 @@ export default function Pricing() {
                 </div>
               ) : null}
 
-              {/* Stats rows */
+              {/* Stats rows */}
               {(plan.spreads || plan.commission || plan.leverage || plan.tradeSize || plan.swap) && (
                 <div className={`divide-y mb-6 ${plan.highlighted ? 'divide-white/[0.08]' : 'divide-white/[0.07]'}`}>
                   {plan.spreads && (
