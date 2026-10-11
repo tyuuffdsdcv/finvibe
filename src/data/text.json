@@ -414,6 +414,28 @@
         "tradeSize": "From 0.01",
         "swap": "Free For 14 Days",
         "highlighted": false
+      },
+      {
+        "name": "Platinum",
+        "deposit": "$150,000",
+        "spreads": null,
+        "commission": null,
+        "leverage": null,
+        "tradeSize": null,
+        "swap": null,
+        "highlighted": false
+      },
+      {
+        "name": "Bullion",
+        "deposit": null,
+        "spreads": null,
+        "commission": null,
+        "leverage": null,
+        "tradeSize": null,
+        "swap": null,
+        "detailLabel": "Trading",
+        "detail": "Physical Gold",
+        "highlighted": false
       }
     ]
   },
