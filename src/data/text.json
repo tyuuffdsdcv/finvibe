@@ -383,6 +383,8 @@
         "leverage": "Dynamic",
         "tradeSize": "From 0.01",
         "swap": null,
+        "detailLabel": null,
+        "detail": null,
         "highlighted": false
       },
       {
@@ -393,6 +395,8 @@
         "leverage": "Dynamic",
         "tradeSize": "From 0.01",
         "swap": null,
+        "detailLabel": null,
+        "detail": null,
         "highlighted": true
       },
       {
@@ -403,6 +407,8 @@
         "leverage": "Dynamic",
         "tradeSize": "From 0.01",
         "swap": null,
+        "detailLabel": null,
+        "detail": null,
         "highlighted": false
       },
       {
@@ -413,6 +419,8 @@
         "leverage": "Up to 1:500",
         "tradeSize": "From 0.01",
         "swap": "Free For 14 Days",
+        "detailLabel": null,
+        "detail": null,
         "highlighted": false
       },
       {
@@ -423,6 +431,8 @@
         "leverage": null,
         "tradeSize": null,
         "swap": null,
+        "detailLabel": null,
+        "detail": null,
         "highlighted": false
       },
       {
