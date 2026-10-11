@@ -7,10 +7,24 @@ import t from '@/data/text.json'
 gsap.registerPlugin(ScrollTrigger)
 
 const p = t.pricing
-const PLANS = p.plans.map(plan => ({ ...plan, depositLabel: p.labels.minimumDeposit, features: [] as string[] }))
+const PLANS = p.plans.map((plan) => ({
+  ...plan,
+  depositLabel: p.labels.minimumDeposit,
+  features: [] as string[],
+  detailLabel: 'detailLabel' in plan ? plan.detailLabel : null,
+  detail: 'detail' in plan ? plan.detail : null,
+}))
 
 export default function Pricing() {
   const sectionRef = useRef<HTMLDivElement>(null)
+  const cardsRef = useRef<HTMLDivElement>(null)
+
+  const scrollCards = (direction: number) => {
+    cardsRef.current?.scrollBy({
+      left: direction * cardsRef.current.clientWidth * 0.8,
+      behavior: 'smooth',
+    })
+  }
 
   useEffect(() => {
     const ctx = gsap.context(() => {
@@ -182,12 +196,29 @@ export default function Pricing() {
           />
         </div>
 
-        {/* Cards */}
-        <div className="w-full pc-cards grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 gap-5 lg:gap-7">
+        {/* Cards carousel */}
+        <div className="relative w-full">
+          <button
+            type="button"
+            aria-label="Previous account types"
+            onClick={() => scrollCards(-1)}
+            className="absolute left-2 top-1/2 z-20 hidden -translate-y-1/2 rounded-full border border-white/15 bg-navy/80 p-2 text-white/70 backdrop-blur-md transition-colors hover:border-lime hover:text-lime sm:block xl:-left-5"
+          >
+            <svg className="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M15 18l-6-6 6-6" /></svg>
+          </button>
+          <button
+            type="button"
+            aria-label="Next account types"
+            onClick={() => scrollCards(1)}
+            className="absolute right-2 top-1/2 z-20 hidden -translate-y-1/2 rounded-full border border-white/15 bg-navy/80 p-2 text-white/70 backdrop-blur-md transition-colors hover:border-lime hover:text-lime sm:block xl:-right-5"
+          >
+            <svg className="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M9 18l6-6-6-6" /></svg>
+          </button>
+          <div ref={cardsRef} className="w-full pc-cards flex gap-5 lg:gap-7 overflow-x-auto snap-x snap-mandatory scroll-smooth pb-2 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
           {PLANS.map((plan) => (
             <div
               key={plan.name}
-              className={`pc-card relative border flex flex-col p-6 md:p-7 lg:p-8 transition-transform duration-300 hover:scale-[1.04] hover:z-10 ${
+              className={`pc-card relative shrink-0 snap-start w-[85%] sm:w-[calc(50%-0.625rem)] xl:w-[calc(25%-1.3125rem)] border flex flex-col p-6 md:p-7 lg:p-8 transition-transform duration-300 hover:scale-[1.02] hover:z-10 ${
                 plan.highlighted
                   ? 'bg-navy border-lime/30 shadow-2xl'
                   : 'bg-white/[0.04] border-white/[0.1]'
@@ -209,17 +240,28 @@ export default function Pricing() {
                 </h3>
               </div>
 
-              {/* Deposit */}
-              <div className="pc-row mb-6">
-                <div className={`font-body text-[10px] uppercase tracking-widest mb-1 ${plan.highlighted ? 'text-white/40' : 'text-white/35'}`}>
-                  {plan.depositLabel}
+              {/* Deposit / special account detail */}
+              {plan.deposit ? (
+                <div className="pc-row mb-6">
+                  <div className={`font-body text-[10px] uppercase tracking-widest mb-1 ${plan.highlighted ? 'text-white/40' : 'text-white/35'}`}>
+                    {plan.depositLabel}
+                  </div>
+                  <div className="font-heading text-[clamp(1.8rem,3.5vw,2.6rem)] leading-none text-lime">
+                    {plan.deposit}
+                  </div>
                 </div>
-                <div className={`font-heading text-[clamp(1.8rem,3.5vw,2.6rem)] leading-none ${plan.highlighted ? 'text-lime' : 'text-lime'}`}>
-                  {plan.deposit}
+              ) : plan.detail ? (
+                <div className="pc-row mb-6">
+                  <div className="font-body text-[10px] uppercase tracking-widest mb-1 text-white/35">
+                    {plan.detailLabel}
+                  </div>
+                  <div className="font-heading text-lg md:text-xl leading-tight text-lime">
+                    {plan.detail}
+                  </div>
                 </div>
-              </div>
+              ) : null}
 
-              {/* Stats rows */}
+              {/* Stats rows */
               {(plan.spreads || plan.commission || plan.leverage || plan.tradeSize || plan.swap) && (
                 <div className={`divide-y mb-6 ${plan.highlighted ? 'divide-white/[0.08]' : 'divide-white/[0.07]'}`}>
                   {plan.spreads && (
@@ -284,6 +326,7 @@ export default function Pricing() {
               </div>
             </div>
           ))}
+          </div>
         </div>
 
       </div>
