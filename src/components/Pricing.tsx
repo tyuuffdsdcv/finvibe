@@ -225,7 +225,7 @@ export default function Pricing() {
               }`}
             >
               {plan.highlighted && (
-                <div className="absolute -top-3.5 left-8">
+                <div className="absolute top-0 left-8">
                   <span className="bg-lime text-navy font-heading text-[10px] uppercase tracking-widest px-3 py-1">
                     {p.mostPopular}
                   </span>
