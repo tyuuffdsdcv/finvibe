@@ -143,7 +143,7 @@ export default function Pricing() {
   // `accounts` is the destination for the Accounts menu in the header and
   // footer: this section already lists Standard, VIP, Raw and Islamic.
   return (
-    <section ref={sectionRef} id="accounts" className="relative bg-navy overflow-hidden">
+    <section ref={sectionRef} id="accounts" className="relative bg-navy overflow-x-clip overflow-y-visible">
 
       {/* Ambient glow */}
       <div className="absolute top-0 left-0 w-[500px] h-[500px] rounded-full bg-white/[0.04] blur-[120px] pointer-events-none" />
@@ -214,7 +214,7 @@ export default function Pricing() {
           >
             <svg className="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M9 18l6-6-6-6" /></svg>
           </button>
-          <div ref={cardsRef} className="w-full pc-cards flex gap-5 lg:gap-7 overflow-x-auto snap-x snap-mandatory scroll-smooth pb-2 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
+          <div ref={cardsRef} className="w-full pc-cards flex gap-5 lg:gap-7 overflow-x-auto snap-x snap-mandatory scroll-smooth pb-6 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
           {PLANS.map((plan) => (
             <div
               key={plan.name}
