@@ -1,4 +1,14 @@
+import type { Metadata } from 'next'
 import Link from 'next/link'
+import Navbar from '@/components/Navbar'
+import Footer from '@/components/Footer'
+import { buildPageMetadata } from '@/lib/page-metadata'
+
+export const metadata: Metadata = buildPageMetadata({
+  path: '/privacy-policy',
+  title: 'Privacy Policy | FinVibe Capital',
+  description: 'Learn how Fin Vibes Capital Limited collects, uses, stores, discloses, and protects personal information.',
+})
 
 const sections = [
   { id: 'introduction', label: '1. Introduction' },
@@ -97,7 +107,9 @@ function Section({
 
 export default function PrivacyPolicyPage() {
   return (
-    <main className="bg-white text-navy">
+    <>
+      <Navbar />
+      <main className="bg-white text-navy">
       <section className="relative overflow-hidden bg-navy">
         <div className="absolute inset-0 bg-grid opacity-20" aria-hidden="true" />
         <div className="absolute right-[-10%] top-[-35%] h-[420px] w-[420px] rounded-full bg-lime/10 blur-[100px]" aria-hidden="true" />
@@ -455,6 +467,8 @@ export default function PrivacyPolicyPage() {
           </section>
         </article>
       </div>
-    </main>
+      </main>
+      <Footer />
+    </>
   )
 }
