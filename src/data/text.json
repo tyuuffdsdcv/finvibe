@@ -426,11 +426,11 @@
       {
         "name": "Platinum",
         "deposit": "$150,000",
-        "spreads": null,
-        "commission": null,
-        "leverage": null,
-        "tradeSize": null,
-        "swap": null,
+        "spreads": "Standard",
+        "commission": "0",
+        "leverage": "Up to 1:500",
+        "tradeSize": "From 0.01",
+        "swap": "Free For 14 Days",
         "detailLabel": null,
         "detail": null,
         "highlighted": false
@@ -438,11 +438,11 @@
       {
         "name": "Bullion",
         "deposit": null,
-        "spreads": null,
-        "commission": null,
-        "leverage": null,
-        "tradeSize": null,
-        "swap": null,
+        "spreads": "Standard",
+        "commission": "0",
+        "leverage": "Up to 1:500",
+        "tradeSize": "From 0.01",
+        "swap": "Free For 14 Days",
         "detailLabel": "Trading",
         "detail": "Physical Gold",
         "highlighted": false
