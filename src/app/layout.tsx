@@ -5,7 +5,6 @@ import './globals.css'
 import SmoothScroll from '@/components/SmoothScroll'
 import JsonLd from '@/components/JsonLd'
 import { organizationSchema, webSiteSchema } from '@/lib/structured-data'
-import { SPLASH_SESSION_SCRIPT } from '@/lib/splash-session'
 
 const syne = Syne({
   subsets: ['latin'],
@@ -45,7 +44,6 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
   return (
     <html lang="en" className={`${syne.variable} ${dm.variable}`}>
       <body suppressHydrationWarning>
-        <Script id="finvibe-splash-session" strategy="beforeInteractive">{SPLASH_SESSION_SCRIPT}</Script>
         <JsonLd data={[organizationSchema, webSiteSchema]} />
 
         <Script src="https://www.googletagmanager.com/gtag/js?id=G-YL0KLNGDM2" strategy="afterInteractive" />
@@ -68,7 +66,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
 
         {/* Chatwoot website live chat */}
         <Script id="chatwoot-chat-widget" strategy="afterInteractive">
-          {`
+          {\`
             (function(d,t) {
               var BASE_URL = "https://chat.finvibescapital.com";
 
@@ -91,7 +89,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
                 });
               };
             })(document, "script");
-          `}
+          \`}
         </Script>
       </body>
     </html>
