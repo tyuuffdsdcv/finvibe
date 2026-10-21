@@ -66,7 +66,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
 
         {/* Chatwoot website live chat */}
         <Script id="chatwoot-chat-widget" strategy="afterInteractive">
-          {\`
+          {`
             (function(d,t) {
               var BASE_URL = "https://chat.finvibescapital.com";
 
@@ -89,7 +89,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
                 });
               };
             })(document, "script");
-          \`}
+          `}
         </Script>
       </body>
     </html>
