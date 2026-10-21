@@ -1,4 +1,3 @@
-import LockGate from '@/components/LockGate'
 import Navbar from '@/components/Navbar'
 import Hero from '@/components/old-hero'
 import About from '@/components/About'
@@ -47,24 +46,22 @@ export default function Home() {
     <>
       <JsonLd data={jsonLd} />
       <Navbar />
-      <LockGate>
-        <main>
-          <Hero />
-          <LiveRates />
-          <About />
-          <Markets />
-          <Pricing />
-          <KeySection />
-          <CircuitSection />
-          <WhyFinVibe />
-          <Partners />
-          <CTA />
-          <ReutersNews />
-          <HomeFAQ />
-          <RiskDisclaimer />
-        </main>
-        <Footer />
-      </LockGate>
+      <main>
+        <Hero />
+        <LiveRates />
+        <About />
+        <Markets />
+        <Pricing />
+        <KeySection />
+        <CircuitSection />
+        <WhyFinVibe />
+        <Partners />
+        <CTA />
+        <ReutersNews />
+        <HomeFAQ />
+        <RiskDisclaimer />
+      </main>
+      <Footer />
     </>
   )
 }
