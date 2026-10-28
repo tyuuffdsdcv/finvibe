@@ -430,9 +430,9 @@
         "commission": "0",
         "leverage": "Up to 1:500",
         "tradeSize": "From 0.01",
-        "swap": "Free For 14 Days",
-        "detailLabel": null,
-        "detail": null,
+        "swap": null,
+        "detailLabel": "Designed For",
+        "detail": "High-Net-Worth Investors",
         "highlighted": false
       },
       {
@@ -440,9 +440,9 @@
         "deposit": null,
         "spreads": "Standard",
         "commission": "0",
-        "leverage": "Up to 1:500",
+        "leverage": "Dynamic",
         "tradeSize": "From 0.01",
-        "swap": "Free For 14 Days",
+        "swap": null,
         "detailLabel": "Trading",
         "detail": "Physical Gold",
         "highlighted": false
