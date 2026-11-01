@@ -48,9 +48,9 @@ export default function ChatwootLauncher() {
       type="button"
       className="finvibe-chatwoot-launcher"
       onClick={openChat}
-      aria-label="Start trading — open live chat"
+      aria-label="Let’s talk — open live chat"
     >
-      <span>START TRADING</span>
+      <span>Let’s Talk</span>
       <span className="finvibe-chatwoot-launcher__arrow" aria-hidden="true">
         →
       </span>
