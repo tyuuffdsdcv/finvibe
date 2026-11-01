@@ -48,12 +48,12 @@ export default function ChatwootLauncher() {
       type="button"
       className="finvibe-chatwoot-launcher"
       onClick={openChat}
-      aria-label="Let’s talk — open live chat"
+      aria-label="Start trading — open live chat"
     >
-      <span>Let’s Talk</span>
-      <span className="finvibe-chatwoot-launcher__arrow" aria-hidden="true">
-        →
-      </span>
+      <svg className="finvibe-chatwoot-launcher__icon" viewBox="0 0 24 24" aria-hidden="true">
+        <path d="M12 3C6.9 3 3 6.6 3 11c0 2.1.9 4 2.5 5.3L5 21l4.8-2c.7.2 1.4.3 2.2.3 5.1 0 9-3.6 9-8.3S17.1 3 12 3Z" fill="currentColor" />
+      </svg>
+      <span>START TRADING</span>
     </button>
   )
 }
