@@ -29,7 +29,6 @@ function Chevron({ className = '' }: { className?: string }) {
 
 export default function Navbar() {
   const [scrolled, setScrolled] = useState(false)
-  const [hidden, setHidden] = useState(false)
   const [entered, setEntered] = useState(false)
   const [menuOpen, setMenuOpen] = useState(false)
   /** id of the open desktop dropdown, or null. Only one may be open at a time. */
@@ -46,14 +45,6 @@ export default function Navbar() {
     const onScroll = () => {
       const currentY = window.scrollY
       setScrolled(currentY > 60)
-      if (currentY > lastY && currentY > 80) {
-        setHidden(true)
-        // The bar slides out of view on scroll-down; an open panel would ride
-        // out with it, so it is dismissed alongside.
-        setOpenMenu(null)
-      } else {
-        setHidden(false)
-      }
       lastY = currentY
     }
     window.addEventListener('scroll', onScroll, { passive: true })
@@ -135,13 +126,13 @@ export default function Navbar() {
       <motion.nav
         aria-label="Primary"
         initial={{ y: -80, opacity: 0 }}
-        animate={{ y: hidden ? '-100%' : 0, opacity: hidden ? 0 : 1 }}
+        animate={{ y: 0, opacity: 1 }}
         transition={{ duration: entered ? 0.4 : 0.6, delay: entered ? 0 : 0.1, ease: [0.16, 1, 0.3, 1] }}
         onAnimationComplete={() => setEntered(true)}
         className={`fixed top-0 left-0 right-0 z-50 transition-all duration-500 ${
           scrolled
-            ? 'py-3 bg-white shadow-sm border-b border-gray-100'
-            : 'py-6 bg-white shadow-sm border-b border-gray-100'
+            ? 'py-3 bg-transparent'
+            : 'py-6 bg-transparent'
         }`}
       >
         <div className="max-w-[1440px] mx-auto px-6 md:px-12 lg:px-24 flex items-center gap-8 lg:gap-10">
@@ -168,7 +159,7 @@ export default function Navbar() {
                     onClick={() => setOpenMenu(isOpen ? null : menu.id)}
                     onKeyDown={(event) => onTriggerKeyDown(event, menu.id)}
                     className={`hover-line flex items-center gap-1 whitespace-nowrap ${TOP_LEVEL} ${
-                      isOpen ? 'text-navy' : 'text-navy/60 hover:text-navy'
+                      isOpen ? 'text-lime' : 'text-white/80 hover:text-lime'
                     }`}
                   >
                     {menu.label}
@@ -229,7 +220,7 @@ export default function Navbar() {
             aria-expanded={menuOpen}
             aria-controls="mobile-menu"
           >
-            <span className={`block w-6 h-px bg-navy transition-all duration-300 ${menuOpen ? 'rotate-45 translate-y-2' : ''}`} />
+            <span className={`block w-6 h-px bg-white transition-all duration-300 ${menuOpen ? 'rotate-45 translate-y-2' : ''}`} />
             <span className={`block w-6 h-px bg-navy transition-all duration-300 ${menuOpen ? 'opacity-0' : ''}`} />
             <span className={`block w-6 h-px bg-navy transition-all duration-300 ${menuOpen ? '-rotate-45 -translate-y-2' : ''}`} />
           </button>
