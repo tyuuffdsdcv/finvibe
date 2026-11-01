@@ -138,7 +138,7 @@ export default function Navbar() {
         <div className="max-w-[1440px] mx-auto px-6 md:px-12 lg:px-24 flex items-center gap-8 lg:gap-10">
           {/* Logo */}
           <Link href="/" className="flex items-center" aria-label="FinVibe Capital — home">
-            <img src="/logo/Logo _Acid Green-1.svg" alt="FinVibe" className="h-9 w-auto" />
+            <img src="/logo/Logo _Acid Green-1.svg" alt="FinVibe" className="h-9 w-auto brightness-0 invert" />
           </Link>
 
           {/* Desktop links. The switch is lg, not md: four dropdown triggers
