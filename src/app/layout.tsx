@@ -4,6 +4,7 @@ import { Syne, DM_Sans } from 'next/font/google'
 import './globals.css'
 import SmoothScroll from '@/components/SmoothScroll'
 import JsonLd from '@/components/JsonLd'
+import ChatwootLauncher from '@/components/ChatwootLauncher'
 import { organizationSchema, webSiteSchema } from '@/lib/structured-data'
 
 const syne = Syne({
@@ -63,6 +64,8 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         `}</Script>
 
         <SmoothScroll>{children}</SmoothScroll>
+
+        <ChatwootLauncher />
 
         {/* Chatwoot website live chat */}
         <Script id="chatwoot-chat-widget" strategy="afterInteractive">
