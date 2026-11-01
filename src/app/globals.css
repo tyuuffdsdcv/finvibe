@@ -297,3 +297,59 @@ mark.hl {
     letter-spacing: 3px;
   }
 }
+
+
+/* ── Custom Chatwoot START TRADING launcher ─────── */
+#finvibe-chatwoot-launcher {
+  position: fixed;
+  right: 32px;
+  bottom: 32px;
+  z-index: 2147483000;
+  width: 296px;
+  min-height: 74px;
+  padding: 0 28px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 18px;
+  border: 0;
+  border-radius: 0;
+  background: #ceff00;
+  color: #000d38;
+  font-family: var(--font-body), sans-serif;
+  font-size: 14px;
+  font-weight: 500;
+  letter-spacing: 4px;
+  line-height: 1;
+  cursor: pointer;
+  transition: background-color .25s ease, transform .25s ease;
+}
+#finvibe-chatwoot-launcher:hover {
+  background: #d8ff33;
+}
+#finvibe-chatwoot-launcher:focus-visible {
+  outline: 2px solid #fff;
+  outline-offset: 4px;
+}
+.finvibe-chatwoot-arrow {
+  display: inline-block;
+  font-size: 22px;
+  line-height: 1;
+  letter-spacing: 0;
+  transition: transform .25s ease;
+}
+#finvibe-chatwoot-launcher:hover .finvibe-chatwoot-arrow {
+  transform: translateX(5px);
+}
+@media (max-width: 640px) {
+  #finvibe-chatwoot-launcher {
+    right: 16px;
+    bottom: 16px;
+    width: auto;
+    min-width: 220px;
+    min-height: 60px;
+    padding: 0 20px;
+    font-size: 12px;
+    letter-spacing: 3px;
+  }
+}
