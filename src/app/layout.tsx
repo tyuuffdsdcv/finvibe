@@ -74,7 +74,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
               var BASE_URL = "https://chat.finvibescapital.com";
 
               window.chatwootSettings = {
-                hideMessageBubble: false,
+                hideMessageBubble: true,
                 position: "right",
                 locale: "en",
                 type: "expanded_bubble",
@@ -92,6 +92,34 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
                 });
               };
             })(document, "script");
+          `}
+        </Script>
+
+        
+        {/* Custom FinVibe START TRADING launcher for Chatwoot */}
+        <Script id="finvibe-custom-chatwoot-launcher" strategy="afterInteractive">
+          {`
+            (function () {
+              function mountLauncher() {
+                if (document.getElementById('finvibe-chatwoot-launcher')) return;
+                var button = document.createElement('button');
+                button.id = 'finvibe-chatwoot-launcher';
+                button.type = 'button';
+                button.setAttribute('aria-label', 'Open live chat');
+                button.innerHTML = '<span>START TRADING</span><span class="finvibe-chatwoot-arrow" aria-hidden="true">→</span>';
+                button.addEventListener('click', function () {
+                  if (window.$chatwoot && typeof window.$chatwoot.toggle === 'function') {
+                    window.$chatwoot.toggle('open');
+                  }
+                });
+                document.body.appendChild(button);
+              }
+              if (document.readyState === 'loading') {
+                document.addEventListener('DOMContentLoaded', mountLauncher, { once: true });
+              } else {
+                mountLauncher();
+              }
+            })();
           `}
         </Script>
       </body>
