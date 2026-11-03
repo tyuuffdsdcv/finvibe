@@ -257,27 +257,29 @@ mark.hl {
 /* ── Custom FinVibe Chatwoot launcher ────────────── */
 .finvibe-chatwoot-launcher {
   position: fixed;
-  right: 30px;
-  bottom: 30px;
+  right: 24px;
+  bottom: 24px;
   z-index: 9999;
   display: inline-flex;
-  width: min(535px, calc(100vw - 40px));
-  min-height: 144px;
+  width: auto;
+  max-width: calc(100vw - 40px);
+  min-height: 76px;
   align-items: center;
   justify-content: space-between;
-  gap: 24px;
-  padding: 20px 34px 20px 54px;
+  gap: 18px;
+  padding: 12px 18px 12px 28px;
   border: 0;
   border-radius: 9999px;
   background: #c7ff00;
   color: #000d38;
   font-family: var(--font-dm), 'DM Sans', sans-serif;
-  font-size: clamp(20px, 2.6vw, 38px);
+  font-size: 21px;
   font-weight: 600;
   letter-spacing: -0.035em;
   line-height: 1;
   white-space: nowrap;
   cursor: pointer !important;
+  box-shadow: 0 8px 24px rgba(0, 13, 56, 0.18);
   transition: background-color 180ms ease, transform 180ms ease;
 }
 .finvibe-chatwoot-launcher:hover {
@@ -286,9 +288,9 @@ mark.hl {
 }
 .finvibe-chatwoot-launcher__icon {
   display: flex;
-  width: 76px;
-  height: 76px;
-  flex: 0 0 76px;
+  width: 48px;
+  height: 48px;
+  flex: 0 0 48px;
   align-items: center;
   justify-content: center;
   border-radius: 50%;
@@ -297,30 +299,30 @@ mark.hl {
   transition: transform 200ms ease;
 }
 .finvibe-chatwoot-launcher__icon svg {
-  width: 34px;
-  height: 34px;
+  width: 23px;
+  height: 23px;
 }
 .finvibe-chatwoot-launcher:hover .finvibe-chatwoot-launcher__icon {
   transform: rotate(45deg);
 }
 @media (max-width: 640px) {
   .finvibe-chatwoot-launcher {
-    right: 20px;
-    bottom: 20px;
-    width: calc(100vw - 40px);
-    min-height: 82px;
-    gap: 14px;
-    padding: 12px 16px 12px 24px;
-    font-size: clamp(18px, 5vw, 24px);
+    right: 16px;
+    bottom: 16px;
+    max-width: calc(100vw - 32px);
+    min-height: 64px;
+    gap: 12px;
+    padding: 9px 12px 9px 20px;
+    font-size: 17px;
     letter-spacing: -0.03em;
   }
   .finvibe-chatwoot-launcher__icon {
-    width: 52px;
-    height: 52px;
-    flex-basis: 52px;
+    width: 42px;
+    height: 42px;
+    flex-basis: 42px;
   }
   .finvibe-chatwoot-launcher__icon svg {
-    width: 25px;
-    height: 25px;
+    width: 20px;
+    height: 20px;
   }
 }
