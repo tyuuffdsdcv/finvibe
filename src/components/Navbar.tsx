@@ -130,15 +130,13 @@ export default function Navbar() {
         transition={{ duration: entered ? 0.4 : 0.6, delay: entered ? 0 : 0.1, ease: [0.16, 1, 0.3, 1] }}
         onAnimationComplete={() => setEntered(true)}
         className={`fixed top-0 left-0 right-0 z-50 transition-all duration-500 ${
-          scrolled
-            ? 'py-3 bg-transparent'
-            : 'py-6 bg-transparent'
+          scrolled ? 'py-3' : 'py-5'
         }`}
       >
-        <div className="max-w-[1440px] mx-auto px-6 md:px-12 lg:px-24 flex items-center gap-8 lg:gap-10">
+        <div className="max-w-[1600px] mx-auto mx-4 sm:mx-6 lg:mx-8 flex items-center gap-5 lg:gap-8 rounded-full border border-white/35 bg-[rgba(13,27,57,0.48)] px-5 py-3 shadow-[0_12px_36px_rgba(0,13,56,0.20)] ring-1 ring-white/10 backdrop-blur-md supports-[backdrop-filter]:bg-[rgba(13,27,57,0.42)]">
           {/* Logo */}
           <Link href="/" className="flex items-center" aria-label="FinVibe Capital — home">
-            <img src="/logo/Logo _Acid Green-1.svg" alt="FinVibe" className="h-9 w-auto brightness-0 invert" />
+            <img src="/logo/Logo _Acid Green-1.svg" alt="FinVibe" className="h-9 md:h-10 w-auto brightness-0 invert" />
           </Link>
 
           {/* Desktop links. The switch is lg, not md: four dropdown triggers
@@ -197,7 +195,7 @@ export default function Navbar() {
               href={ACCOUNT_URLS.login}
               target="_blank"
               rel="noopener noreferrer"
-              className="bg-navy text-white font-heading text-xs uppercase tracking-widest px-6 py-3 hover:bg-navy/90 transition-colors duration-300"
+              className="bg-transparent text-white font-heading text-xs uppercase tracking-widest px-5 py-3 rounded-full hover:text-lime transition-colors duration-300"
             >
               Login
             </a>
@@ -205,7 +203,7 @@ export default function Navbar() {
               href={ACCOUNT_URLS.register}
               target="_blank"
               rel="noopener noreferrer"
-              className="group flex items-center gap-2 bg-lime text-navy font-heading text-xs uppercase tracking-widest px-6 py-3 hover:bg-white transition-colors duration-300"
+              className="group flex items-center gap-2 bg-lime text-navy font-heading text-xs uppercase tracking-widest px-6 py-3 rounded-full hover:bg-white transition-colors duration-300"
             >
               {NAV_CTA}
               <span className="transform group-hover:translate-x-1 transition-transform duration-300">→</span>
@@ -221,8 +219,8 @@ export default function Navbar() {
             aria-controls="mobile-menu"
           >
             <span className={`block w-6 h-px bg-white transition-all duration-300 ${menuOpen ? 'rotate-45 translate-y-2' : ''}`} />
-            <span className={`block w-6 h-px bg-navy transition-all duration-300 ${menuOpen ? 'opacity-0' : ''}`} />
-            <span className={`block w-6 h-px bg-navy transition-all duration-300 ${menuOpen ? '-rotate-45 -translate-y-2' : ''}`} />
+            <span className={`block w-6 h-px bg-white transition-all duration-300 ${menuOpen ? 'opacity-0' : ''}`} />
+            <span className={`block w-6 h-px bg-white transition-all duration-300 ${menuOpen ? '-rotate-45 -translate-y-2' : ''}`} />
           </button>
         </div>
       </motion.nav>
