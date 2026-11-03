@@ -278,12 +278,7 @@ mark.hl {
   transition: background-color 180ms ease, transform 180ms ease;
 }
 .finvibe-chatwoot-launcher__label {
-  font-family: var(--font-heading), 'Syne', sans-serif !important;
-  font-size: 11px !important;
-  font-weight: 300 !important;
-  letter-spacing: 0.2em !important;
-  line-height: 1 !important;
-  text-transform: uppercase !important;
+  line-height: 1;
 }
 .finvibe-chatwoot-launcher:hover {
   background: #d8ff38;
@@ -318,8 +313,7 @@ mark.hl {
     padding: 7px 10px 7px 16px;
   }
   .finvibe-chatwoot-launcher__label {
-    font-size: 10px !important;
-    letter-spacing: 0.18em !important;
+    font-size: 10px;
   }
   .finvibe-chatwoot-launcher__icon {
     width: 34px;
