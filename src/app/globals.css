@@ -263,44 +263,47 @@ mark.hl {
   display: inline-flex;
   width: auto;
   max-width: calc(100vw - 40px);
-  min-height: 76px;
+  min-height: 52px;
   align-items: center;
   justify-content: space-between;
-  gap: 18px;
-  padding: 12px 18px 12px 28px;
+  gap: 12px;
+  padding: 8px 12px 8px 20px;
   border: 0;
   border-radius: 9999px;
-  background: #c7ff00;
+  background: #ceff00;
   color: #000d38;
-  font-family: var(--font-dm), 'DM Sans', sans-serif;
-  font-size: 21px;
-  font-weight: 600;
-  letter-spacing: -0.035em;
-  line-height: 1;
-  white-space: nowrap;
   cursor: pointer !important;
+  white-space: nowrap;
   box-shadow: 0 8px 24px rgba(0, 13, 56, 0.18);
   transition: background-color 180ms ease, transform 180ms ease;
 }
+.finvibe-chatwoot-launcher__label {
+  font-family: var(--font-heading), 'Syne', sans-serif;
+  font-size: 11px;
+  font-weight: 300;
+  letter-spacing: 0.2em;
+  line-height: 1;
+  text-transform: uppercase;
+}
 .finvibe-chatwoot-launcher:hover {
-  background: #d5ff38;
+  background: #d8ff38;
   transform: translateY(-2px);
 }
 .finvibe-chatwoot-launcher__icon {
   display: flex;
-  width: 48px;
-  height: 48px;
-  flex: 0 0 48px;
+  width: 36px;
+  height: 36px;
+  flex: 0 0 36px;
   align-items: center;
   justify-content: center;
   border-radius: 50%;
   background: #000d38;
-  color: #c7ff00;
+  color: #ceff00;
   transition: transform 200ms ease;
 }
 .finvibe-chatwoot-launcher__icon svg {
-  width: 23px;
-  height: 23px;
+  width: 18px;
+  height: 18px;
 }
 .finvibe-chatwoot-launcher:hover .finvibe-chatwoot-launcher__icon {
   transform: rotate(45deg);
@@ -310,19 +313,21 @@ mark.hl {
     right: 16px;
     bottom: 16px;
     max-width: calc(100vw - 32px);
-    min-height: 64px;
-    gap: 12px;
-    padding: 9px 12px 9px 20px;
-    font-size: 17px;
-    letter-spacing: -0.03em;
+    min-height: 48px;
+    gap: 10px;
+    padding: 7px 10px 7px 16px;
+  }
+  .finvibe-chatwoot-launcher__label {
+    font-size: 10px;
+    letter-spacing: 0.18em;
   }
   .finvibe-chatwoot-launcher__icon {
-    width: 42px;
-    height: 42px;
-    flex-basis: 42px;
+    width: 34px;
+    height: 34px;
+    flex-basis: 34px;
   }
   .finvibe-chatwoot-launcher__icon svg {
-    width: 20px;
-    height: 20px;
+    width: 17px;
+    height: 17px;
   }
 }
