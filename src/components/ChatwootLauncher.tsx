@@ -50,7 +50,7 @@ export default function ChatwootLauncher() {
       onClick={openChat}
       aria-label="Talk to an expert — open live chat"
     >
-      <span>Talk to an Expert</span>
+      <span className="finvibe-chatwoot-launcher__label">TALK TO AN EXPERT</span>
       <span className="finvibe-chatwoot-launcher__icon" aria-hidden="true">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round">
           <path d="M7 17 17 7M8 7h9v9" />
