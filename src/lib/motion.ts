@@ -78,7 +78,7 @@ export function playWhileVisible(
 /**
  * For visitors who asked the OS to reduce motion: jump every animation in a
  * GSAP context to its finished state (looping ones to their resting start)
- * and remove the scroll triggers. Call at the end of the context callback.
+ * and remove the scroll triggers. Call right after creating the context.
  */
 export function settleForReducedMotion(ctx: gsap.Context) {
   if (!prefersReducedMotion()) return
