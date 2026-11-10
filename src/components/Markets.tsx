@@ -3,6 +3,7 @@ import { useEffect, useRef } from 'react'
 import { motion } from 'framer-motion'
 import gsap from 'gsap'
 import { ScrollTrigger } from 'gsap/ScrollTrigger'
+import { settleForReducedMotion } from '@/lib/motion'
 import t from '@/data/text.json'
 
 gsap.registerPlugin(ScrollTrigger)
@@ -92,6 +93,7 @@ export default function Markets() {
         })
       }
     }, sectionRef)
+    settleForReducedMotion(ctx)
 
     return () => ctx.revert()
   }, [])

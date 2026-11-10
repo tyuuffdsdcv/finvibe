@@ -3,6 +3,7 @@ import { useEffect, useRef } from 'react'
 import { motion } from 'framer-motion'
 import gsap from 'gsap'
 import { ScrollTrigger } from 'gsap/ScrollTrigger'
+import { allowParallax, scrollReveal, settleForReducedMotion } from '@/lib/motion'
 import t from '@/data/text.json'
 
 gsap.registerPlugin(ScrollTrigger)
@@ -30,21 +31,7 @@ export default function CTA() {
 
       // Sub + buttons - scrub in/out
       gsap.utils.toArray<HTMLElement>('.cta-sub, .cta-buttons').forEach((el) => {
-        gsap.fromTo(
-          el,
-          { y: 60, opacity: 0 },
-          {
-            y: 0,
-            opacity: 1,
-            ease: 'none',
-            scrollTrigger: {
-              trigger: el,
-              start: 'top 95%',
-              end: 'top 60%',
-              scrub: 1,
-            },
-          }
-        )
+        scrollReveal(el, { y: 60, opacity: 0 }, { y: 0, opacity: 1 }, { start: 'top 95%', end: 'top 60%' })
       })
 
       // Background glow expand
@@ -59,8 +46,8 @@ export default function CTA() {
         },
       })
 
-      // Bull image parallax
-      gsap.to('.cta-bull', {
+      // Bull image parallax (desktop only)
+      if (allowParallax()) gsap.to('.cta-bull', {
         yPercent: -20,
         ease: 'none',
         scrollTrigger: {
@@ -71,6 +58,7 @@ export default function CTA() {
         },
       })
     }, sectionRef)
+    settleForReducedMotion(ctx)
 
     return () => ctx.revert()
   }, [])

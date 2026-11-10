@@ -2,6 +2,7 @@
 import { useEffect, useRef } from 'react'
 import gsap from 'gsap'
 import { ScrollTrigger } from 'gsap/ScrollTrigger'
+import { scrollReveal, settleForReducedMotion } from '@/lib/motion'
 import t from '@/data/text.json'
 
 gsap.registerPlugin(ScrollTrigger)
@@ -70,37 +71,10 @@ export default function Pricing() {
       })
 
       // Divider scrubs in
-      gsap.fromTo(
-        '.pc-divider',
-        { scaleX: 0 },
-        {
-          scaleX: 1,
-          ease: 'none',
-          scrollTrigger: {
-            trigger: '.pc-divider',
-            start: 'top 90%',
-            end: 'top 65%',
-            scrub: 1,
-          },
-        }
-      )
+      scrollReveal('.pc-divider', { scaleX: 0 }, { scaleX: 1 }, { start: 'top 90%', end: 'top 65%' })
 
       // Subtitle
-      gsap.fromTo(
-        '.pc-sub',
-        { y: 30, opacity: 0 },
-        {
-          y: 0,
-          opacity: 1,
-          ease: 'none',
-          scrollTrigger: {
-            trigger: '.pc-sub',
-            start: 'top 90%',
-            end: 'top 65%',
-            scrub: 1,
-          },
-        }
-      )
+      scrollReveal('.pc-sub', { y: 30, opacity: 0 }, { y: 0, opacity: 1 }, { start: 'top 90%', end: 'top 65%' })
 
       // Cards slide in one by one
       gsap.from('.pc-card', {
@@ -118,24 +92,11 @@ export default function Pricing() {
 
       // Card inner rows scrub
       gsap.utils.toArray<HTMLElement>('.pc-row').forEach((el) => {
-        gsap.fromTo(
-          el,
-          { opacity: 0, y: 14 },
-          {
-            opacity: 1,
-            y: 0,
-            ease: 'none',
-            scrollTrigger: {
-              trigger: el,
-              start: 'top 95%',
-              end: 'top 72%',
-              scrub: 1,
-            },
-          }
-        )
+        scrollReveal(el, { opacity: 0, y: 14 }, { opacity: 1, y: 0 }, { start: 'top 95%', end: 'top 72%' })
       })
 
     }, sectionRef)
+    settleForReducedMotion(ctx)
 
     return () => ctx.revert()
   }, [])

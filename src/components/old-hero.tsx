@@ -3,6 +3,7 @@ import { useEffect, useRef } from 'react'
 import { motion } from 'framer-motion'
 import gsap from 'gsap'
 import { ScrollTrigger } from 'gsap/ScrollTrigger'
+import { allowParallax, settleForReducedMotion } from '@/lib/motion'
 import t from '@/data/text.json'
 
 gsap.registerPlugin(ScrollTrigger)
@@ -36,7 +37,8 @@ export default function Hero() {
       tl.from('.hero-stats', { opacity: 0, y: 20, stagger: 0.15, duration: 0.8, ease: 'power3.out' }, 0.9)
       tl.from('.hero-chart', { opacity: 0, scale: 0.95, duration: 1, ease: 'power3.out' }, 0.6)
 
-      // Parallax on scroll
+      // Parallax on scroll (desktop only)
+      if (allowParallax()) {
       gsap.to('.hero-bg-video', {
         yPercent: 30,
         ease: 'none',
@@ -58,7 +60,9 @@ export default function Hero() {
           scrub: true,
         },
       })
+      }
     }, containerRef)
+    settleForReducedMotion(ctx)
 
     return () => ctx.revert()
   }, [])

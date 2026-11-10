@@ -3,6 +3,7 @@ import { useEffect, useRef } from 'react'
 import { motion } from 'framer-motion'
 import gsap from 'gsap'
 import { ScrollTrigger } from 'gsap/ScrollTrigger'
+import { allowParallax, playWhileVisible, scrollReveal, settleForReducedMotion } from '@/lib/motion'
 import t from '@/data/text.json'
 
 gsap.registerPlugin(ScrollTrigger)
@@ -16,13 +17,18 @@ export default function KeySection() {
   useEffect(() => {
     const ctx = gsap.context(() => {
       gsap.from('.key-word', { yPercent: 110, stagger: 0.07, duration: 1, ease: 'power4.out', scrollTrigger: { trigger: '.key-tagline', start: 'top 82%', toggleActions: 'play none none reverse' } })
-      gsap.to('.key-glow-core', { scale: 1.4, opacity: 0.9, duration: 2.8, ease: 'sine.inOut', repeat: -1, yoyo: true })
-      gsap.to('.key-ring', { rotation: 360, duration: 28, ease: 'none', repeat: -1, transformOrigin: '50% 50%' })
-      gsap.to('.key-img-inner', { yPercent: -18, ease: 'none', scrollTrigger: { trigger: sectionRef.current, start: 'top bottom', end: 'bottom top', scrub: true } })
-      gsap.utils.toArray<HTMLElement>('.key-body').forEach((el) => { gsap.fromTo(el, { y: 60, opacity: 0 }, { y: 0, opacity: 1, ease: 'none', scrollTrigger: { trigger: el, start: 'top 95%', end: 'top 60%', scrub: 1 } }) })
-      gsap.fromTo('.key-img-wrap', { scale: 0.04, opacity: 0, borderRadius: '50%' }, { scale: 1, opacity: 1, borderRadius: '0%', ease: 'none', scrollTrigger: { trigger: '.key-img-wrap', start: 'top 90%', end: 'top 65%', scrub: 1.5 } })
+      // Looping glow + ring: only animate while the section is on screen.
+      const loops = [
+        gsap.to('.key-glow-core', { scale: 1.4, opacity: 0.9, duration: 2.8, ease: 'sine.inOut', repeat: -1, yoyo: true, paused: true }),
+        gsap.to('.key-ring', { rotation: 360, duration: 28, ease: 'none', repeat: -1, transformOrigin: '50% 50%', paused: true }),
+      ]
+      playWhileVisible(sectionRef.current, loops)
+      if (allowParallax()) gsap.to('.key-img-inner', { yPercent: -18, ease: 'none', scrollTrigger: { trigger: sectionRef.current, start: 'top bottom', end: 'bottom top', scrub: true } })
+      gsap.utils.toArray<HTMLElement>('.key-body').forEach((el) => { scrollReveal(el, { y: 60, opacity: 0 }, { y: 0, opacity: 1 }, { start: 'top 95%', end: 'top 60%' }) })
+      scrollReveal('.key-img-wrap', { scale: 0.04, opacity: 0, borderRadius: '50%' }, { scale: 1, opacity: 1, borderRadius: '0%' }, { start: 'top 90%', end: 'top 65%', scrub: 1.5 })
       gsap.from('.key-side-line', { scaleY: 0, stagger: 0.1, duration: 1, ease: 'power3.out', transformOrigin: 'top', scrollTrigger: { trigger: sectionRef.current, start: 'top 70%' } })
     }, sectionRef)
+    settleForReducedMotion(ctx)
 
     return () => ctx.revert()
   }, [])

@@ -3,6 +3,7 @@ import { useEffect, useRef } from 'react'
 import gsap from 'gsap'
 import { ScrollTrigger } from 'gsap/ScrollTrigger'
 import { MotionPathPlugin } from 'gsap/MotionPathPlugin'
+import { playWhileVisible, scrollReveal, settleForReducedMotion } from '@/lib/motion'
 import t from '@/data/text.json'
 
 gsap.registerPlugin(ScrollTrigger, MotionPathPlugin)
@@ -63,6 +64,7 @@ export default function CircuitSection() {
       })
 
       /* ── traveling pulses ── */
+      const pulses: gsap.core.Timeline[] = []
       TRACES.forEach(({ id, delay }) => {
         const pulseEl = document.querySelector<SVGCircleElement>(`#cpulse-${id}`)
         if (!pulseEl) return
@@ -82,10 +84,11 @@ export default function CircuitSection() {
         })
         tl.to(pulseEl, { opacity: 1, duration: 0.12 }, 0.04)
         tl.to(pulseEl, { opacity: 0, duration: 0.18 }, '-=0.18')
+        pulses.push(tl)
       })
 
       /* ── chip glow breathe ── */
-      gsap.to('#chip-glow', {
+      const chipGlow = gsap.to('#chip-glow', {
         opacity: 0.55,
         scale: 1.18,
         duration: 2.4,
@@ -93,14 +96,30 @@ export default function CircuitSection() {
         repeat: -1,
         yoyo: true,
         transformOrigin: '600px 250px',
+        paused: true,
       })
 
       /* ── corner blink ── */
-      gsap.to('.chip-corner', {
+      const corners = gsap.to('.chip-corner', {
         opacity: 1,
         stagger: { each: 0.15, repeat: -1, yoyo: true },
         duration: 0.8,
         ease: 'sine.inOut',
+        paused: true,
+      })
+
+      /* ── looping effects only run while the section is on screen ── */
+      playWhileVisible(sectionRef.current, [chipGlow, corners])
+      // Pulses start after the draw-in (their own trigger above); once started,
+      // pause them whenever the section is off screen.
+      ScrollTrigger.create({
+        trigger: sectionRef.current,
+        start: 'top bottom',
+        end: 'bottom top',
+        onToggle: (self) =>
+          pulses.forEach((tl) => {
+            if (tl.totalTime() > 0) tl.paused(!self.isActive)
+          }),
       })
 
       /* ── heading word reveal (scroll-driven, reversible) ── */
@@ -119,21 +138,7 @@ export default function CircuitSection() {
 
       /* ── stats scrub in ── */
       gsap.utils.toArray<HTMLElement>('.circ-stat').forEach((el) => {
-        gsap.fromTo(
-          el,
-          { y: 60, opacity: 0 },
-          {
-            y: 0,
-            opacity: 1,
-            ease: 'none',
-            scrollTrigger: {
-              trigger: el,
-              start: 'top 95%',
-              end: 'top 58%',
-              scrub: 1,
-            },
-          }
-        )
+        scrollReveal(el, { y: 60, opacity: 0 }, { y: 0, opacity: 1 }, { start: 'top 95%', end: 'top 58%' })
       })
 
       /* ── label fade ── */
@@ -147,6 +152,7 @@ export default function CircuitSection() {
       })
 
     }, sectionRef)
+    settleForReducedMotion(ctx)
 
     // Re-measure after full page renders (new sections changed page height)
     const id = setTimeout(() => ScrollTrigger.refresh(), 300)
