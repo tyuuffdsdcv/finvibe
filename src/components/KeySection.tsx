@@ -54,15 +54,15 @@ export default function KeySection() {
         </div>
         <div className="key-img-wrap relative flex items-center justify-center h-[550px] lg:h-full min-h-[500px]">
           <div className="key-side-line absolute left-0 top-0 w-px h-full bg-white/[0.04] origin-top" />
-          <div className="key-glow-core absolute w-[380px] h-[380px] rounded-full bg-lime/[0.09] blur-[90px]" />
-          <div className="absolute w-[280px] h-[280px] rounded-full bg-lime/[0.06] blur-[50px]" />
+          <div className="key-glow-core absolute w-[380px] h-[380px] rounded-full bg-lime/[0.09] blur-[90px] glow-blob" />
+          <div className="absolute w-[280px] h-[280px] rounded-full bg-lime/[0.06] blur-[50px] glow-blob" />
           <div className="key-ring absolute w-[460px] h-[460px] rounded-full border border-dashed border-lime/[0.08]" />
           <div className="absolute w-[400px] h-[400px] rounded-full border border-lime/[0.05]" style={{ borderStyle: 'dotted' }} />
           <div className="key-img-inner relative z-10 w-[340px] md:w-[440px] lg:w-[500px] xl:w-[560px]" style={{ maskImage: 'radial-gradient(ellipse 70% 68% at 50% 56%, black 25%, rgba(0,0,0,0.7) 50%, transparent 72%)', WebkitMaskImage: 'radial-gradient(ellipse 70% 68% at 50% 56%, black 25%, rgba(0,0,0,0.7) 50%, transparent 72%)' }}>
             {/* eslint-disable-next-line @next/next/no-img-element */}
             <img src="/images/aa.webp" alt="FinVibe - The Key to Strategic Growth" loading="lazy" className="w-full h-auto select-none pointer-events-none" />
           </div>
-          <motion.div initial={{ opacity: 0, y: 16 }} whileInView={{ opacity: 1, y: 0 }} transition={{ delay: 0.6, duration: 0.8 }} viewport={{ once: true }} className="absolute bottom-8 right-0 md:right-4 max-w-[200px] bg-navy/70 border border-lime/15 p-5 backdrop-blur-md"><p className="font-body text-xs text-white/50 leading-relaxed italic">&ldquo;{k.quote}&rdquo;</p></motion.div>
+          <motion.div initial={{ opacity: 0, y: 16 }} whileInView={{ opacity: 1, y: 0 }} transition={{ delay: 0.6, duration: 0.8 }} viewport={{ once: true }} className="absolute bottom-8 right-0 md:right-4 max-w-[200px] bg-navy/90 md:bg-navy/70 border border-lime/15 p-5 md:backdrop-blur-md"><p className="font-body text-xs text-white/50 leading-relaxed italic">&ldquo;{k.quote}&rdquo;</p></motion.div>
           <div className="absolute top-8 right-0 font-body text-[10px] uppercase tracking-[0.35em] text-white/15 text-right leading-relaxed">Fin<span className="text-lime/40">Vibe</span><br />2024</div>
         </div>
       </div>

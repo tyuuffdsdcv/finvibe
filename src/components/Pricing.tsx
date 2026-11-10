@@ -146,7 +146,7 @@ export default function Pricing() {
     <section ref={sectionRef} id="accounts" className="relative bg-navy overflow-x-clip overflow-y-visible">
 
       {/* Ambient glow */}
-      <div className="absolute top-0 left-0 w-[500px] h-[500px] rounded-full bg-white/[0.04] blur-[120px] pointer-events-none" />
+      <div className="absolute top-0 left-0 w-[500px] h-[500px] rounded-full bg-white/[0.04] blur-[120px] glow-blob pointer-events-none" />
 
       <div className="w-full max-w-[1440px] mx-auto px-6 md:px-12 lg:px-24 py-20 md:py-24 lg:py-32 min-h-screen flex flex-col justify-center">
 

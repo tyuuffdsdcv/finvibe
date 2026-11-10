@@ -115,7 +115,7 @@ export default function About() {
 
   return (
     <section ref={sectionRef} id="about" className="relative bg-navy overflow-hidden py-24 md:py-36">
-      <div className="absolute top-0 right-0 w-[500px] h-[500px] rounded-full bg-lime/[0.08] blur-[120px] pointer-events-none" />
+      <div className="absolute top-0 right-0 w-[500px] h-[500px] rounded-full bg-lime/[0.08] blur-[120px] glow-blob pointer-events-none" />
       <div className="absolute inset-0 bg-dot opacity-10" />
 
       <div className="max-w-[1440px] mx-auto px-6 md:px-12 lg:px-24">

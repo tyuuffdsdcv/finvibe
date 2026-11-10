@@ -83,8 +83,8 @@ export default function Hero() {
       <div className="absolute inset-0 bg-grid" />
 
       {/* Ambient blobs */}
-      <div className="absolute -top-32 right-0 w-[700px] h-[700px] rounded-full bg-lime/[0.04] blur-[120px] pointer-events-none" />
-      <div className="absolute bottom-0 -left-20 w-[400px] h-[400px] rounded-full bg-lime/[0.03] blur-[80px] pointer-events-none" />
+      <div className="absolute -top-32 right-0 w-[700px] h-[700px] rounded-full bg-lime/[0.04] blur-[120px] glow-blob pointer-events-none" />
+      <div className="absolute bottom-0 -left-20 w-[400px] h-[400px] rounded-full bg-lime/[0.03] blur-[80px] glow-blob pointer-events-none" />
 
       {/* ── Content ── */}
       <div className="relative z-10 h-full flex flex-col max-w-[1440px] mx-auto px-6 md:px-12 lg:px-24">

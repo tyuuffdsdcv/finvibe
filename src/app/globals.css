@@ -325,3 +325,16 @@ mark.hl {
     height: 17px;
   }
 }
+
+/* Mobile performance: large CSS blur filters on the ambient glow shapes are
+   expensive for phone GPUs (they repaint while scrolling). Below md, swap the
+   blur for a static radial mask, which gives a similar soft glow at a fraction
+   of the cost, and stop the pulsing animation. Desktop is unchanged. */
+@media (max-width: 767px) {
+  .glow-blob {
+    filter: none !important;
+    -webkit-mask-image: radial-gradient(closest-side, #000, transparent);
+    mask-image: radial-gradient(closest-side, #000, transparent);
+    animation: none !important;
+  }
+}
