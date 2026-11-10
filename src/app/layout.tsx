@@ -5,6 +5,7 @@ import './globals.css'
 import SmoothScroll from '@/components/SmoothScroll'
 import JsonLd from '@/components/JsonLd'
 import ChatwootLauncher from '@/components/ChatwootLauncher'
+import MotionProvider from '@/components/MotionProvider'
 import { organizationSchema, webSiteSchema } from '@/lib/structured-data'
 
 const syne = Syne({
@@ -85,7 +86,9 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
           })(window, document, "clarity", "script", "xpi1s3nq7u");
         `}</Script>
 
-        <SmoothScroll>{children}</SmoothScroll>
+        <MotionProvider>
+          <SmoothScroll>{children}</SmoothScroll>
+        </MotionProvider>
 
         <ChatwootLauncher />
 

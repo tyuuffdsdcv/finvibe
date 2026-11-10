@@ -4,6 +4,7 @@ import { useRef } from 'react';
 import { motion } from 'framer-motion';
 import gsap from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
+import { scrollReveal, settleForReducedMotion } from '@/lib/motion';
 import { useEffect } from 'react';
 import t from '@/data/text.json'
 
@@ -86,23 +87,10 @@ export default function Partners() {
       });
 
       gsap.utils.toArray<HTMLElement>('.partners-body').forEach((el) => {
-        gsap.fromTo(
-          el,
-          { y: 60, opacity: 0 },
-          {
-            y: 0,
-            opacity: 1,
-            ease: 'none',
-            scrollTrigger: {
-              trigger: el,
-              start: 'top 95%',
-              end: 'top 60%',
-              scrub: 1,
-            },
-          }
-        );
+        scrollReveal(el, { y: 60, opacity: 0 }, { y: 0, opacity: 1 }, { start: 'top 95%', end: 'top 60%' });
       });
     }, sectionRef);
+    settleForReducedMotion(ctx);
 
     return () => ctx.revert();
   }, []);

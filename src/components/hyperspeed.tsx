@@ -929,6 +929,9 @@ class App {
   clock: THREE.Timer;
   assets: Record<string, Record<string, unknown>>;
   disposed: boolean;
+  paused = false;
+  running = false;
+  ready = false;
   road: Road;
   leftCarLights: CarLights;
   rightCarLights: CarLights;
@@ -955,7 +958,8 @@ class App {
       alpha: true
     });
     this.renderer.setSize(container.offsetWidth, container.offsetHeight, false);
-    this.renderer.setPixelRatio(window.devicePixelRatio);
+    // Cap at 2x: the bloom pass gets very expensive on 3x phone screens.
+    this.renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
 
     this.composer = new EffectComposer(this.renderer);
     container.appendChild(this.renderer.domElement);
@@ -1115,6 +1119,7 @@ class App {
     });
     this.container.addEventListener('contextmenu', this.onContextMenu);
 
+    this.ready = true;
     this.tick();
   }
 
@@ -1218,8 +1223,23 @@ class App {
     this.composer.setSize(width, height, updateStyles);
   }
 
+  /** Stop/resume the render loop (used to idle while off-screen). */
+  setPaused(paused: boolean) {
+    this.paused = paused;
+    if (!paused && !this.running && !this.disposed && this.ready) {
+      // Drop the time spent paused so the scene does not jump forward.
+      (this.clock as THREE.Timer & { reset?: () => void }).reset?.();
+      this.tick();
+    }
+  }
+
   tick() {
     if (this.disposed || !this) return;
+    if (this.paused) {
+      this.running = false;
+      return;
+    }
+    this.running = true;
     if (resizeRendererToDisplaySize(this.renderer, this.setSize)) {
       const canvas = this.renderer.domElement;
       this.camera.aspect = canvas.clientWidth / canvas.clientHeight;
@@ -1258,8 +1278,11 @@ const Hyperspeed: FC<HyperspeedProps> = ({ effectOptions = DEFAULT_EFFECT_OPTION
     if (typeof options.distortion === 'string') {
       options.distortion = distortions[options.distortion];
     }
+    let visible = false;
+    let started = false;
     const initWhenSized = () => {
       if (isDisposed) return;
+      started = true;
       const width = container.offsetWidth;
       const height = container.offsetHeight;
       if (width <= 0 || height <= 0) {
@@ -1267,15 +1290,28 @@ const Hyperspeed: FC<HyperspeedProps> = ({ effectOptions = DEFAULT_EFFECT_OPTION
         return;
       }
       const myApp = new App(container, options);
+      myApp.paused = !visible;
       appRef.current = myApp;
       myApp.loadAssets().then(() => {
         if (!isDisposed) myApp.init();
       });
     };
-    initWhenSized();
+
+    // Build the scene only when the section is near the screen, and pause its
+    // render loop whenever it scrolls out of view.
+    const observer = new IntersectionObserver(
+      ([entry]) => {
+        visible = entry.isIntersecting;
+        if (visible && !started) initWhenSized();
+        appRef.current?.setPaused(!visible);
+      },
+      { rootMargin: '300px' },
+    );
+    observer.observe(container);
 
     return () => {
       isDisposed = true;
+      observer.disconnect();
       if (rafId !== null) cancelAnimationFrame(rafId);
       if (appRef.current) {
         appRef.current.dispose();

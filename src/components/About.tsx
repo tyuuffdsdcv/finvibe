@@ -3,6 +3,7 @@ import { useEffect, useRef } from 'react'
 import dynamic from 'next/dynamic'
 import gsap from 'gsap'
 import { ScrollTrigger } from 'gsap/ScrollTrigger'
+import { scrollReveal, settleForReducedMotion } from '@/lib/motion'
 import { motion } from 'framer-motion'
 import t from '@/data/text.json'
 
@@ -74,41 +75,14 @@ export default function About() {
       })
 
       gsap.utils.toArray<HTMLElement>('.about-body').forEach((el) => {
-        gsap.fromTo(
-          el,
-          { y: 60, opacity: 0 },
-          {
-            y: 0,
-            opacity: 1,
-            ease: 'none',
-            scrollTrigger: {
-              trigger: el,
-              start: 'top 95%',
-              end: 'top 60%',
-              scrub: 1,
-            },
-          }
-        )
+        scrollReveal(el, { y: 60, opacity: 0 }, { y: 0, opacity: 1 }, { start: 'top 95%', end: 'top 60%' })
       })
 
       gsap.utils.toArray<HTMLElement>('.about-pillar').forEach((card) => {
-        gsap.fromTo(
-          card,
-          { y: 90, opacity: 0 },
-          {
-            y: 0,
-            opacity: 1,
-            ease: 'none',
-            scrollTrigger: {
-              trigger: card,
-              start: 'top 95%',
-              end: 'top 55%',
-              scrub: 1,
-            },
-          }
-        )
+        scrollReveal(card, { y: 90, opacity: 0 }, { y: 0, opacity: 1 }, { start: 'top 95%', end: 'top 55%' })
       })
     }, sectionRef)
+    settleForReducedMotion(ctx)
 
     return () => ctx.revert()
   }, [])
