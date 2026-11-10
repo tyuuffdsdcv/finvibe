@@ -133,7 +133,7 @@ export default function Navbar() {
           scrolled ? 'py-3' : 'py-5'
         }`}
       >
-        <div className="mx-auto w-[calc(100%-2rem)] max-w-[1900px] flex items-center gap-5 lg:gap-8 rounded-none bg-[rgba(13,27,57,0.48)] px-5 py-3 shadow-[0_12px_36px_rgba(0,13,56,0.20)] backdrop-blur-md supports-[backdrop-filter]:bg-[rgba(13,27,57,0.42)]">
+        <div className="mx-auto w-[calc(100%-2rem)] max-w-[1900px] flex items-center gap-5 lg:gap-8 rounded-none bg-[rgba(13,27,57,0.92)] md:bg-[rgba(13,27,57,0.48)] px-5 py-3 shadow-[0_12px_36px_rgba(0,13,56,0.20)] md:backdrop-blur-md md:supports-[backdrop-filter]:bg-[rgba(13,27,57,0.42)]">
           {/* Logo */}
           <Link href="/" className="flex items-center" aria-label="FinVibe Capital — home">
             <img src="/logo/Logo _Acid Green-1.svg" alt="FinVibe" className="h-9 md:h-10 w-auto brightness-0 invert" />

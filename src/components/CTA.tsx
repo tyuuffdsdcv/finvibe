@@ -82,7 +82,7 @@ export default function CTA() {
 
       {/* Glow */}
       <div className="cta-glow absolute inset-0 flex items-center justify-center pointer-events-none">
-        <div className="w-[600px] h-[400px] bg-lime/[0.07] blur-[120px] rounded-full animate-pulse-glow" />
+        <div className="w-[600px] h-[400px] bg-lime/[0.07] blur-[120px] rounded-full animate-pulse-glow glow-blob" />
       </div>
 
       {/* Bull image */}

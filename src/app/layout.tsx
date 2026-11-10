@@ -55,8 +55,11 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
           gtag('config', 'G-YL0KLNGDM2');
         `}</Script>
 
+        {/* Meta Pixel, Clarity and Chatwoot use lazyOnload: they load after the
+            page has finished loading, so they do not compete with the page
+            itself on slow mobile connections. GA4 stays afterInteractive. */}
         {/* Meta Pixel */}
-        <Script id="meta-pixel" strategy="afterInteractive">
+        <Script id="meta-pixel" strategy="lazyOnload">
           {`
             !function(f,b,e,v,n,t,s)
             {if(f.fbq)return;n=f.fbq=function(){n.callMethod?
@@ -74,7 +77,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
             src="https://www.facebook.com/tr?id=2089752615000953&ev=PageView&noscript=1" alt="" />
         </noscript>
 
-        <Script id="microsoft-clarity" strategy="afterInteractive">{`
+        <Script id="microsoft-clarity" strategy="lazyOnload">{`
           (function(c,l,a,r,i,t,y){
             c[a]=c[a]||function(){(c[a].q=c[a].q||[]).push(arguments)};
             t=l.createElement(r); t.async=1; t.src="https://www.clarity.ms/tag/"+i;
@@ -87,7 +90,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         <ChatwootLauncher />
 
         {/* Chatwoot website live chat */}
-        <Script id="chatwoot-chat-widget" strategy="afterInteractive">
+        <Script id="chatwoot-chat-widget" strategy="lazyOnload">
           {`
             (function(d,t) {
               var BASE_URL = "https://chat.finvibescapital.com";
