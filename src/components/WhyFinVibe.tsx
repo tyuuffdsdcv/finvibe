@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useRef } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { motion } from 'framer-motion';
 import gsap from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
@@ -23,6 +23,16 @@ const STEPS = wf.steps
 // --- Main Section ---
 export default function WhyFinVibe() {
   const sectionRef = useRef<HTMLDivElement>(null);
+
+  // Only mount the live 3D mesh on desktop-width screens (md and up).
+  const [showMesh, setShowMesh] = useState(false);
+  useEffect(() => {
+    const mq = window.matchMedia('(min-width: 768px)');
+    const update = () => setShowMesh(mq.matches);
+    update();
+    mq.addEventListener('change', update);
+    return () => mq.removeEventListener('change', update);
+  }, []);
 
   useEffect(() => {
     const ctx = gsap.context(() => {
@@ -83,8 +93,22 @@ export default function WhyFinVibe() {
 
   return (
     <section ref={sectionRef} id="why" className="relative bg-navy overflow-hidden py-24 md:py-36">
-      {/* Three.js gravitational mesh */}
-      <MeshCanvas />
+      {/* Three.js gravitational mesh — desktop only. On phones the live 3D
+          animation is replaced by a still render of the same mesh, so phones
+          never download Three.js or run the animation loop. */}
+      {showMesh ? (
+        <MeshCanvas />
+      ) : (
+        // eslint-disable-next-line @next/next/no-img-element
+        <img
+          src="/images/why-mesh-mobile.webp"
+          alt=""
+          aria-hidden="true"
+          loading="lazy"
+          decoding="async"
+          className="md:hidden pointer-events-none absolute left-0 top-0 z-0 h-screen w-screen object-cover"
+        />
+      )}
 
       {/* Dark overlay so text stays legible over the mesh */}
       <div className="absolute inset-0 z-[1] bg-navy/60" />

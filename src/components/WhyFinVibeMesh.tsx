@@ -7,7 +7,8 @@ export default function WhyFinVibeMesh() {
   const mountRef = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
-    if (!mountRef.current) return;
+    const mount = mountRef.current;
+    if (!mount) return;
 
     const scene = new THREE.Scene();
     const camera = new THREE.PerspectiveCamera(75, window.innerWidth / window.innerHeight, 0.1, 1000);
@@ -15,8 +16,9 @@ export default function WhyFinVibeMesh() {
 
     const renderer = new THREE.WebGLRenderer({ antialias: true, alpha: true });
     renderer.setSize(window.innerWidth, window.innerHeight);
-    renderer.setPixelRatio(window.devicePixelRatio);
-    mountRef.current.appendChild(renderer.domElement);
+    // Cap at 2x: higher ratios add GPU work with no visible gain for thin lines.
+    renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
+    mount.appendChild(renderer.domElement);
 
     const mouse = new THREE.Vector2(0, 0);
     const clock = new THREE.Clock();
@@ -64,14 +66,27 @@ export default function WhyFinVibeMesh() {
     };
     window.addEventListener('mousemove', handleMouseMove);
 
+    // Run the render loop only while the section is on screen.
+    let rafId: number | null = null;
     const animate = () => {
-      requestAnimationFrame(animate);
+      rafId = requestAnimationFrame(animate);
       material.uniforms.uTime.value = clock.getElapsedTime();
       material.uniforms.uMouse.value.lerp(mouse, 0.05);
       mesh.rotation.x = -0.2;
       renderer.render(scene, camera);
     };
-    animate();
+    const start = () => {
+      if (rafId === null) animate();
+    };
+    const stop = () => {
+      if (rafId !== null) cancelAnimationFrame(rafId);
+      rafId = null;
+    };
+    const observer = new IntersectionObserver(
+      ([entry]) => (entry.isIntersecting ? start() : stop()),
+      { rootMargin: '200px' },
+    );
+    observer.observe(mount);
 
     const handleResize = () => {
       camera.aspect = window.innerWidth / window.innerHeight;
@@ -81,11 +96,15 @@ export default function WhyFinVibeMesh() {
     window.addEventListener('resize', handleResize);
 
     return () => {
+      stop();
+      observer.disconnect();
       window.removeEventListener('resize', handleResize);
       window.removeEventListener('mousemove', handleMouseMove);
-      if (mountRef.current && renderer.domElement.parentNode === mountRef.current) {
-        mountRef.current.removeChild(renderer.domElement);
+      if (renderer.domElement.parentNode === mount) {
+        mount.removeChild(renderer.domElement);
       }
+      geometry.dispose();
+      material.dispose();
       renderer.dispose();
     };
   }, []);
