@@ -3,7 +3,7 @@
  * Meta Pixel and Microsoft Clarity are all tags inside the GTM container, so
  * the site code only loads GTM and pushes events to the dataLayer.
  */
-export const GTM_ID = 'GTM-XXXXXXX'
+export const GTM_ID = 'GTM-MNWKGHSB'
 
 type DataLayerEvent = { event: string } & Record<string, unknown>
 
