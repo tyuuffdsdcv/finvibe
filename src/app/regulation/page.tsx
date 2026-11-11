@@ -6,7 +6,7 @@ import { buildPageMetadata } from '@/lib/page-metadata'
 
 export const metadata: Metadata = buildPageMetadata({
   path: '/regulation',
-  title: 'Regulation | FinVibe Capital',
+  title: { absolute: 'Regulation | FinVibe Capital' },
   description:
     'Learn about FinVibe Capital Limited, its corporate registration, regulatory status, client protection, compliance measures, and trading risk information.',
 })

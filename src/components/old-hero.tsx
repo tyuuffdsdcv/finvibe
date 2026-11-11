@@ -1,5 +1,6 @@
 'use client'
 import { useEffect, useRef } from 'react'
+import Image from 'next/image'
 import { motion } from 'framer-motion'
 import gsap from 'gsap'
 import { ScrollTrigger } from 'gsap/ScrollTrigger'
@@ -149,10 +150,14 @@ export default function Hero() {
             <div className="hidden lg:flex flex-col items-center justify-center relative min-h-[420px]">
               {/* Chart bars image */}
               <div className="hero-chart relative w-full max-w-lg">
-                {/* eslint-disable-next-line @next/next/no-img-element */}
-                <img
+                {/* Desktop-only (parent is hidden below lg). Lazy, so phones —
+                    where it is never shown — never download it. */}
+                <Image
                   src="/images/bars.webp"
                   alt="Trading chart"
+                  width={1016}
+                  height={789}
+                  sizes="512px"
                   className="w-full h-auto opacity-40 mix-blend-screen"
                 />
 

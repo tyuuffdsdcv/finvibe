@@ -6,6 +6,7 @@ import gsap from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import { scrollReveal, settleForReducedMotion } from '@/lib/motion';
 import dynamic from 'next/dynamic';
+import Image from 'next/image';
 
 gsap.registerPlugin(ScrollTrigger);
 
@@ -73,13 +74,13 @@ export default function WhyFinVibe() {
       {showMesh ? (
         <MeshCanvas />
       ) : (
-        // eslint-disable-next-line @next/next/no-img-element
-        <img
+        <Image
           src="/images/why-mesh-mobile.webp"
           alt=""
           aria-hidden="true"
-          loading="lazy"
-          decoding="async"
+          width={750}
+          height={1624}
+          sizes="100vw"
           className="md:hidden pointer-events-none absolute left-0 top-0 z-0 h-screen w-screen object-cover"
         />
       )}

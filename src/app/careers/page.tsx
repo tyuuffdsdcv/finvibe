@@ -11,7 +11,7 @@ const FIGMA_ASSETS = {
 } as const
 
 export const metadata: Metadata = {
-  title: 'Careers | FinVibe Capital',
+  title: { absolute: 'Careers | FinVibe Capital' },
   description:
     'Build the future of financial growth with FinVibe Capital. Explore opportunities to join a team building a smarter financial ecosystem.',
 }

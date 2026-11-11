@@ -90,7 +90,7 @@ export default function MissionBuilt() {
           alt="Traders"
           fill
           className="object-cover object-top"
-          priority
+          preload
         />
       </div>
 

@@ -1,5 +1,6 @@
 'use client'
 import { useEffect, useRef } from 'react'
+import Image from 'next/image'
 import gsap from 'gsap'
 import { ScrollTrigger } from 'gsap/ScrollTrigger'
 import { scrollReveal, settleForReducedMotion } from '@/lib/motion'
@@ -147,12 +148,13 @@ export default function Pricing() {
           </div>
 
           {/* Brand logo accent */}
-          {/* eslint-disable-next-line @next/next/no-img-element */}
-          <img
+          <Image
             src="/images/freepik-img1-made-of-metal-with-3d-round-rod-polished-silv-44197.webp"
             alt=""
             aria-hidden="true"
-            loading="lazy"
+            width={2048}
+            height={2048}
+            sizes="(max-width: 640px) 100px, (max-width: 1024px) 120px, (max-width: 1280px) 140px, 180px"
             className="pc-hero-img block w-[100px] sm:w-[120px] lg:w-[140px] xl:w-[180px] shrink-0 select-none drop-shadow-xl mx-auto lg:mx-0"
           />
         </div>

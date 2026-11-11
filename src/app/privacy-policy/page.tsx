@@ -6,7 +6,7 @@ import { buildPageMetadata } from '@/lib/page-metadata'
 
 export const metadata: Metadata = buildPageMetadata({
   path: '/privacy-policy',
-  title: 'Privacy Policy | FinVibe Capital',
+  title: { absolute: 'Privacy Policy | FinVibe Capital' },
   description: 'Learn how Fin Vibes Capital Limited collects, uses, stores, discloses, and protects personal information.',
 })
 

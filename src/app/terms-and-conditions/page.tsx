@@ -6,7 +6,7 @@ import { buildPageMetadata } from '@/lib/page-metadata'
 
 export const metadata: Metadata = buildPageMetadata({
   path: '/terms-and-conditions',
-  title: 'Terms & Conditions | FinVibe Capital',
+  title: { absolute: 'Terms & Conditions | FinVibe Capital' },
   description:
     'Read the Terms & Conditions governing the use of FinVibe Capital’s website, client portal, trading services, accounts, deposits, withdrawals, and related services.',
 })
