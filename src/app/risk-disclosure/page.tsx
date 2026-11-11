@@ -6,7 +6,7 @@ import { buildPageMetadata } from '@/lib/page-metadata'
 
 export const metadata: Metadata = buildPageMetadata({
   path: '/risk-disclosure',
-  title: { absolute: 'Risk Disclosure | FinVibe Capital' },
+  title: 'Risk Disclosure | FinVibe Capital',
   description:
     'Read the FinVibe Capital Risk Disclosure covering CFD, leverage, market, platform, counterparty, automated trading, and investor responsibility risks.',
 })

@@ -6,7 +6,7 @@ import { buildPageMetadata } from '@/lib/page-metadata'
 
 export const metadata: Metadata = buildPageMetadata({
   path: '/cookie-policy',
-  title: { absolute: 'Cookie Policy | FinVibe Capital' },
+  title: 'Cookie Policy | FinVibe Capital',
   description:
     'Learn how FinVibe Capital uses cookies and similar technologies to secure its services, remember preferences, measure performance, and improve user experience.',
 })
