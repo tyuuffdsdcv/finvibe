@@ -39,7 +39,7 @@ export default function ArticleCover({
           alt={cover.alt}
           fill
           sizes={sizes ?? '(max-width: 768px) 100vw, 33vw'}
-          priority={priority}
+          preload={priority}
           className={`object-cover ${motion}`}
         />
         <div
@@ -70,7 +70,7 @@ export default function ArticleCover({
             alt={cover.alt}
             fill
             sizes={sizes ?? '(max-width: 768px) 100vw, 33vw'}
-            priority={priority}
+            preload={priority}
             className="object-contain drop-shadow-[0_0_40px_rgba(206,255,0,0.12)]"
           />
         </div>

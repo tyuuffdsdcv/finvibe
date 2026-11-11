@@ -11,11 +11,19 @@ export default function LiveRates() {
   const [visible, setVisible] = useState(false)
   const [error, setError] = useState<string | null>(null)
 
-  // Only load TradingView script once the section scrolls into view
+  // Only load the TradingView script once the visitor actually scrolls the
+  // section into view. The section sits right under the full-screen hero, so a
+  // look-ahead margin would load the widget on page load; requiring part of it
+  // to be on screen keeps the heavy third-party script off the initial load.
   useEffect(() => {
     const observer = new IntersectionObserver(
-      ([entry]) => { if (entry.isIntersecting) setVisible(true) },
-      { rootMargin: '200px' }
+      ([entry]) => {
+        if (entry.isIntersecting) {
+          setVisible(true)
+          observer.disconnect()
+        }
+      },
+      { rootMargin: '0px 0px -10% 0px' }
     )
     if (sectionRef.current) observer.observe(sectionRef.current)
     return () => observer.disconnect()

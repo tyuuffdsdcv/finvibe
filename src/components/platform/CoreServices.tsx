@@ -1,5 +1,6 @@
 'use client'
 import { useEffect, useRef } from 'react'
+import Image from 'next/image'
 import { motion } from 'framer-motion'
 import gsap from 'gsap'
 import { ScrollTrigger } from 'gsap/ScrollTrigger'
@@ -145,12 +146,13 @@ export default function CoreServices() {
                   className="cs-card snap-start group relative flex-shrink-0 w-[300px] md:w-[360px] h-[440px] overflow-hidden card-border bg-white/[0.02] cursor-pointer"
                 >
                   {/* Background image */}
-                  {/* eslint-disable-next-line @next/next/no-img-element */}
-                  <img
+                  <Image
                     src={SHUFFLED_IMAGES[SERVICES.indexOf(s) % SHUFFLED_IMAGES.length]}
                     alt=""
                     aria-hidden="true"
-                    className="absolute inset-0 w-full h-full object-cover opacity-[0.03] group-hover:opacity-[0.07] transition-opacity duration-700 pointer-events-none select-none"
+                    fill
+                    sizes="(max-width: 768px) 300px, 360px"
+                    className="object-cover opacity-[0.03] group-hover:opacity-[0.07] transition-opacity duration-700 pointer-events-none select-none"
                   />
                   <div className="absolute inset-0 bg-gradient-to-t from-navy/80 via-navy/30 to-transparent pointer-events-none" />
 

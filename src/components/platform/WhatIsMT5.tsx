@@ -53,7 +53,7 @@ export default function WhatIsMT5() {
                 fill
                 sizes="(max-width: 1024px) 100vw, 560px"
                 className="object-contain"
-                priority
+                preload
               />
             </div>
           </div>

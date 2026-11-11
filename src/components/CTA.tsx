@@ -1,5 +1,6 @@
 'use client'
 import { useEffect, useRef } from 'react'
+import Image from 'next/image'
 import { motion } from 'framer-motion'
 import gsap from 'gsap'
 import { ScrollTrigger } from 'gsap/ScrollTrigger'
@@ -75,11 +76,12 @@ export default function CTA() {
 
       {/* Bull image */}
       <div className="cta-bull absolute right-0 bottom-0 w-[40%] max-w-125 pointer-events-none">
-        {/* eslint-disable-next-line @next/next/no-img-element */}
-        <img
+        <Image
           src="/images/bull-with-arrow-pointing-right-1.webp"
           alt=""
-          loading="lazy"
+          width={4267}
+          height={4267}
+          sizes="(max-width: 1250px) 40vw, 500px"
           className="w-full h-auto mix-blend-screen"
         />
       </div>

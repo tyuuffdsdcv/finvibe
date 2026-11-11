@@ -114,7 +114,7 @@ export default function ArticlesHero() {
               src="/images/trading-desk-lime.png"
               alt=""
               fill
-              priority
+              preload
               sizes="(max-width: 640px) 460px, (max-width: 1024px) 560px, 56vw"
               className="object-contain object-center lg:object-right"
             />

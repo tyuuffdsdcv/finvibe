@@ -132,7 +132,7 @@ export default function FaqHero() {
                   src="/images/finvibe-mark-coin.webp"
                   alt=""
                   fill
-                  priority
+                  preload
                   sizes="(max-width: 640px) 248px, (max-width: 1024px) 320px, 400px"
                   className="object-contain drop-shadow-[0_0_60px_rgba(206,255,0,0.16)]"
                 />

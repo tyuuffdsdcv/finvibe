@@ -1,5 +1,6 @@
 'use client'
 import { useEffect, useRef } from 'react'
+import Image from 'next/image'
 import { motion } from 'framer-motion'
 import gsap from 'gsap'
 import { ScrollTrigger } from 'gsap/ScrollTrigger'
@@ -221,9 +222,12 @@ export default function MT5Ecosystem() {
             >
               {/* Lime radial glow behind coin */}
               <div className="absolute inset-0 rounded-full bg-lime/10 blur-3xl group-hover:bg-lime/20 transition-colors duration-700" />
-              <img
+              <Image
                 src="/images/max-a-make-the-background-1-removebg-preview.webp"
                 alt=""
+                width={500}
+                height={500}
+                sizes="(max-width: 1024px) 220px, 300px"
                 className="relative w-full h-full object-contain drop-shadow-[0_0_40px_rgba(190,255,0,0.25)] group-hover:drop-shadow-[0_0_60px_rgba(190,255,0,0.45)] transition-all duration-700"
               />
             </motion.div>
@@ -277,7 +281,7 @@ export default function MT5Ecosystem() {
                   className="hidden md:block absolute right-4 top-1/2 -translate-y-1/2 w-[130px] h-[130px] pointer-events-none select-none opacity-55 group-hover:opacity-90 transition-opacity duration-500"
                 >
                   <div className={`absolute inset-0 rounded-full blur-2xl transition-colors duration-700 ${p.glowColor}`} />
-                  <img src={p.image} alt="" className="relative w-full h-full object-contain" />
+                  <img src={p.image} alt="" loading="lazy" decoding="async" className="relative w-full h-full object-contain" />
                 </motion.div>
               )}
 
@@ -324,7 +328,7 @@ export default function MT5Ecosystem() {
                 className="hidden md:block absolute right-4 top-1/2 -translate-y-1/2 w-[120px] h-[120px] pointer-events-none select-none opacity-55 group-hover:opacity-90 transition-opacity duration-500"
               >
                 <div className={`absolute inset-0 rounded-full blur-2xl transition-colors duration-700 ${rest[2].glowColor}`} />
-                <img src={rest[2].image} alt="" className="relative w-full h-full object-contain" />
+                <img src={rest[2].image} alt="" loading="lazy" decoding="async" className="relative w-full h-full object-contain" />
               </motion.div>
             )}
 

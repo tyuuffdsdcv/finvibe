@@ -53,6 +53,13 @@ const nextConfig: NextConfig = {
   // Do not advertise the framework in responses.
   poweredByHeader: false,
 
+  experimental: {
+    // Inline the (small, Tailwind) stylesheet into the HTML instead of linking
+    // it, so the first paint is not blocked waiting for separate CSS requests.
+    // Production builds only. Revisit if global CSS grows large.
+    inlineCss: true,
+  },
+
   // Already the App Router default since 13.5.1; set explicitly so the
   // behaviour is intentional rather than inherited. Development-only feature.
   reactStrictMode: true,
