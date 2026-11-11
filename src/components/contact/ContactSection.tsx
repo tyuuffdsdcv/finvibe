@@ -3,6 +3,7 @@ import { useState, useRef, useEffect } from 'react'
 import { motion, useInView, useMotionValue, useSpring, AnimatePresence } from 'framer-motion'
 import Link from 'next/link'
 import t from '@/data/text.json'
+import { track } from '@/lib/analytics'
 
 const c = t.contact
 
@@ -158,6 +159,7 @@ export default function ContactSection() {
       const data = await res.json()
       if (!res.ok) { setError(data?.error || 'Something went wrong.'); return }
       setSent(true)
+      track('generate_lead', { form_name: 'contact' })
     } catch {
       setError(c.form.errorNetwork)
     } finally {

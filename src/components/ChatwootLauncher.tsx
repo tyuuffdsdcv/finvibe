@@ -1,6 +1,7 @@
 'use client'
 
 import { useEffect } from 'react'
+import { track } from '@/lib/analytics'
 
 type ChatwootApi = {
   toggleBubbleVisibility: (visibility: 'hide' | 'show') => void
@@ -29,6 +30,7 @@ export default function ChatwootLauncher() {
   }, [])
 
   const openChat = () => {
+    track('chat_open')
     if (window.$chatwoot) {
       window.$chatwoot.toggle('open')
       return
