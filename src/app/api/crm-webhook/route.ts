@@ -15,6 +15,7 @@ import { createHash, timingSafeEqual } from 'node:crypto'
  *
  * Required environment variables (set in Vercel, never in code):
  *   META_CAPI_TOKEN       Conversions API access token from Events Manager
+ *                         (META_CONVERSIONS_ACCESS_TOKEN is also accepted)
  *   CRM_WEBHOOK_SECRET    Shared secret; the webhook URL must include
  *                         ?key=<secret> (or send header x-webhook-secret)
  * Optional:
@@ -86,9 +87,9 @@ function classify(flat: Record<string, unknown>): Kind | null {
 
 export async function POST(req: NextRequest) {
   const secret = process.env.CRM_WEBHOOK_SECRET
-  const token = process.env.META_CAPI_TOKEN
+  const token = process.env.META_CAPI_TOKEN ?? process.env.META_CONVERSIONS_ACCESS_TOKEN
   if (!secret || !token) {
-    console.error('[crm-webhook] Missing CRM_WEBHOOK_SECRET or META_CAPI_TOKEN')
+    console.error('[crm-webhook] Missing CRM_WEBHOOK_SECRET or Meta access token')
     return NextResponse.json({ error: 'Not configured' }, { status: 500 })
   }
 
