@@ -203,7 +203,7 @@ export default function Navbar() {
               href={ACCOUNT_URLS.register}
               target="_blank"
               rel="noopener noreferrer"
-              className="group flex items-center gap-2 bg-lime text-navy font-heading text-xs uppercase tracking-widest px-6 py-3 rounded-full hover:bg-white transition-colors duration-300"
+              className="group flex items-center justify-center gap-2 w-[220px] h-12 bg-lime text-navy font-heading text-xs uppercase tracking-widest px-6 rounded-full hover:bg-white transition-colors duration-300"
             >
               {NAV_CTA}
               <span className="transform group-hover:translate-x-1 transition-transform duration-300">→</span>

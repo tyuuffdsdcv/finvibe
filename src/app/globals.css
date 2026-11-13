@@ -280,6 +280,19 @@ mark.hl {
 .finvibe-chatwoot-launcher__label {
   line-height: 1;
 }
+/* Desktop (lg+), where the navbar's Register Now button is visible: give the
+   launcher the same size as that button (220x48) and line its right edge up
+   with it. The navbar is centred, max 1900px wide, with a 16px outer margin
+   and 20px inner padding. */
+@media (min-width: 1024px) {
+  .finvibe-chatwoot-launcher {
+    right: max(36px, calc((100% - 1900px) / 2 + 20px));
+    width: 220px;
+    height: 48px;
+    min-height: 48px;
+    padding: 6px 6px 6px 20px;
+  }
+}
 .finvibe-chatwoot-launcher:hover {
   background: #d8ff38;
   transform: translateY(-2px);
