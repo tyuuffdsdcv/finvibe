@@ -18,6 +18,7 @@ import {
   formatArticleDate,
   getAdjacentArticles,
   getArticleBySlug,
+  getArticleFaqs,
   getArticleSections,
   getReadingMinutes,
   getRelatedArticles,
@@ -26,6 +27,7 @@ import {
 import {
   buildBlogPostingSchema,
   buildBreadcrumbSchema,
+  buildFaqSchema,
   buildWebPageSchema,
 } from '@/lib/structured-data'
 import { buildPageMetadata } from '@/lib/page-metadata'
@@ -93,6 +95,10 @@ export default async function ArticlePage({
       { name: article.title, path: `/articles/${article.slug}` },
     ]),
   ]
+
+  // FAQPage markup only where the article visibly renders the same Q&A.
+  const faqs = getArticleFaqs(article)
+  if (faqs.length > 0) jsonLd.push(buildFaqSchema(`/articles/${article.slug}`, faqs))
 
   return (
     <>

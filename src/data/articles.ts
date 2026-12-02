@@ -95,6 +95,16 @@ export type ArticleBlock =
   | { type: 'quote'; text: string }
   | { type: 'callout'; title: string; text: string }
   | { type: 'stats'; items: { value: string; label: string }[] }
+  /** A figure. `object` floats a transparent brand render; `bleed` fills the frame. */
+  | { type: 'image'; src: string; alt: string; caption?: string; fit: 'object' | 'bleed' }
+  /** A grid of titled cards, for side-by-side options. */
+  | { type: 'cards'; items: { title: string; text: string }[] }
+  /** A numbered sequence of titled steps. */
+  | { type: 'steps'; items: { title: string; text: string }[] }
+  /** Two columns: what to do and what never to do. */
+  | { type: 'dosdonts'; dos: string[]; donts: string[] }
+  /** Questions and answers. Also emitted as FAQPage structured data. */
+  | { type: 'faq'; items: { q: string; a: string }[] }
 
 export interface Article {
   slug: string
@@ -150,6 +160,27 @@ function asRecord(value: unknown, where: string): Record<string, unknown> {
   return value as Record<string, unknown>
 }
 
+/** A non-empty array of objects, each carrying two non-empty string fields. */
+function pairs<A extends string, B extends string>(
+  record: Record<string, unknown>,
+  key: string,
+  first: A,
+  second: B,
+  where: string
+): ({ [K in A | B]: string })[] {
+  const value = record[key]
+  if (!Array.isArray(value) || value.length === 0) {
+    fail(where, `"${key}" must be a non-empty array of { ${first}, ${second} }`)
+  }
+  return value.map((entry, i) => {
+    const item = asRecord(entry, `${where} ${key}[${i}]`)
+    return {
+      [first]: str(item, first, `${where} ${key}[${i}]`),
+      [second]: str(item, second, `${where} ${key}[${i}]`),
+    } as { [K in A | B]: string }
+  })
+}
+
 function parseBlock(value: unknown, where: string): ArticleBlock {
   const block = asRecord(value, where)
   const type = block.type
@@ -187,10 +218,45 @@ function parseBlock(value: unknown, where: string): ArticleBlock {
       }
     }
 
+    case 'image': {
+      const fit = block.fit
+      if (fit !== 'object' && fit !== 'bleed') {
+        fail(where, `"fit" must be "object" or "bleed" (received ${JSON.stringify(fit)})`)
+      }
+      const src = str(block, 'src', where)
+      if (!src.startsWith('/')) {
+        fail(where, `"src" must be a root-relative path under /public (received "${src}")`)
+      }
+      const caption = block.caption
+      if (caption !== undefined && (typeof caption !== 'string' || caption.trim() === '')) {
+        fail(where, '"caption" must be a non-empty string or omitted')
+      }
+      return {
+        type,
+        src,
+        alt: str(block, 'alt', where),
+        fit,
+        ...(caption === undefined ? {} : { caption: caption as string }),
+      }
+    }
+    case 'cards':
+    case 'steps':
+      return { type, items: pairs(block, 'items', 'title', 'text', where) }
+    case 'dosdonts':
+      return {
+        type,
+        dos: strArray(block, 'dos', where),
+        donts: strArray(block, 'donts', where),
+      }
+    case 'faq':
+      return {
+        type,
+        items: pairs(block, 'items', 'q', 'a', where).map((item) => ({ q: item.q, a: item.a })),
+      }
     default:
       fail(
         where,
-        `unknown block "type": ${JSON.stringify(type)}. Valid types are p, h2, list, quote, callout, stats`
+        `unknown block "type": ${JSON.stringify(type)}. Valid types are p, h2, list, quote, callout, stats, image, cards, steps, dosdonts, faq`
       )
   }
 }
@@ -368,6 +434,15 @@ export function getReadingMinutes(article: Article): number {
         return total + block.items.join(' ').split(/\s+/).length
       case 'callout':
         return total + `${block.title} ${block.text}`.split(/\s+/).length
+      case 'image':
+        return total
+      case 'cards':
+      case 'steps':
+        return total + block.items.map((item) => `${item.title} ${item.text}`).join(' ').split(/\s+/).length
+      case 'dosdonts':
+        return total + [...block.dos, ...block.donts].join(' ').split(/\s+/).length
+      case 'faq':
+        return total + block.items.map((item) => `${item.q} ${item.a}`).join(' ').split(/\s+/).length
       case 'stats':
         return (
           total +
@@ -391,6 +466,11 @@ export function getArticleSections(
   return article.content
     .filter((block): block is { type: 'h2'; text: string } => block.type === 'h2')
     .map((block) => ({ id: slugifyHeading(block.text), text: block.text }))
+}
+
+/** Every Q&A pair in an article's `faq` blocks, for FAQPage structured data. */
+export function getArticleFaqs(article: Article): { q: string; a: string }[] {
+  return article.content.flatMap((block) => (block.type === 'faq' ? block.items : []))
 }
 
 export function slugifyHeading(text: string): string {
