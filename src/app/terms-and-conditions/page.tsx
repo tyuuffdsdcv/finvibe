@@ -106,7 +106,7 @@ export default function TermsAndConditionsPage() {
           <article>
             <div className="border-b border-black/[0.08] pb-12 md:pb-14">
               <p className="max-w-3xl text-[15px] leading-7 text-black/65">
-                These Terms &amp; Conditions (&quot;Terms&quot;) govern your use of www.finvibescapital.com, the FinVibes client portal, and all trading services provided by Fin Vibes Capital Limited (&quot;FinVibes Capital,&quot; &quot;we,&quot; &quot;our,&quot; or &quot;us&quot;), a company registered in Saint Lucia under registration number [Company Registration No.], with its registered office at Ground Floor, Rodney Court Building, Rodney Bay, Gros Islet, Saint Lucia.
+                These Terms &amp; Conditions (&quot;Terms&quot;) govern your use of www.finvibescapital.com, the FinVibes client portal, and all trading services provided by Fin Vibes Capital Limited (&quot;FinVibes Capital,&quot; &quot;we,&quot; &quot;our,&quot; or &quot;us&quot;), a company registered in Saint Lucia under registration number 2026-00098, with its registered office at Ground Floor, Rodney Court Building, Rodney Bay, Gros Islet, Saint Lucia.
               </p>
               <p className="mt-4 max-w-3xl text-[15px] leading-7 text-black/65">
                 By opening an account or using our services, you agree to these Terms, our Privacy Policy, Risk Disclosure, and Cookie Policy. If you do not agree, please do not use our website or services.
