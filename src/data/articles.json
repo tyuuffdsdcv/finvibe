@@ -284,9 +284,9 @@
     "date": "2026-12-02",
     "author": "FinVibe Capital",
     "cover": {
-      "src": "/images/guys.webp",
-      "alt": "Smiling partner in a dark suit holding up a smartphone",
-      "fit": "object"
+      "src": "/images/ib-partner-cover.webp",
+      "alt": "Smiling IB partner in a suit holding the FinVibe key, surrounded by the FinVibe key mark, exchange coins and a glowing partner network",
+      "fit": "bleed"
     },
     "takeaways": [
       "An Introducing Broker (IB) refers clients to a broker and is paid for the trading activity those clients generate.",
