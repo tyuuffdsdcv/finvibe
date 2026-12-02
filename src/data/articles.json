@@ -275,5 +275,299 @@
         "text": "Costs are the one variable in trading that is knowable in advance. Direction is not, timing is not, and volatility certainly is not. Getting the knowable part right is unglamorous and it is where a surprising share of long-run difference between two traders is decided."
       }
     ]
+  },
+  {
+    "slug": "introducing-broker-ib-partner-guide",
+    "title": "The Complete Guide to Becoming an Introducing Broker (IB)",
+    "excerpt": "What an IB actually does, how broker partnerships pay, which rules separate lasting partners from short-lived ones, and exactly how the FinVibe Capital IB programme works.",
+    "category": "Education",
+    "date": "2026-12-02",
+    "author": "FinVibe Capital",
+    "cover": {
+      "src": "/images/guys.webp",
+      "alt": "Smiling partner in a dark suit holding up a smartphone",
+      "fit": "object"
+    },
+    "takeaways": [
+      "An Introducing Broker (IB) refers clients to a broker and is paid for the trading activity those clients generate.",
+      "FinVibe Capital pays IBs through revenue share, with one flat structure for every partner and commission paid out daily.",
+      "Revenue share is earned from the trading costs your clients pay, not from their losses, so your income grows with long-term, well-served clients.",
+      "The best IBs educate, disclose that they are paid, and never promise returns."
+    ],
+    "content": [
+      {
+        "type": "p",
+        "text": "Every broker needs a way to reach traders it will never meet. Every trading community, educator and finance creator already has the trust of people a broker wants to serve. The Introducing Broker model is the bridge between the two, and when it is done properly it is one of the fairest partnerships in finance: the broker gains clients, the clients gain a guide they already trust, and the partner earns from a relationship they built."
+      },
+      {
+        "type": "p",
+        "text": "This guide covers everything you need to know before becoming an IB: what the role is and is not, how commission models compare across the industry, how the FinVibe Capital programme works, the conduct rules that protect you and your clients, and the habits that turn a referral link into a lasting business."
+      },
+      {
+        "type": "h2",
+        "text": "What is an Introducing Broker?"
+      },
+      {
+        "type": "p",
+        "text": "An Introducing Broker (IB) is a person or company that introduces new clients to a brokerage and is rewarded for the trading activity those clients generate. The IB handles the relationship: finding traders, explaining the platform, answering questions and supporting them over time. The broker handles everything regulated and operational: opening and verifying accounts, holding client funds, executing trades, pricing and settlement."
+      },
+      {
+        "type": "p",
+        "text": "That division matters. An IB never holds client money, never executes trades on a client's behalf and never needs to build trading infrastructure. You bring the audience and the trust; the broker brings the platform, the liquidity and the back office."
+      },
+      {
+        "type": "callout",
+        "title": "IB vs affiliate",
+        "text": "An affiliate is usually paid once, when a referral signs up or deposits. An IB is usually paid on the ongoing trading activity of the clients they introduce, which is why IBs tend to stay involved with their clients long after the first deposit."
+      },
+      {
+        "type": "h2",
+        "text": "Who becomes an IB?"
+      },
+      {
+        "type": "p",
+        "text": "There is no single profile. The common thread is an existing audience that trusts you on markets or money. Typical IBs include:"
+      },
+      {
+        "type": "list",
+        "items": [
+          "Trading educators and coaches who teach courses, run workshops or mentor students.",
+          "Community owners who run Telegram, WhatsApp or Discord groups focused on markets.",
+          "Content creators and finance influencers on YouTube, Instagram, TikTok or X.",
+          "Market analysts and newsletter writers whose readers want a platform to act on.",
+          "Local finance professionals and business owners with a network of active or aspiring traders.",
+          "Experienced traders whose friends and colleagues already ask which broker they use."
+        ]
+      },
+      {
+        "type": "p",
+        "text": "You do not need to be a full-time trader to be an excellent IB. You do need to understand the products well enough to explain them honestly, including the risks."
+      },
+      {
+        "type": "h2",
+        "text": "How IB commission models work across the industry"
+      },
+      {
+        "type": "p",
+        "text": "Brokers reward IBs in a handful of ways. Knowing the differences helps you judge any programme, not just ours."
+      },
+      {
+        "type": "list",
+        "items": [
+          "Per-lot rebate: a fixed amount for every lot your clients trade. Simple to calculate, but tied purely to volume.",
+          "Revenue share: a percentage of the revenue the broker earns from your clients' trading, such as spreads and commissions. Your income scales with the real value of the clients you bring.",
+          "CPA (cost per acquisition): a one-off payment for each new funded client. Predictable up front, but nothing afterwards.",
+          "Hybrid deals: a mix of the above, often reserved for large partners."
+        ]
+      },
+      {
+        "type": "p",
+        "text": "Each model rewards a different behaviour. CPA rewards sign-ups, rebates reward volume, and revenue share rewards keeping clients active and satisfied over the long run. That last point is why revenue share has become the model of choice for partners who want to build something durable."
+      },
+      {
+        "type": "h2",
+        "text": "How the FinVibe Capital IB programme works"
+      },
+      {
+        "type": "p",
+        "text": "FinVibe Capital keeps its partnership deliberately simple. There is one model, one structure and one payout rhythm, so you always know where you stand."
+      },
+      {
+        "type": "stats",
+        "items": [
+          {
+            "value": "Revenue share",
+            "label": "Commission model"
+          },
+          {
+            "value": "Daily",
+            "label": "Commission payouts"
+          },
+          {
+            "value": "One",
+            "label": "Flat structure for every partner"
+          },
+          {
+            "value": "MT5",
+            "label": "Platform your clients trade on"
+          }
+        ]
+      },
+      {
+        "type": "list",
+        "items": [
+          "Revenue share: you earn a share of the revenue generated by the trading activity of the clients you introduce.",
+          "One flat structure: every partner works on the same structure. There are no tiers to climb and no multi-level layers, so your earnings come from the clients you personally introduce.",
+          "Daily payouts: commission is paid out every day, not held until the end of the month."
+        ]
+      },
+      {
+        "type": "callout",
+        "title": "Current terms",
+        "text": "Revenue-share rates are set by the FinVibe Capital partnerships team. Register through the IB portal at partner.finvibescapital.com or contact the team for the current terms before you start promoting."
+      },
+      {
+        "type": "h2",
+        "text": "Why revenue share rewards doing right by your clients"
+      },
+      {
+        "type": "p",
+        "text": "Under revenue share, your commission comes from the trading costs your clients pay, such as spreads and commissions. It does not come from client losses. A client who trades sensibly for years is worth far more to you than one who trades recklessly for a week and leaves."
+      },
+      {
+        "type": "p",
+        "text": "That aligns your interests with your clients' interests. The partners who earn most over time are the ones who teach risk management, set realistic expectations and stay available when markets turn. Pushing people to overtrade is not only wrong, it is bad business: burned-out clients stop trading, and your revenue stops with them."
+      },
+      {
+        "type": "quote",
+        "text": "The best IBs do not sell trading. They sell clarity, and let their clients decide."
+      },
+      {
+        "type": "h2",
+        "text": "What daily payouts mean for your business"
+      },
+      {
+        "type": "p",
+        "text": "Monthly payout cycles force partners to wait weeks to see the result of their work. Daily payouts change that. You can see each day's earnings, reinvest in content, ads or events sooner, and judge which activities are actually bringing in active clients while the information is still fresh."
+      },
+      {
+        "type": "p",
+        "text": "For partners running paid campaigns or community events, faster cash flow means you are not financing your marketing out of pocket for a month before the commission arrives."
+      },
+      {
+        "type": "h2",
+        "text": "What your clients get with FinVibe Capital"
+      },
+      {
+        "type": "p",
+        "text": "An IB is only as strong as the platform behind them. When you introduce a client to FinVibe Capital, they get:"
+      },
+      {
+        "type": "list",
+        "items": [
+          "MetaTrader 5 on desktop, web and mobile, including WebTrader for trading straight from the browser.",
+          "Multi-asset access from one account: Forex, metals, commodities, indices and shares.",
+          "60+ currency pairs, from the majors to minors and exotics.",
+          "A choice of account types: Standard, Advance VIP, RAW for active traders and scalpers, and Standard Islamic for swap-free trading.",
+          "Transparent costs, with spreads, commissions and overnight financing disclosed up front."
+        ]
+      },
+      {
+        "type": "p",
+        "text": "Different clients need different accounts. Being able to point a beginner to Standard, a high-volume trader to RAW and a client who needs swap-free trading to Islamic makes you far more useful than a partner with a single product to offer."
+      },
+      {
+        "type": "h2",
+        "text": "How to become a FinVibe Capital IB, step by step"
+      },
+      {
+        "type": "list",
+        "items": [
+          "Register as a partner through the IB portal at partner.finvibescapital.com/register.",
+          "Complete your partner profile and speak with the partnerships team about current terms.",
+          "Once approved, use the IB portal to get the referral link or details that connect new clients to your account.",
+          "Introduce clients through your content, community or events, with clear risk warnings.",
+          "Support your clients as they open, fund and start using their accounts.",
+          "Track your introduced clients and receive your revenue-share commission daily."
+        ]
+      },
+      {
+        "type": "h2",
+        "text": "The conduct rules every serious IB follows"
+      },
+      {
+        "type": "p",
+        "text": "You are the face of the broker to your clients, so the way you promote matters to them, to the broker and to regulators. Follow these rules without exception:"
+      },
+      {
+        "type": "list",
+        "items": [
+          "Never promise profits, guaranteed returns or a fixed income from trading.",
+          "Do not give personalised investment advice or manage client accounts unless you hold the licence required to do so where you operate.",
+          "Never ask for client passwords, log into client accounts or handle client money.",
+          "Disclose that you are paid when clients sign up through you.",
+          "Include a clear risk warning whenever you promote trading or the broker.",
+          "Check and follow the financial promotion rules in every country you market to, and do not target restricted jurisdictions.",
+          "Never use fake screenshots, invented results or misleading claims about the broker."
+        ]
+      },
+      {
+        "type": "p",
+        "text": "These rules are not obstacles to growth. They are what make clients trust you enough to stay, and they protect your reputation when markets are rough."
+      },
+      {
+        "type": "h2",
+        "text": "Mistakes that hold new IBs back"
+      },
+      {
+        "type": "list",
+        "items": [
+          "Treating the referral link as the product. Your value is your guidance; the link is just how it is tracked.",
+          "Chasing sign-ups over active clients. A hundred registrations that never trade are worth less than ten clients who do.",
+          "Using lifestyle hype. Cars and screenshots of wins attract the wrong clients and attract regulatory attention.",
+          "Going quiet after the first deposit. Clients who feel abandoned stop trading or move to another broker.",
+          "Ignoring data. If you do not track which content and channels bring active clients, you cannot do more of what works."
+        ]
+      },
+      {
+        "type": "h2",
+        "text": "Building an IB business that lasts"
+      },
+      {
+        "type": "p",
+        "text": "The strongest IB businesses look less like sales operations and more like education businesses. A few habits make the difference:"
+      },
+      {
+        "type": "list",
+        "items": [
+          "Teach before you promote: explain spreads, leverage and risk before you ever share a sign-up link.",
+          "Be consistent: regular market updates, live sessions or weekly recaps keep your audience engaged.",
+          "Build a community: traders who learn together stay longer than traders who trade alone.",
+          "Match clients to the right account rather than the most active one.",
+          "Review your numbers weekly, and double down on the channels that bring long-term clients."
+        ]
+      },
+      {
+        "type": "h2",
+        "text": "Do I need to be a professional trader to become an IB?"
+      },
+      {
+        "type": "p",
+        "text": "No. You need a trusted audience and enough product knowledge to explain trading honestly, including its risks. Many successful IBs are educators, community builders and creators rather than full-time traders."
+      },
+      {
+        "type": "h2",
+        "text": "Do I need a licence to be an IB?"
+      },
+      {
+        "type": "p",
+        "text": "It depends on where you and your clients are. Some countries regulate introducing activity or financial promotions, others do not. Check the rules that apply to you before you start, and never give personalised investment advice unless you are licensed to."
+      },
+      {
+        "type": "h2",
+        "text": "How are FinVibe Capital IB commissions calculated and paid?"
+      },
+      {
+        "type": "p",
+        "text": "FinVibe Capital pays IBs a revenue share based on the trading activity of the clients they introduce, using one flat structure for every partner. Commission is paid out daily. The partnerships team provides the current rates when you register."
+      },
+      {
+        "type": "h2",
+        "text": "Do I earn when my clients lose money?"
+      },
+      {
+        "type": "p",
+        "text": "No. Revenue share comes from the trading costs clients pay, such as spreads and commissions, not from their losses. Your income depends on clients staying active over time, which is why helping them trade responsibly is in your interest."
+      },
+      {
+        "type": "callout",
+        "title": "Risk warning",
+        "text": "Trading CFDs, Forex and other leveraged products carries a high level of risk and may not be suitable for everyone. Clients can lose more than their initial investment. IB partners must present this risk clearly and must never promise returns."
+      },
+      {
+        "type": "p",
+        "text": "If you already have the trust of traders, the FinVibe Capital IB programme gives you a simple way to turn that trust into a business: one revenue-share structure, daily payouts and a multi-asset MT5 platform your clients will want to use. Register at partner.finvibescapital.com to get started."
+      }
+    ]
   }
 ]
