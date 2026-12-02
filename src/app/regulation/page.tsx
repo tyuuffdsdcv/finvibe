@@ -96,7 +96,7 @@ export default function RegulationPage() {
             <Section id="company-status" number="1" title="Company and Regulatory Status">
               <p>
                 FinVibes Capital is a trading name of Fin Vibes Capital Limited, a company registered in Saint Lucia
-                under registration number [Company Registration No.], with its registered office at Ground Floor,
+                under registration number 2026-00098, with its registered office at Ground Floor,
                 Rodney Court Building, Rodney Bay, Gros Islet, Saint Lucia.
               </p>
 

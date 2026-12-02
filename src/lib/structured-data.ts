@@ -10,7 +10,7 @@ import t from '@/data/text.json'
  */
 
 /** Must stay in sync with `metadataBase` in `src/app/layout.tsx`. */
-export const SITE_URL = 'https://finvibescapital.com'
+export const SITE_URL = 'https://www.finvibescapital.com'
 
 /** Brand name as used in `metadata.openGraph.siteName`. */
 export const SITE_NAME = 'FinVibe Capital'
