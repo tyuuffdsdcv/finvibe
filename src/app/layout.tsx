@@ -7,7 +7,7 @@ import JsonLd from '@/components/JsonLd'
 import ChatwootLauncher from '@/components/ChatwootLauncher'
 import MotionProvider from '@/components/MotionProvider'
 import { GTM_ID } from '@/lib/analytics'
-import { organizationSchema, webSiteSchema } from '@/lib/structured-data'
+import { organizationSchema, webSiteSchema, SITE_URL } from '@/lib/structured-data'
 
 const syne = Syne({
   subsets: ['latin'],
@@ -24,7 +24,7 @@ const dm = DM_Sans({
 })
 
 export const metadata: Metadata = {
-  metadataBase: new URL('https://finvibescapital.com'),
+  metadataBase: new URL(SITE_URL),
   title: { default: 'FinVibe Capital', template: '%s | FinVibe Capital' },
   description: 'Trade Forex, Metals, Commodities, Shares and Indices with FinVibe Capital. Experience ultra-fast execution, low spreads and powerful MT5 trading.',
   keywords: ['FinVibe Capital', 'Forex Trading', 'MT5 Broker', 'CFD Trading', 'Online Trading', 'Forex Broker', 'Gold Trading', 'Indices Trading', 'Commodities', 'MetaTrader 5'],
@@ -33,7 +33,7 @@ export const metadata: Metadata = {
   openGraph: {
     title: 'FinVibe Capital | Unlock Strategic Growth',
     description: 'Trade Forex, Metals, Commodities, Shares and Indices with FinVibe Capital.',
-    url: 'https://finvibescapital.com', siteName: 'FinVibe Capital', locale: 'en_US', type: 'website',
+    url: SITE_URL, siteName: 'FinVibe Capital', locale: 'en_US', type: 'website',
     images: [{ url: '/og-image.jpg', width: 1200, height: 630, alt: 'FinVibe Capital' }],
   },
   twitter: { card: 'summary_large_image', title: 'FinVibe Capital', description: 'Trade Forex, Metals, Commodities, Shares and Indices with FinVibe Capital.', images: ['/og-image.jpg'] },

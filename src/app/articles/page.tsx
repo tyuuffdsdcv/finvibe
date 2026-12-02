@@ -23,6 +23,7 @@ import {
   buildBreadcrumbSchema,
   buildItemListSchema,
   buildWebPageSchema,
+  SITE_URL,
 } from '@/lib/structured-data'
 import { buildPageMetadata } from '@/lib/page-metadata'
 
@@ -54,7 +55,7 @@ const jsonLd = [
   }),
   buildBlogSchema({ name: a.meta.title, description: a.meta.description }),
   buildItemListSchema(
-    'https://finvibescapital.com/articles#list',
+    `${SITE_URL}/articles#list`,
     getArticles().map((article) => ({
       path: `/articles/${article.slug}`,
       name: article.title,

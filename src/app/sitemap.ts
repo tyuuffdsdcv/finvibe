@@ -1,5 +1,6 @@
 import { MetadataRoute } from 'next'
 import { getArticles } from '@/data/articles'
+import { SITE_URL } from '@/lib/structured-data'
 
 /**
  * XML sitemap.
@@ -20,7 +21,7 @@ import { getArticles } from '@/data/articles'
  * redirects.
  */
 export default function sitemap(): MetadataRoute.Sitemap {
-  const baseUrl = 'https://finvibescapital.com'
+  const baseUrl = SITE_URL
   const now = new Date()
 
   const staticRoutes: MetadataRoute.Sitemap = [

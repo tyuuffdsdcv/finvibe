@@ -1,0 +1,26 @@
+# FinVibe Capital
+
+> FinVibe Capital is a multi-asset online trading platform for Forex, metals, commodities, indices and shares, offering trading on MetaTrader 5 (MT5). Operated by Fin Vibes Capital Limited, registered in Saint Lucia.
+
+Trading derivatives carries a high level of risk and may not be suitable for everyone. See the Risk Disclosure page before trading.
+
+## Main pages
+
+- [Home](https://www.finvibescapital.com/): Overview of markets, account types, live rates and how to start trading
+- [MT5 Platform](https://www.finvibescapital.com/platform): The MetaTrader 5 platform, its tools and how to get started
+- [FAQs](https://www.finvibescapital.com/faqs): Answers to common questions about accounts, funding, trading and the platform
+- [Articles](https://www.finvibescapital.com/articles): Trading education and market articles
+- [Market News](https://www.finvibescapital.com/news): Latest market headlines
+- [Our Mission](https://www.finvibescapital.com/mission): About FinVibe Capital and its values
+- [Contact](https://www.finvibescapital.com/contact): Support contact details
+
+## Legal
+
+- [Regulation](https://www.finvibescapital.com/regulation)
+- [Risk Disclosure](https://www.finvibescapital.com/risk-disclosure)
+- [Terms and Conditions](https://www.finvibescapital.com/terms-and-conditions)
+- [Privacy Policy](https://www.finvibescapital.com/privacy-policy)
+
+## Accounts
+
+- [Open an account](https://my.finvibescapital.com/register)
