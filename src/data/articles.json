@@ -461,6 +461,13 @@
         ]
       },
       {
+        "type": "image",
+        "src": "/images/ib-partner-dashboard.webp",
+        "alt": "FinVibe IB partner dashboard on a phone with cards for daily payouts, revenue share, new clients and MetaTrader 5",
+        "caption": "Revenue share, daily payouts and one flat structure",
+        "fit": "bleed"
+      },
+      {
         "type": "callout",
         "title": "Current terms",
         "text": "Revenue-share rates are set by the FinVibe Capital partnerships team. Register through the IB portal at partner.finvibescapital.com or contact the team for the current terms before you start promoting."
