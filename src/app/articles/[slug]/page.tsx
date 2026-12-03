@@ -162,7 +162,7 @@ export default async function ArticlePage({
           {/* ── Cover ── */}
           <div className="bg-navy">
             <div className="mx-auto max-w-[1440px] px-6 md:px-12 lg:px-24">
-              <div className="relative h-56 w-full overflow-hidden rounded-3xl border border-white/10 sm:h-80 lg:h-[28rem]">
+              <div className="relative aspect-[16/9] w-full overflow-hidden rounded-3xl border border-white/10">
                 <ArticleCover article={article} priority sizes="100vw" still />
               </div>
             </div>
