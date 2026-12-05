@@ -238,6 +238,51 @@ export default function ArticleBody({ blocks }: { blocks: ArticleBlock[] }) {
               </div>
             )
 
+          case 'table':
+            return (
+              <figure key={i} className="my-10">
+                <div className="overflow-x-auto rounded-2xl border border-white/[0.08]">
+                  <table className="w-full min-w-[34rem] border-collapse text-left font-body text-[14px]">
+                    <thead>
+                      <tr className="bg-white/[0.04]">
+                        {block.head.map((cell, c) => (
+                          <th
+                            key={cell}
+                            scope="col"
+                            className={`px-5 py-4 font-heading text-[11px] uppercase tracking-[0.16em] ${c === 0 ? 'text-white/45' : 'text-lime'}`}
+                          >
+                            {cell}
+                          </th>
+                        ))}
+                      </tr>
+                    </thead>
+                    <tbody>
+                      {block.rows.map((row) => (
+                        <tr key={row.join('|')} className="border-t border-white/[0.06]">
+                          {row.map((cell, c) =>
+                            c === 0 ? (
+                              <th key={c} scope="row" className="px-5 py-4 font-semibold text-white">
+                                {cell}
+                              </th>
+                            ) : (
+                              <td key={c} className="px-5 py-4 leading-relaxed text-white/60">
+                                {cell}
+                              </td>
+                            )
+                          )}
+                        </tr>
+                      ))}
+                    </tbody>
+                  </table>
+                </div>
+                {block.caption && (
+                  <figcaption className="mt-3 font-body text-[11px] uppercase tracking-[0.18em] text-white/35">
+                    {block.caption}
+                  </figcaption>
+                )}
+              </figure>
+            )
+
           case 'faq':
             return (
               <div key={i} className="my-10 divide-y divide-white/[0.08] rounded-2xl border border-white/[0.08] bg-white/[0.02]">

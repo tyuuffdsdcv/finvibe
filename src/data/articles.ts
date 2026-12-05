@@ -103,6 +103,8 @@ export type ArticleBlock =
   | { type: 'steps'; items: { title: string; text: string }[] }
   /** Two columns: what to do and what never to do. */
   | { type: 'dosdonts'; dos: string[]; donts: string[] }
+  /** A comparison table: a header row and body rows of equal length. */
+  | { type: 'table'; caption?: string; head: string[]; rows: string[][] }
   /** Questions and answers. Also emitted as FAQPage structured data. */
   | { type: 'faq'; items: { q: string; a: string }[] }
 
@@ -248,6 +250,24 @@ function parseBlock(value: unknown, where: string): ArticleBlock {
         dos: strArray(block, 'dos', where),
         donts: strArray(block, 'donts', where),
       }
+    case 'table': {
+      const head = strArray(block, 'head', where)
+      const rowsValue = block.rows
+      if (!Array.isArray(rowsValue) || rowsValue.length === 0) {
+        fail(where, '"rows" must be a non-empty array of string arrays')
+      }
+      const rows = rowsValue.map((row, r) => {
+        if (!Array.isArray(row) || row.length !== head.length || row.some((c) => typeof c !== 'string' || c.trim() === '')) {
+          fail(where, `rows[${r}] must be ${head.length} non-empty strings`)
+        }
+        return row as string[]
+      })
+      const caption = block.caption
+      if (caption !== undefined && (typeof caption !== 'string' || caption.trim() === '')) {
+        fail(where, '"caption" must be a non-empty string or omitted')
+      }
+      return { type, head, rows, ...(caption === undefined ? {} : { caption: caption as string }) }
+    }
     case 'faq':
       return {
         type,
@@ -256,7 +276,7 @@ function parseBlock(value: unknown, where: string): ArticleBlock {
     default:
       fail(
         where,
-        `unknown block "type": ${JSON.stringify(type)}. Valid types are p, h2, list, quote, callout, stats, image, cards, steps, dosdonts, faq`
+        `unknown block "type": ${JSON.stringify(type)}. Valid types are p, h2, list, quote, callout, stats, image, cards, steps, dosdonts, table, faq`
       )
   }
 }
@@ -441,6 +461,8 @@ export function getReadingMinutes(article: Article): number {
         return total + block.items.map((item) => `${item.title} ${item.text}`).join(' ').split(/\s+/).length
       case 'dosdonts':
         return total + [...block.dos, ...block.donts].join(' ').split(/\s+/).length
+      case 'table':
+        return total + [...block.head, ...block.rows.flat()].join(' ').split(/\s+/).length
       case 'faq':
         return total + block.items.map((item) => `${item.q} ${item.a}`).join(' ').split(/\s+/).length
       case 'stats':
