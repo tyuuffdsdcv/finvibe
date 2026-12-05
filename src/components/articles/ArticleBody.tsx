@@ -120,17 +120,16 @@ export default function ArticleBody({ blocks }: { blocks: ArticleBlock[] }) {
                     <>
                       <div
                         aria-hidden="true"
-                        className="absolute inset-0 bg-gradient-to-br from-navy via-[#001050] to-[#000820]"
+                        className="absolute inset-0 bg-gradient-to-br from-white via-[#f6f7f2] to-[#e9edde]"
                       >
-                        <div className="absolute inset-0 bg-grid opacity-60" />
-                        <div className="absolute left-1/2 top-1/2 h-[70%] w-[55%] -translate-x-1/2 -translate-y-1/2 rounded-full bg-lime/[0.10] blur-[70px]" />
+                        <div className="absolute left-1/2 top-1/2 h-[70%] w-[55%] -translate-x-1/2 -translate-y-1/2 rounded-full bg-lime/40 blur-[70px]" />
                       </div>
                       <Image
                         src={block.src}
                         alt={block.alt}
                         fill
                         sizes="(max-width: 768px) 100vw, 46rem"
-                        className="object-contain p-8 md:p-12 drop-shadow-[0_30px_60px_rgba(0,0,0,0.55)]"
+                        className="object-contain p-8 md:p-12 drop-shadow-[0_30px_50px_rgba(0,13,56,0.28)]"
                       />
                     </>
                   ) : (
@@ -141,10 +140,6 @@ export default function ArticleBody({ blocks }: { blocks: ArticleBlock[] }) {
                         fill
                         sizes="(max-width: 768px) 100vw, 46rem"
                         className="object-cover"
-                      />
-                      <div
-                        aria-hidden="true"
-                        className="absolute inset-0 bg-gradient-to-t from-navy/60 via-transparent to-transparent"
                       />
                     </>
                   )}
@@ -211,7 +206,7 @@ export default function ArticleBody({ blocks }: { blocks: ArticleBlock[] }) {
               <div key={i} className="my-10 grid gap-4 md:grid-cols-2">
                 <div className="rounded-2xl border border-lime/25 bg-lime/[0.03] p-6">
                   <p className="mb-4 font-body text-[10px] font-bold uppercase tracking-[0.24em] text-lime">
-                    Always
+                    {block.doTitle ?? 'Always'}
                   </p>
                   <ul className="space-y-3">
                     {block.dos.map((entry) => (
@@ -224,7 +219,7 @@ export default function ArticleBody({ blocks }: { blocks: ArticleBlock[] }) {
                 </div>
                 <div className="rounded-2xl border border-rose-400/25 bg-rose-400/[0.03] p-6">
                   <p className="mb-4 font-body text-[10px] font-bold uppercase tracking-[0.24em] text-rose-300">
-                    Never
+                    {block.dontTitle ?? 'Never'}
                   </p>
                   <ul className="space-y-3">
                     {block.donts.map((entry) => (

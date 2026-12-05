@@ -787,6 +787,35 @@
       },
       {
         "type": "h2",
+        "text": "Risks and challenges of being an IB"
+      },
+      {
+        "type": "p",
+        "text": "The IB model is attractive, but it is a real business with real risks. Knowing them up front helps you build something that lasts."
+      },
+      {
+        "type": "cards",
+        "items": [
+          {
+            "title": "Market risk",
+            "text": "When markets are quiet and clients trade less, revenue-share income falls with them."
+          },
+          {
+            "title": "Regulatory risk",
+            "text": "Promotion rules differ by country and can change. Marketing into the wrong market can create legal exposure."
+          },
+          {
+            "title": "Reputation risk",
+            "text": "Overpromising, or recommending a broker that lets clients down, destroys trust quickly."
+          },
+          {
+            "title": "Concentration risk",
+            "text": "Relying on a single channel, community or country leaves you exposed if that source dries up."
+          }
+        ]
+      },
+      {
+        "type": "h2",
         "text": "Building an IB business that lasts"
       },
       {
@@ -809,6 +838,31 @@
           "Match clients to the right account rather than the most active one.",
           "Review your daily commission data weekly, and double down on the channels that bring long-term clients."
         ]
+      },
+      {
+        "type": "h2",
+        "text": "Is the IB model right for you?"
+      },
+      {
+        "type": "dosdonts",
+        "dos": [
+          "You already have an audience that trusts you on markets or money.",
+          "You enjoy teaching and supporting people over time.",
+          "You want recurring income rather than one-off referral payments.",
+          "You are willing to follow promotion rules and disclose that you are paid."
+        ],
+        "donts": [
+          "You want quick payouts with no ongoing involvement (an affiliate model may suit you better).",
+          "You plan to promise returns or push people to trade more.",
+          "You cannot commit to answering client questions.",
+          "You intend to market in countries where introducing activity needs a licence you do not hold."
+        ],
+        "doTitle": "Good fit if",
+        "dontTitle": "Not a fit if"
+      },
+      {
+        "type": "p",
+        "text": "If most of the first list describes you, the IB model is likely a strong fit."
       },
       {
         "type": "h2",
@@ -868,6 +922,10 @@
             "a": "An introducing broker (IB) is a person or business that refers traders to a forex broker and earns a share of the revenue those traders generate. The IB does not hold client money or execute trades; the broker does."
           },
           {
+            "q": "Do introducing brokers hold client money?",
+            "a": "No. Client funds are held by the broker. An IB never holds client money, executes trades or logs into client accounts."
+          },
+          {
             "q": "How much do FinVibe Capital IBs earn?",
             "a": "FinVibe Capital pays a revenue share of up to 50%. Each partner's rate is agreed individually based on the business they bring, and it can improve as volume grows. Earnings depend entirely on your clients' trading activity and are not guaranteed."
           },
@@ -902,6 +960,10 @@
           {
             "q": "Do I need a licence to be an IB?",
             "a": "It depends on where you and your clients are. Many countries regulate introducing activity or financial promotions, so check the local rules before you start and never give personalised investment advice unless you are licensed."
+          },
+          {
+            "q": "Can an introducing broker become a broker later?",
+            "a": "Some experienced IBs eventually move into white-label or full brokerage models once they have the capital, licences, systems and client base to support it. Most IBs stay focused on introducing, which needs far less capital and infrastructure."
           }
         ]
       },

@@ -102,7 +102,7 @@ export type ArticleBlock =
   /** A numbered sequence of titled steps. */
   | { type: 'steps'; items: { title: string; text: string }[] }
   /** Two columns: what to do and what never to do. */
-  | { type: 'dosdonts'; dos: string[]; donts: string[] }
+  | { type: 'dosdonts'; dos: string[]; donts: string[]; doTitle?: string; dontTitle?: string }
   /** A comparison table: a header row and body rows of equal length. */
   | { type: 'table'; caption?: string; head: string[]; rows: string[][] }
   /** Questions and answers. Also emitted as FAQPage structured data. */
@@ -244,12 +244,23 @@ function parseBlock(value: unknown, where: string): ArticleBlock {
     case 'cards':
     case 'steps':
       return { type, items: pairs(block, 'items', 'title', 'text', where) }
-    case 'dosdonts':
+    case 'dosdonts': {
+      const labels: { doTitle?: string; dontTitle?: string } = {}
+      for (const key of ['doTitle', 'dontTitle'] as const) {
+        const label = block[key]
+        if (label === undefined) continue
+        if (typeof label !== 'string' || label.trim() === '') {
+          fail(where, `"${key}" must be a non-empty string or omitted`)
+        }
+        labels[key] = label
+      }
       return {
         type,
         dos: strArray(block, 'dos', where),
         donts: strArray(block, 'donts', where),
+        ...labels,
       }
+    }
     case 'table': {
       const head = strArray(block, 'head', where)
       const rowsValue = block.rows
