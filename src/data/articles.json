@@ -284,8 +284,8 @@
     "date": "2026-12-02",
     "author": "FinVibe Capital",
     "cover": {
-      "src": "/images/ib-partner-cover.webp",
-      "alt": "Smiling IB partner in a suit holding the FinVibe key, standing in a glowing financial-data city",
+      "src": "/images/ib-dubai-cover.webp",
+      "alt": "IB partner working on a laptop partner dashboard in a Dubai office at night, Burj Khalifa behind",
       "fit": "bleed"
     },
     "takeaways": [
@@ -426,10 +426,10 @@
       },
       {
         "type": "image",
-        "src": "/images/coinsssssss.webp",
-        "alt": "Silver dollar and euro coins circled by green exchange arrows",
+        "src": "/images/ib-dubai-dashboard.webp",
+        "alt": "Woman tracking her introduced clients on a partner dashboard in a Dubai office",
         "caption": "Revenue share: your earnings follow your clients' activity",
-        "fit": "object"
+        "fit": "bleed"
       },
       {
         "type": "h2",
@@ -462,8 +462,8 @@
       },
       {
         "type": "image",
-        "src": "/images/ib-partner-dashboard.webp",
-        "alt": "FinVibe IB partner dashboard on a phone with cards for daily payouts, revenue share, new clients and MetaTrader 5",
+        "src": "/images/ib-dubai-phone.webp",
+        "alt": "FinVibe IB portal on a titanium smartphone with floating revenue cards",
         "caption": "Revenue share, daily payouts and one flat structure",
         "fit": "bleed"
       },
@@ -498,10 +498,10 @@
       },
       {
         "type": "image",
-        "src": "/images/chatgpt-image-may-17-2026-07-41-25-pm.webp",
-        "alt": "Lime-green FinVibe coins spiralling upward",
+        "src": "/images/ib-dubai-payout.webp",
+        "alt": "Hand holding a phone showing a completed commission payout, Dubai Marina at night",
         "caption": "Commission paid out every day",
-        "fit": "object"
+        "fit": "bleed"
       },
       {
         "type": "p",
@@ -547,10 +547,10 @@
       },
       {
         "type": "image",
-        "src": "/images/mt5.webp",
-        "alt": "MetaTrader 5 logo rendered in 3D",
+        "src": "/images/ib-dubai-mt5.webp",
+        "alt": "Trader at MetaTrader 5 screens overlooking Dubai at night",
         "caption": "One MetaTrader 5 account, every market",
-        "fit": "object"
+        "fit": "bleed"
       },
       {
         "type": "p",
@@ -651,10 +651,10 @@
       },
       {
         "type": "image",
-        "src": "/images/freepik-img1-made-of-metal-with-3d-round-rod-polished-silv-44197.webp",
-        "alt": "Chrome FinVibe key mark with a green growth arrow",
+        "src": "/images/ib-dubai-partner.webp",
+        "alt": "Two partners shaking hands above Downtown Dubai",
         "caption": "Build for the long term",
-        "fit": "object"
+        "fit": "bleed"
       },
       {
         "type": "list",
