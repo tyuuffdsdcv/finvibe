@@ -389,7 +389,7 @@
       },
       {
         "name": "Advance VIP",
-        "deposit": "$25,000",
+        "deposit": "$100",
         "spreads": "Tight",
         "commission": "0",
         "leverage": "Dynamic",
@@ -401,7 +401,7 @@
       },
       {
         "name": "RAW Account",
-        "deposit": "$50,000",
+        "deposit": "$100",
         "spreads": "Ultra-Low",
         "commission": "Minimal",
         "leverage": "Dynamic",

@@ -138,7 +138,7 @@ export const FAQ_ITEMS: FaqItem[] = [
     ref: 5,
     topic: 'accounts-funding',
     q: 'What is the minimum deposit?',
-    a: '$100 on the Standard and Standard Islamic accounts, $25,000 on Advance VIP and $50,000 on RAW. Every account trades from 0.01 lots, so you can start small and upgrade as you grow.',
+    a: '$100 on the Standard, Advance VIP, RAW and Standard Islamic accounts, and $150,000 on Platinum. Every account trades from 0.01 lots, so you can start small and upgrade as you grow.',
     keywords: ['minimum', 'deposit', 'how much', 'cheapest', 'starting capital', 'lot size'],
     links: [{ label: 'Compare account types', href: '/#accounts' }],
   },
