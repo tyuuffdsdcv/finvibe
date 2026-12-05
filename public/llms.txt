@@ -14,6 +14,11 @@ Trading derivatives carries a high level of risk and may not be suitable for eve
 - [Our Mission](https://www.finvibescapital.com/mission): About FinVibe Capital and its values
 - [Contact](https://www.finvibescapital.com/contact): Support contact details
 
+## Partners (IB programme)
+
+- [Introducing broker (IB) and IB portal guide](https://www.finvibescapital.com/articles/introducing-broker-ib-partner-guide): What an introducing broker is, how IBs earn, what an IB portal does, and how the FinVibe Capital IB programme works (revenue share up to 50%, commission calculated daily, free to join)
+- [IB portal registration](https://partner.finvibescapital.com/register): Register as a FinVibe Capital introducing broker
+
 ## Legal
 
 - [Regulation](https://www.finvibescapital.com/regulation)

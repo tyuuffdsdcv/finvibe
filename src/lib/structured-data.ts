@@ -287,6 +287,7 @@ export function buildBlogPostingSchema({
     headline: title,
     description,
     datePublished: date,
+    dateModified: date,
     articleSection: section,
     url,
     mainEntityOfPage: { '@type': 'WebPage', '@id': `${url}#webpage` },

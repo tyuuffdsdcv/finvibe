@@ -102,7 +102,9 @@ export type ArticleBlock =
   /** A numbered sequence of titled steps. */
   | { type: 'steps'; items: { title: string; text: string }[] }
   /** Two columns: what to do and what never to do. */
-  | { type: 'dosdonts'; dos: string[]; donts: string[] }
+  | { type: 'dosdonts'; dos: string[]; donts: string[]; doTitle?: string; dontTitle?: string }
+  /** A comparison table: a header row and body rows of equal length. */
+  | { type: 'table'; caption?: string; head: string[]; rows: string[][] }
   /** Questions and answers. Also emitted as FAQPage structured data. */
   | { type: 'faq'; items: { q: string; a: string }[] }
 
@@ -118,6 +120,8 @@ export interface Article {
   cover: ArticleCover | null
   author: string
   featured?: boolean
+  /** Optional 1200x630 image for social share cards, root-relative under /public. */
+  shareImage?: string
   /** Three or four lines summarising the article, rendered above the body. */
   takeaways: string[]
   content: ArticleBlock[]
@@ -242,12 +246,41 @@ function parseBlock(value: unknown, where: string): ArticleBlock {
     case 'cards':
     case 'steps':
       return { type, items: pairs(block, 'items', 'title', 'text', where) }
-    case 'dosdonts':
+    case 'dosdonts': {
+      const labels: { doTitle?: string; dontTitle?: string } = {}
+      for (const key of ['doTitle', 'dontTitle'] as const) {
+        const label = block[key]
+        if (label === undefined) continue
+        if (typeof label !== 'string' || label.trim() === '') {
+          fail(where, `"${key}" must be a non-empty string or omitted`)
+        }
+        labels[key] = label
+      }
       return {
         type,
         dos: strArray(block, 'dos', where),
         donts: strArray(block, 'donts', where),
+        ...labels,
       }
+    }
+    case 'table': {
+      const head = strArray(block, 'head', where)
+      const rowsValue = block.rows
+      if (!Array.isArray(rowsValue) || rowsValue.length === 0) {
+        fail(where, '"rows" must be a non-empty array of string arrays')
+      }
+      const rows = rowsValue.map((row, r) => {
+        if (!Array.isArray(row) || row.length !== head.length || row.some((c) => typeof c !== 'string' || c.trim() === '')) {
+          fail(where, `rows[${r}] must be ${head.length} non-empty strings`)
+        }
+        return row as string[]
+      })
+      const caption = block.caption
+      if (caption !== undefined && (typeof caption !== 'string' || caption.trim() === '')) {
+        fail(where, '"caption" must be a non-empty string or omitted')
+      }
+      return { type, head, rows, ...(caption === undefined ? {} : { caption: caption as string }) }
+    }
     case 'faq':
       return {
         type,
@@ -256,7 +289,7 @@ function parseBlock(value: unknown, where: string): ArticleBlock {
     default:
       fail(
         where,
-        `unknown block "type": ${JSON.stringify(type)}. Valid types are p, h2, list, quote, callout, stats, image, cards, steps, dosdonts, faq`
+        `unknown block "type": ${JSON.stringify(type)}. Valid types are p, h2, list, quote, callout, stats, image, cards, steps, dosdonts, table, faq`
       )
   }
 }
@@ -307,6 +340,11 @@ function parseArticle(value: unknown, index: number): Article {
     fail(where, '"featured" must be true, false, or omitted')
   }
 
+  const shareImage = entry.shareImage
+  if (shareImage !== undefined && (typeof shareImage !== 'string' || !shareImage.startsWith('/'))) {
+    fail(where, '"shareImage" must be a root-relative path under /public, or omitted')
+  }
+
   const content = entry.content
   if (!Array.isArray(content) || content.length === 0) {
     fail(where, '"content" must be a non-empty array of blocks')
@@ -321,6 +359,7 @@ function parseArticle(value: unknown, index: number): Article {
     cover: parseCover(entry.cover, where),
     author: str(entry, 'author', where),
     ...(featured === undefined ? {} : { featured }),
+    ...(shareImage === undefined ? {} : { shareImage: shareImage as string }),
     takeaways: strArray(entry, 'takeaways', where),
     content: content.map((block, i) => parseBlock(block, `${where} content[${i}]`)),
   }
@@ -441,6 +480,8 @@ export function getReadingMinutes(article: Article): number {
         return total + block.items.map((item) => `${item.title} ${item.text}`).join(' ').split(/\s+/).length
       case 'dosdonts':
         return total + [...block.dos, ...block.donts].join(' ').split(/\s+/).length
+      case 'table':
+        return total + [...block.head, ...block.rows.flat()].join(' ').split(/\s+/).length
       case 'faq':
         return total + block.items.map((item) => `${item.q} ${item.a}`).join(' ').split(/\s+/).length
       case 'stats':

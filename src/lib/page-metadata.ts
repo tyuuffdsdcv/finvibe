@@ -20,6 +20,8 @@ interface PageMetadataOptions {
   description: string
   /** Shorter copy for social cards. Defaults to `description`. */
   socialDescription?: string
+  /** Share image for social cards. Defaults to the site-wide `/og-image.jpg`. */
+  image?: { url: string; width: number; height: number; alt: string }
 }
 
 export function buildPageMetadata({
@@ -27,7 +29,9 @@ export function buildPageMetadata({
   title,
   description,
   socialDescription,
+  image,
 }: PageMetadataOptions): Metadata {
+  const shareImage = image ?? { url: '/og-image.jpg', width: 1200, height: 630, alt: SITE_NAME }
   const url = path === '/' ? SITE_URL : `${SITE_URL}${path}`
   const social = socialDescription ?? description
 
@@ -48,21 +52,14 @@ export function buildPageMetadata({
       type: 'website',
       // Declaring `openGraph` at page level replaces the root block wholesale,
       // so the share image must be restated here or the page ships without one.
-      images: [
-        {
-          url: '/og-image.jpg',
-          width: 1200,
-          height: 630,
-          alt: SITE_NAME,
-        },
-      ],
+      images: [shareImage],
     },
 
     twitter: {
       card: 'summary_large_image',
       title,
       description: social,
-      images: ['/og-image.jpg'],
+      images: [shareImage.url],
     },
   }
 }

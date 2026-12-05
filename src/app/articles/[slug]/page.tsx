@@ -56,6 +56,9 @@ export async function generateMetadata({
     path: `/articles/${article.slug}`,
     title: `${article.title} | FinVibe Capital`,
     description: article.excerpt,
+    ...(article.shareImage
+      ? { image: { url: article.shareImage, width: 1200, height: 630, alt: article.title } }
+      : {}),
   })
 }
 
