@@ -330,6 +330,13 @@
         "text": "What is an introducing broker?"
       },
       {
+        "type": "image",
+        "src": "/images/ib-handshake-markets.webp",
+        "alt": "Two business partners shaking hands, with a glowing line connecting the handshake to a FinVibe market panel showing EUR/USD, XAU/USD and US30 on MT5 and a revenue share badge",
+        "caption": "One partnership, every market your clients trade",
+        "fit": "bleed"
+      },
+      {
         "type": "p",
         "text": "An introducing broker is a referral partner of a brokerage. The IB finds traders, explains the platform, answers questions and supports clients over time. The broker handles everything regulated and operational: verifying accounts, holding client money, executing trades, pricing and settlement. In return, the broker pays the IB a commission linked to the trading activity of the clients they introduced."
       },
