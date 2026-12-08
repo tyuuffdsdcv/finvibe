@@ -29,6 +29,10 @@ export default function ArticleCover({
   still?: boolean
 }) {
   const { cover } = article
+  // `priority` marks the cover as the LCP element. Next 16 recommends
+  // fetchPriority/eager over `preload` for that: the <img> is already in the
+  // initial HTML, and a high fetch priority stops the browser queueing it behind
+  // scripts (mobile Lighthouse showed 2.2 s of image load time on the IB guide).
   const motion = still ? '' : 'transition-transform duration-700 group-hover:scale-105'
 
   if (cover?.fit === 'bleed') {
@@ -39,7 +43,8 @@ export default function ArticleCover({
           alt={cover.alt}
           fill
           sizes={sizes ?? '(max-width: 768px) 100vw, 33vw'}
-          preload={priority}
+          loading={priority ? 'eager' : undefined}
+          fetchPriority={priority ? 'high' : undefined}
           className={`object-cover ${motion}`}
         />
         <div
@@ -70,7 +75,8 @@ export default function ArticleCover({
             alt={cover.alt}
             fill
             sizes={sizes ?? '(max-width: 768px) 100vw, 33vw'}
-            preload={priority}
+            loading={priority ? 'eager' : undefined}
+          fetchPriority={priority ? 'high' : undefined}
             className="object-contain drop-shadow-[0_0_40px_rgba(206,255,0,0.12)]"
           />
         </div>

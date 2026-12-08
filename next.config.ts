@@ -97,6 +97,9 @@ const nextConfig: NextConfig = {
       { source: "/blog", destination: "/articles", permanent: true },
       { source: "/blog/:slug", destination: "/articles/:slug", permanent: true },
       { source: "/faq", destination: "/faqs", permanent: true },
+      // Legacy URL from the previous site. Google still lists
+      // finvibescapital.com/mt5/ as a referring page; it 404ed on this build.
+      { source: "/mt5", destination: "/platform", permanent: true },
     ];
   },
 

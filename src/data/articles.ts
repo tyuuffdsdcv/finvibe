@@ -122,6 +122,11 @@ export interface Article {
   featured?: boolean
   /** Optional 1200x630 image for social share cards, root-relative under /public. */
   shareImage?: string
+  /**
+   * Optional <title> for search results when `title` is too long to display
+   * (Google truncates at roughly 60 characters). The on-page H1 keeps `title`.
+   */
+  seoTitle?: string
   /** Three or four lines summarising the article, rendered above the body. */
   takeaways: string[]
   content: ArticleBlock[]
@@ -345,6 +350,11 @@ function parseArticle(value: unknown, index: number): Article {
     fail(where, '"shareImage" must be a root-relative path under /public, or omitted')
   }
 
+  const seoTitle = entry.seoTitle
+  if (seoTitle !== undefined && (typeof seoTitle !== 'string' || seoTitle.trim() === '')) {
+    fail(where, '"seoTitle" must be a non-empty string, or omitted')
+  }
+
   const content = entry.content
   if (!Array.isArray(content) || content.length === 0) {
     fail(where, '"content" must be a non-empty array of blocks')
@@ -360,6 +370,7 @@ function parseArticle(value: unknown, index: number): Article {
     author: str(entry, 'author', where),
     ...(featured === undefined ? {} : { featured }),
     ...(shareImage === undefined ? {} : { shareImage: shareImage as string }),
+    ...(seoTitle === undefined ? {} : { seoTitle: seoTitle as string }),
     takeaways: strArray(entry, 'takeaways', where),
     content: content.map((block, i) => parseBlock(block, `${where} content[${i}]`)),
   }
