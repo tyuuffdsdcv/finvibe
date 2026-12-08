@@ -307,7 +307,20 @@ void main() {
     };
     window.addEventListener('pointermove', onPointerMove);
 
+    // Only animate while the hero is on screen and the tab is visible. The
+    // loop previously ran forever, rendering WebGL frames nobody could see and
+    // costing main-thread time on every page view. `iTime` is driven by the rAF
+    // timestamp, so when the loop resumes the shader shows exactly the frame it
+    // would have shown had it never stopped.
+    let isOnScreen = true;
+    let isPageVisible = !document.hidden;
+    const shouldRun = () => isOnScreen && isPageVisible;
+
     const loop = (t: number) => {
+      if (!shouldRun()) {
+        rafRef.current = null;
+        return;
+      }
       rafRef.current = requestAnimationFrame(loop);
       uniforms.iTime.value = t * 0.001;
       if (mouseDampening > 0) {
@@ -332,10 +345,41 @@ void main() {
         }
       }
     };
-    rafRef.current = requestAnimationFrame(loop);
+
+    const start = () => {
+      if (shouldRun() && !rafRef.current) {
+        lastTimeRef.current = 0;
+        rafRef.current = requestAnimationFrame(loop);
+      }
+    };
+    const stop = () => {
+      if (rafRef.current) cancelAnimationFrame(rafRef.current);
+      rafRef.current = null;
+    };
+
+    const io = new IntersectionObserver(
+      ([entry]) => {
+        isOnScreen = entry.isIntersecting;
+        if (isOnScreen) start();
+        else stop();
+      },
+      { threshold: 0 }
+    );
+    io.observe(container);
+
+    const onVisibility = () => {
+      isPageVisible = !document.hidden;
+      if (isPageVisible) start();
+      else stop();
+    };
+    document.addEventListener('visibilitychange', onVisibility);
+
+    start();
 
     return () => {
-      if (rafRef.current) cancelAnimationFrame(rafRef.current);
+      stop();
+      io.disconnect();
+      document.removeEventListener('visibilitychange', onVisibility);
       window.removeEventListener('pointermove', onPointerMove);
       ro.disconnect();
       if (canvas.parentElement === container) {

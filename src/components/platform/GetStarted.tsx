@@ -46,7 +46,12 @@ function ParticleBg() {
     }
     canvas.addEventListener('mousemove', onMouseMove)
 
-    let raf: number
+    // Draw only while the canvas is on screen and the tab is visible; the loop
+    // previously ran for the whole visit. Particles simply resume from where
+    // they were, which looks identical to an uninterrupted drift.
+    let raf = 0
+    let isOnScreen = true
+    let isPageVisible = !document.hidden
     const LIME = '206,255,0'
     const CONNECT_DIST = 100
     const REPEL_DIST = 90
@@ -101,9 +106,29 @@ function ParticleBg() {
         }
       }
 
-      raf = requestAnimationFrame(draw)
+      raf = isOnScreen && isPageVisible ? requestAnimationFrame(draw) : 0
     }
     draw()
+
+    const start = () => {
+      if (isOnScreen && isPageVisible && raf === 0) raf = requestAnimationFrame(draw)
+    }
+    const stop = () => {
+      if (raf !== 0) cancelAnimationFrame(raf)
+      raf = 0
+    }
+    const io = new IntersectionObserver(([entry]) => {
+      isOnScreen = entry.isIntersecting
+      if (isOnScreen) start()
+      else stop()
+    })
+    io.observe(canvas)
+    const onVisibility = () => {
+      isPageVisible = !document.hidden
+      if (isPageVisible) start()
+      else stop()
+    }
+    document.addEventListener('visibilitychange', onVisibility)
 
     const onResize = () => {
       W = canvas.offsetWidth
@@ -114,7 +139,9 @@ function ParticleBg() {
     window.addEventListener('resize', onResize)
 
     return () => {
-      cancelAnimationFrame(raf)
+      stop()
+      io.disconnect()
+      document.removeEventListener('visibilitychange', onVisibility)
       canvas.removeEventListener('mousemove', onMouseMove)
       window.removeEventListener('resize', onResize)
     }

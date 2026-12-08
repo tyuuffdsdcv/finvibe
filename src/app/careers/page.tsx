@@ -2,6 +2,7 @@ import type { Metadata } from 'next'
 import Navbar from '@/components/Navbar'
 import Footer from '@/components/Footer'
 import styles from './careers.module.css'
+import { buildPageMetadata } from '@/lib/page-metadata'
 
 const FIGMA_ASSETS = {
   hero: 'https://www.figma.com/api/mcp/asset/f322fcf6-3833-40fe-95bb-225fc470aad9.png',
@@ -10,11 +11,15 @@ const FIGMA_ASSETS = {
   ctaPattern: 'https://www.figma.com/api/mcp/asset/58748647-a778-4fec-ac7b-5897885f77ae.svg',
 } as const
 
-export const metadata: Metadata = {
-  title: { absolute: 'Careers | FinVibe Capital' },
+// Without a route-level canonical this page inherited the root layout's
+// `canonical: '/'`, telling search engines /careers was a duplicate of the home
+// page. buildPageMetadata self-canonicalises and keeps the same title/description.
+export const metadata: Metadata = buildPageMetadata({
+  path: '/careers',
+  title: 'Careers | FinVibe Capital',
   description:
     'Build the future of financial growth with FinVibe Capital. Explore opportunities to join a team building a smarter financial ecosystem.',
-}
+})
 
 const values = [
   {
