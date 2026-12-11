@@ -4,7 +4,6 @@ import { motion, AnimatePresence } from 'framer-motion'
 import t from '@/data/text.json'
 
 const rd = t.riskDisclaimer
-const RESTRICTED = rd.restricted
 
 export default function RiskDisclaimer() {
   const [open, setOpen] = useState(false)
@@ -44,28 +43,9 @@ export default function RiskDisclaimer() {
             >
               <div className="pb-8 space-y-6">
 
-                {rd.paragraphs.slice(0, 2).map((para, i) => (
+                {rd.paragraphs.map((para, i) => (
                   <p key={i} className="font-body text-[11px] text-white/80 leading-loose">{para}</p>
                 ))}
-
-                {/* Restricted regions */}
-                <div>
-                  <p className="font-heading text-[10px] uppercase tracking-widest text-white/80 mb-2.5">
-                    {rd.restrictedLabel}
-                  </p>
-                  <div className="flex flex-wrap gap-1.5">
-                    {RESTRICTED.map(r => (
-                      <span key={r} className="font-body text-[10px] border border-white/30 px-2.5 py-1 text-white/80">
-                        {r}
-                      </span>
-                    ))}
-                  </div>
-                </div>
-
-                {/* Legal note */}
-                <p className="font-body text-[11px] text-white/80 leading-loose">
-                  {rd.paragraphs[2]}
-                </p>
 
               </div>
             </motion.div>
