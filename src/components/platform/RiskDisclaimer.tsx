@@ -41,7 +41,7 @@ export default function RiskDisclaimer() {
               transition={{ duration: 0.35, ease: [0.76, 0, 0.24, 1] }}
               className="overflow-hidden"
             >
-              <div className="pb-8 space-y-6">
+              <div className="pb-8 space-y-2">
 
                 {rd.paragraphs.map((para, i) => {
                   const [, label, rest] = para.match(/^([^:]+:)\s*([\s\S]*)$/) ?? [null, '', para]
