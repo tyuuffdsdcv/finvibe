@@ -2,6 +2,37 @@
 
 import { useEffect } from 'react'
 import { track } from '@/lib/analytics'
+import { onFirstInteraction } from '@/lib/defer'
+
+const CHATWOOT_BASE_URL = 'https://chat.finvibescapital.com'
+const CHATWOOT_WEBSITE_TOKEN = 'fEqjqnDqSqemcCorCY3vkYBZ'
+
+/**
+ * The Chatwoot SDK pulls in ~2.4 MB of CSS/JS, so it is loaded on the
+ * visitor's first interaction (or when the launcher is clicked) instead of on
+ * every page load. Settings are unchanged from the previous inline snippet.
+ */
+function loadChatwoot() {
+  const w = window as unknown as {
+    __chatwootRequested?: boolean
+    chatwootSettings?: Record<string, unknown>
+    chatwootSDK?: { run: (o: { websiteToken: string; baseUrl: string }) => void }
+  }
+  if (w.__chatwootRequested) return
+  w.__chatwootRequested = true
+  w.chatwootSettings = {
+    hideMessageBubble: true,
+    position: 'right',
+    locale: 'en',
+    type: 'expanded_bubble',
+    launcherTitle: "Let's talk",
+  }
+  const s = document.createElement('script')
+  s.src = `${CHATWOOT_BASE_URL}/packs/js/sdk.js`
+  s.async = true
+  s.onload = () => w.chatwootSDK?.run({ websiteToken: CHATWOOT_WEBSITE_TOKEN, baseUrl: CHATWOOT_BASE_URL })
+  document.body.appendChild(s)
+}
 
 type ChatwootApi = {
   toggleBubbleVisibility: (visibility: 'hide' | 'show') => void
@@ -23,9 +54,11 @@ export default function ChatwootLauncher() {
     window.addEventListener('chatwoot:ready', hideDefaultLauncher)
     // Also cover the case where Chatwoot loaded before this component mounted.
     hideDefaultLauncher()
+    const cancelLoad = onFirstInteraction(loadChatwoot)
 
     return () => {
       window.removeEventListener('chatwoot:ready', hideDefaultLauncher)
+      cancelLoad()
     }
   }, [])
 
@@ -36,8 +69,9 @@ export default function ChatwootLauncher() {
       return
     }
 
-    // If the visitor clicks before the SDK finishes loading, open it as soon
-    // as Chatwoot signals that it is ready.
+    // If the visitor clicks before the SDK finishes loading, start loading it
+    // now and open it as soon as Chatwoot signals that it is ready.
+    loadChatwoot()
     window.addEventListener(
       'chatwoot:ready',
       () => window.$chatwoot?.toggle('open'),

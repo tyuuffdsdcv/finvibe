@@ -1,10 +1,10 @@
 import type { Metadata, Viewport } from 'next'
-import Script from 'next/script'
 import { Syne, DM_Sans } from 'next/font/google'
 import './globals.css'
 import SmoothScroll from '@/components/SmoothScroll'
 import JsonLd from '@/components/JsonLd'
 import ChatwootLauncher from '@/components/ChatwootLauncher'
+import DeferredGtm from '@/components/DeferredGtm'
 import MotionProvider from '@/components/MotionProvider'
 import { GTM_ID } from '@/lib/analytics'
 import { organizationSchema, webSiteSchema, SITE_URL } from '@/lib/structured-data'
@@ -49,15 +49,13 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
       <body suppressHydrationWarning>
         <JsonLd data={[organizationSchema, webSiteSchema]} />
 
-        {/* Google Tag Manager: GA4, Meta Pixel and Clarity are configured as
-            tags inside the container (see src/lib/analytics.ts). */}
-        <Script id="gtm" strategy="afterInteractive">{`
-          (function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
-          new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
-          j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
-          'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
-          })(window,document,'script','dataLayer','${GTM_ID}');
-        `}</Script>
+        {/* Google Tag Manager: GA4, Google Ads, Meta Pixel and Clarity are
+            configured as tags inside the container (see src/lib/analytics.ts).
+            Loaded by <DeferredGtm /> on first interaction or after a few
+            seconds, so it stays off the critical rendering path. Events pushed
+            with track() before then are queued in dataLayer and sent once GTM
+            loads. */}
+        <DeferredGtm />
         <noscript>
           <iframe
             src={`https://www.googletagmanager.com/ns.html?id=${GTM_ID}`}
@@ -73,34 +71,8 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
 
         <ChatwootLauncher />
 
-        {/* Chatwoot website live chat (lazyOnload: loads after the page has
-            finished loading). */}
-        <Script id="chatwoot-chat-widget" strategy="lazyOnload">
-          {`
-            (function(d,t) {
-              var BASE_URL = "https://chat.finvibescapital.com";
-
-              window.chatwootSettings = {
-                hideMessageBubble: true,
-                position: "right",
-                locale: "en",
-                type: "expanded_bubble",
-                launcherTitle: "Let's talk",
-              };
-
-              var g = d.createElement(t), s = d.getElementsByTagName(t)[0];
-              g.src = BASE_URL + "/packs/js/sdk.js";
-              g.async = true;
-              s.parentNode.insertBefore(g, s);
-              g.onload = function() {
-                window.chatwootSDK.run({
-                  websiteToken: 'fEqjqnDqSqemcCorCY3vkYBZ',
-                  baseUrl: BASE_URL
-                });
-              };
-            })(document, "script");
-          `}
-        </Script>
+        {/* Chatwoot live chat SDK is loaded by <ChatwootLauncher /> on first
+            interaction or when the launcher is clicked. */}
 
 
       </body>
