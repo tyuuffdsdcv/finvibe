@@ -43,9 +43,14 @@ export default function RiskDisclaimer() {
             >
               <div className="pb-8 space-y-6">
 
-                {rd.paragraphs.map((para, i) => (
-                  <p key={i} className="font-body text-[11px] text-white/80 leading-loose">{para}</p>
-                ))}
+                {rd.paragraphs.map((para, i) => {
+                  const [, label, rest] = para.match(/^([^:]+:)\s*([\s\S]*)$/) ?? [null, '', para]
+                  return (
+                    <p key={i} className="font-body text-[11px] text-white/80 leading-loose">
+                      {label && <strong className="font-bold">{label}</strong>}{label && ' '}{rest}
+                    </p>
+                  )
+                })}
 
               </div>
             </motion.div>

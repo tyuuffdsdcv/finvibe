@@ -18,7 +18,7 @@ const syne = Syne({
 
 const dm = DM_Sans({
   subsets: ['latin'],
-  weight: ['300', '400', '500'],
+  weight: ['300', '400', '500', '700'],
   variable: '--font-dm',
   display: 'swap',
 })
