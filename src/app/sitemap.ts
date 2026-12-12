@@ -23,6 +23,17 @@ import { SITE_URL } from '@/lib/structured-data'
 export default function sitemap(): MetadataRoute.Sitemap {
   const baseUrl = SITE_URL
   const now = new Date()
+  const articles = getArticles()
+
+  // The archive page changes when an article is published, so its lastmod is
+  // the newest article's date. Pages whose copy only changes when someone edits
+  // it carry no lastmod at all: stamping them with the build time told crawlers
+  // every legal and company page changed on every deploy, which teaches Google
+  // to ignore the field. Home and /news really do change daily.
+  const newestArticle = articles.reduce<Date | undefined>((latest, a) => {
+    const d = new Date(a.date)
+    return !latest || d > latest ? d : latest
+  }, undefined)
 
   const staticRoutes: MetadataRoute.Sitemap = [
     {
@@ -33,7 +44,6 @@ export default function sitemap(): MetadataRoute.Sitemap {
     },
     {
       url: `${baseUrl}/platform`,
-      lastModified: now,
       changeFrequency: 'weekly',
       priority: 0.9,
     },
@@ -41,19 +51,17 @@ export default function sitemap(): MetadataRoute.Sitemap {
       // Fifteen indexable Q&A pairs with FAQPage markup, so it is the strongest
       // search surface on the site after the home and platform pages.
       url: `${baseUrl}/faqs`,
-      lastModified: now,
       changeFrequency: 'monthly',
       priority: 0.9,
     },
     {
       url: `${baseUrl}/articles`,
-      lastModified: now,
+      lastModified: newestArticle,
       changeFrequency: 'weekly',
       priority: 0.8,
     },
     {
       url: `${baseUrl}/mission`,
-      lastModified: now,
       changeFrequency: 'monthly',
       priority: 0.8,
     },
@@ -67,49 +75,42 @@ export default function sitemap(): MetadataRoute.Sitemap {
     },
     {
       url: `${baseUrl}/contact`,
-      lastModified: now,
       changeFrequency: 'monthly',
       priority: 0.7,
     },
     {
       url: `${baseUrl}/privacy-policy`,
-      lastModified: now,
       changeFrequency: 'yearly',
       priority: 0.6,
     },
     {
       url: `${baseUrl}/risk-disclosure`,
-      lastModified: now,
       changeFrequency: 'yearly',
       priority: 0.6,
     },
     {
       url: `${baseUrl}/terms-and-conditions`,
-      lastModified: now,
       changeFrequency: 'yearly',
       priority: 0.6,
     },
     {
       url: `${baseUrl}/regulation`,
-      lastModified: now,
       changeFrequency: 'yearly',
       priority: 0.6,
     },
     {
       url: `${baseUrl}/cookie-policy`,
-      lastModified: now,
       changeFrequency: 'yearly',
       priority: 0.6,
     },
     {
       url: `${baseUrl}/careers`,
-      lastModified: now,
       changeFrequency: 'monthly',
       priority: 0.7,
     },
   ]
 
-  const articleRoutes: MetadataRoute.Sitemap = getArticles().map((article) => ({
+  const articleRoutes: MetadataRoute.Sitemap = articles.map((article) => ({
     url: `${baseUrl}/articles/${article.slug}`,
     lastModified: new Date(article.date),
     changeFrequency: 'yearly',
