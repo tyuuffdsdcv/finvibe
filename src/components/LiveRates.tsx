@@ -62,6 +62,11 @@ export default function LiveRates() {
       tabs: lr.tabs.map(tab => ({
         title: tab.title,
         originalTitle: tab.title,
+        // Symbols come from src/data/text.json. Only use symbols that TradingView's
+        // FREE embed widget serves (e.g. FX:, OANDA:, FOREXCOM:, TVC:USOIL, BINANCE:).
+        // Exchange futures (COMEX:, NYMEX:, CBOT:, CME:) and INDEX: symbols show a red
+        // error icon / "No data here yet". Before merging any symbol change, check
+        // every tab (Forex, Indices, Commodities, Crypto) shows a price on each row.
         symbols: tab.symbols.map(sym => ({ s: sym.s, d: sym.d })),
       })),
     })
