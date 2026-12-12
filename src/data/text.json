@@ -1243,7 +1243,7 @@
             "d": "Nikkei 225"
           },
           {
-            "s": "INDEX:UKX",
+            "s": "FOREXCOM:UKXGBP",
             "d": "FTSE 100"
           }
         ]
@@ -1252,19 +1252,19 @@
         "title": "Commodities",
         "symbols": [
           {
-            "s": "COMEX:GC1!",
+            "s": "OANDA:XAUUSD",
             "d": "Gold"
           },
           {
-            "s": "COMEX:SI1!",
+            "s": "OANDA:XAGUSD",
             "d": "Silver"
           },
           {
-            "s": "NYMEX:CL1!",
+            "s": "TVC:USOIL",
             "d": "Crude Oil WTI"
           },
           {
-            "s": "NYMEX:NG1!",
+            "s": "OANDA:NATGASUSD",
             "d": "Natural Gas"
           }
         ]
