@@ -1,5 +1,5 @@
 'use client'
-import { useEffect, useRef, useState } from 'react'
+import { useEffect, useRef } from 'react'
 import Image from 'next/image'
 import { motion } from 'framer-motion'
 import gsap from 'gsap'
@@ -15,20 +15,6 @@ const HEADLINE = h.headline
 export default function Hero() {
   const containerRef = useRef<HTMLDivElement>(null)
   const lineRefs = useRef<(HTMLSpanElement | null)[]>([])
-
-  // The background video sits at 14% opacity behind the hero, so it is
-  // attached after the page has loaded rather than competing with first paint.
-  const [videoSrc, setVideoSrc] = useState<string | undefined>(undefined)
-  useEffect(() => {
-    const attach = () => setVideoSrc('/images/trading.mp4')
-    if (document.readyState === 'complete') {
-      const id = window.setTimeout(attach, 1500)
-      return () => window.clearTimeout(id)
-    }
-    const onLoad = () => window.setTimeout(attach, 1500)
-    window.addEventListener('load', onLoad, { once: true })
-    return () => window.removeEventListener('load', onLoad)
-  }, [])
 
   useEffect(() => {
     const ctx = gsap.context(() => {
@@ -88,8 +74,7 @@ export default function Hero() {
       <div className="hero-bg-video absolute inset-0 scale-110">
         <video
           className="w-full h-full object-cover opacity-[0.14]"
-          src={videoSrc}
-          preload="none"
+          src="/images/trading.mp4"
           autoPlay
           muted
           loop
