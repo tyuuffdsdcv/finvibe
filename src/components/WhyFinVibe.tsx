@@ -11,6 +11,7 @@ import Image from 'next/image';
 gsap.registerPlugin(ScrollTrigger);
 
 import t from '@/data/text.json'
+import { useNearViewport } from '@/lib/use-near-viewport'
 
 const MeshCanvas = dynamic(() => import('./WhyFinVibeMesh'), {
   ssr: false,
@@ -28,6 +29,8 @@ export default function WhyFinVibe() {
 
   // Only mount the live 3D mesh on desktop-width screens (md and up).
   const [showMesh, setShowMesh] = useState(false);
+  // Three.js is fetched only once the section nears the viewport.
+  const [meshRef, meshNear] = useNearViewport<HTMLDivElement>();
   useEffect(() => {
     const mq = window.matchMedia('(min-width: 768px)');
     const update = () => setShowMesh(mq.matches);
@@ -71,8 +74,9 @@ export default function WhyFinVibe() {
       {/* Three.js gravitational mesh — desktop only. On phones the live 3D
           animation is replaced by a still render of the same mesh, so phones
           never download Three.js or run the animation loop. */}
+      <div ref={meshRef} aria-hidden="true" className="absolute inset-0 pointer-events-none" />
       {showMesh ? (
-        <MeshCanvas />
+        meshNear ? <MeshCanvas /> : <div className="absolute inset-0 z-0" />
       ) : (
         <Image
           src="/images/why-mesh-mobile.webp"

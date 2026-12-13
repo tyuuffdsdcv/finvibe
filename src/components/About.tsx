@@ -6,6 +6,7 @@ import { ScrollTrigger } from 'gsap/ScrollTrigger'
 import { scrollReveal, settleForReducedMotion } from '@/lib/motion'
 import { motion } from 'framer-motion'
 import t from '@/data/text.json'
+import { useNearViewport } from '@/lib/use-near-viewport'
 
 gsap.registerPlugin(ScrollTrigger)
 
@@ -59,6 +60,8 @@ const PILLARS = a.pillars
 
 export default function About() {
   const sectionRef = useRef<HTMLDivElement>(null)
+  // Three.js + postprocessing load only when this column nears the viewport.
+  const [visualRef, visualNear] = useNearViewport<HTMLDivElement>()
 
   useEffect(() => {
     const ctx = gsap.context(() => {
@@ -122,10 +125,10 @@ export default function About() {
           </div>
 
           {/* Hyperspeed visual */}
-          <div className="relative h-[420px] lg:h-[520px] overflow-hidden">
+          <div ref={visualRef} className="relative h-[420px] lg:h-[520px] overflow-hidden">
             {/* Canvas fills the column */}
             <div className="absolute inset-0 pointer-events-none hyperspeed-mask">
-              <Hyperspeed effectOptions={FINVIBE_PRESET} />
+              {visualNear ? <Hyperspeed effectOptions={FINVIBE_PRESET} /> : <div className="w-full h-full" />}
             </div>
 
             {/* Floating badge */}
