@@ -16,7 +16,11 @@ const faq = t.platform.faq
  */
 export default function PlatformFAQ() {
   return (
-    <section id="faq" className="relative bg-navy overflow-hidden">
+    <section
+      id="faq"
+      className="cv-auto relative bg-navy overflow-hidden"
+      style={{ '--cv-h': '1205px', '--cv-h-sm': '1385px' } as React.CSSProperties}
+    >
       <div className="max-w-[1440px] mx-auto px-6 md:px-12 lg:px-24 pt-24 md:pt-32 pb-24 md:pb-32">
 
         {/* Header */}

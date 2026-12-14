@@ -29,50 +29,99 @@ export default function LiveRates() {
     return () => observer.disconnect()
   }, [])
 
+  // The live price feed (TradingView's market-overview iframe, which keeps a
+  // streaming connection open) starts only once the section is on screen AND
+  // the page has finished loading, so it never competes with first paint.
+  // While the tab sits in the background for longer than HIDDEN_GRACE_MS the
+  // feed is shut down, and it is rebuilt as soon as the visitor comes back.
   useEffect(() => {
     if (!visible || !containerRef.current) return
+    const container = containerRef.current
+    const HIDDEN_GRACE_MS = 60_000
+    let mounted = false
+    let cancelled = false
+    let hiddenTimer: number | null = null
 
-    containerRef.current.innerHTML = ''
+    const mount = () => {
+      if (mounted || cancelled || document.hidden) return
+      mounted = true
+      container.innerHTML = ''
 
-    const wrapper = document.createElement('div')
-    wrapper.className = 'tradingview-widget-container'
-    wrapper.style.cssText = 'width:100%;height:100%'
+      const wrapper = document.createElement('div')
+      wrapper.className = 'tradingview-widget-container'
+      wrapper.style.cssText = 'width:100%;height:100%'
 
-    const widgetDiv = document.createElement('div')
-    widgetDiv.className = 'tradingview-widget-container__widget'
-    wrapper.appendChild(widgetDiv)
+      const widgetDiv = document.createElement('div')
+      widgetDiv.className = 'tradingview-widget-container__widget'
+      wrapper.appendChild(widgetDiv)
 
-    const script = document.createElement('script')
-    script.src = 'https://s3.tradingview.com/external-embedding/embed-widget-market-overview.js'
-    script.type = 'text/javascript'
-    script.async = true
-    script.onerror = () => {
-      setError('Live rates are currently unavailable (403 Forbidden). TradingView may have blocked this domain. Please try again later or contact support.')
+      const script = document.createElement('script')
+      script.src = 'https://s3.tradingview.com/external-embedding/embed-widget-market-overview.js'
+      script.type = 'text/javascript'
+      script.async = true
+      script.onerror = () => {
+        setError('Live rates are currently unavailable (403 Forbidden). TradingView may have blocked this domain. Please try again later or contact support.')
+      }
+      script.innerHTML = JSON.stringify({
+        colorTheme: 'dark',
+        dateRange: '1D',
+        showChart: true,
+        locale: 'en',
+        isTransparent: true,
+        showSymbolLogo: true,
+        showFloatingTooltip: false,
+        width: '100%',
+        height: '580',
+        tabs: lr.tabs.map(tab => ({
+          title: tab.title,
+          originalTitle: tab.title,
+          // Symbols come from src/data/text.json. Only use symbols that TradingView's
+          // FREE embed widget serves (e.g. FX:, OANDA:, FOREXCOM:, TVC:USOIL, BINANCE:).
+          // Exchange futures (COMEX:, NYMEX:, CBOT:, CME:) and INDEX: symbols show a red
+          // error icon / "No data here yet". Before merging any symbol change, check
+          // every tab (Forex, Indices, Commodities, Crypto) shows a price on each row.
+          symbols: tab.symbols.map(sym => ({ s: sym.s, d: sym.d })),
+        })),
+      })
+
+      wrapper.appendChild(script)
+      container.appendChild(wrapper)
     }
-    script.innerHTML = JSON.stringify({
-      colorTheme: 'dark',
-      dateRange: '1D',
-      showChart: true,
-      locale: 'en',
-      isTransparent: true,
-      showSymbolLogo: true,
-      showFloatingTooltip: false,
-      width: '100%',
-      height: '580',
-      tabs: lr.tabs.map(tab => ({
-        title: tab.title,
-        originalTitle: tab.title,
-        // Symbols come from src/data/text.json. Only use symbols that TradingView's
-        // FREE embed widget serves (e.g. FX:, OANDA:, FOREXCOM:, TVC:USOIL, BINANCE:).
-        // Exchange futures (COMEX:, NYMEX:, CBOT:, CME:) and INDEX: symbols show a red
-        // error icon / "No data here yet". Before merging any symbol change, check
-        // every tab (Forex, Indices, Commodities, Crypto) shows a price on each row.
-        symbols: tab.symbols.map(sym => ({ s: sym.s, d: sym.d })),
-      })),
-    })
 
-    wrapper.appendChild(script)
-    containerRef.current.appendChild(wrapper)
+    const unmount = () => {
+      if (!mounted) return
+      mounted = false
+      container.innerHTML = ''
+    }
+
+    const onVisibility = () => {
+      if (document.hidden) {
+        if (mounted && hiddenTimer === null) {
+          hiddenTimer = window.setTimeout(() => {
+            hiddenTimer = null
+            unmount()
+          }, HIDDEN_GRACE_MS)
+        }
+      } else {
+        if (hiddenTimer !== null) {
+          window.clearTimeout(hiddenTimer)
+          hiddenTimer = null
+        }
+        if (document.readyState === 'complete') mount()
+      }
+    }
+
+    const onLoad = () => mount()
+    if (document.readyState === 'complete') mount()
+    else window.addEventListener('load', onLoad, { once: true })
+    document.addEventListener('visibilitychange', onVisibility)
+
+    return () => {
+      cancelled = true
+      window.removeEventListener('load', onLoad)
+      document.removeEventListener('visibilitychange', onVisibility)
+      if (hiddenTimer !== null) window.clearTimeout(hiddenTimer)
+    }
   }, [visible])
 
   return (

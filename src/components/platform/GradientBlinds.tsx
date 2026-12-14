@@ -1,5 +1,6 @@
 import React, { useEffect, useRef } from 'react';
 import { Renderer, Program, Mesh, Triangle } from 'ogl';
+import { runWhileVisible } from '@/lib/run-while-visible';
 
 export interface GradientBlindsProps {
   className?: string;
@@ -332,10 +333,23 @@ void main() {
         }
       }
     };
-    rafRef.current = requestAnimationFrame(loop);
+    // Render only while the hero is on screen and the tab is in the
+    // foreground; the shader is driven by absolute time, so it resumes
+    // exactly where it would have been.
+    const stopVisibility = runWhileVisible(
+      container,
+      () => {
+        if (rafRef.current === null) rafRef.current = requestAnimationFrame(loop);
+      },
+      () => {
+        if (rafRef.current !== null) cancelAnimationFrame(rafRef.current);
+        rafRef.current = null;
+        lastTimeRef.current = 0;
+      },
+    );
 
     return () => {
-      if (rafRef.current) cancelAnimationFrame(rafRef.current);
+      stopVisibility();
       window.removeEventListener('pointermove', onPointerMove);
       ro.disconnect();
       if (canvas.parentElement === container) {

@@ -51,8 +51,9 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
 
         {/* Google Tag Manager: GA4, Google Ads, Meta Pixel and Clarity are
             configured as tags inside the container (see src/lib/analytics.ts).
-            Loaded by <DeferredGtm /> on first interaction or after a few
-            seconds, so it stays off the critical rendering path. Events pushed
+            Loaded by <DeferredGtm /> once the page has finished loading
+            (window load, then the next idle moment), so it stays off the
+            critical rendering path. Events pushed
             with track() before then are queued in dataLayer and sent once GTM
             loads. */}
         <DeferredGtm />

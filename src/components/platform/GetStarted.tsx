@@ -4,6 +4,7 @@ import { motion } from 'framer-motion'
 import gsap from 'gsap'
 import { ScrollTrigger } from 'gsap/ScrollTrigger'
 import t from '@/data/text.json'
+import { runWhileVisible } from '@/lib/run-while-visible'
 
 gsap.registerPlugin(ScrollTrigger)
 
@@ -103,7 +104,12 @@ function ParticleBg() {
 
       raf = requestAnimationFrame(draw)
     }
-    draw()
+    // Animate only while the section is on screen and the tab is visible.
+    const stopVisibility = runWhileVisible(
+      canvas,
+      () => draw(),
+      () => cancelAnimationFrame(raf),
+    )
 
     const onResize = () => {
       W = canvas.offsetWidth
@@ -114,7 +120,7 @@ function ParticleBg() {
     window.addEventListener('resize', onResize)
 
     return () => {
-      cancelAnimationFrame(raf)
+      stopVisibility()
       canvas.removeEventListener('mousemove', onMouseMove)
       window.removeEventListener('resize', onResize)
     }
@@ -170,6 +176,7 @@ export default function GetStarted() {
   const trackRefV   = useRef<HTMLDivElement>(null)
 
   useEffect(() => {
+    let stopLoops: (() => void) | undefined
     const ctx = gsap.context(() => {
       // Header word reveal
       gsap.from('.gs-word', {
@@ -184,10 +191,13 @@ export default function GetStarted() {
         },
       })
 
+      const loops: gsap.core.Timeline[] = []
+
       // Horizontal spark (desktop)
       const spark = sparkRef.current
       if (spark) {
         const tl = gsap.timeline({ repeat: -1, repeatDelay: 1.2 })
+        loops.push(tl)
         tl.fromTo(
           spark,
           { left: 0, opacity: 0 },
@@ -204,6 +214,7 @@ export default function GetStarted() {
       const sparkV = sparkRefV.current
       if (sparkV) {
         const tlV = gsap.timeline({ repeat: -1, repeatDelay: 1.2 })
+        loops.push(tlV)
         tlV.fromTo(
           sparkV,
           { top: 0, opacity: 0 },
@@ -215,9 +226,20 @@ export default function GetStarted() {
           }
         )
       }
+      // The looping sparks only run while the section is visible.
+      if (sectionRef.current && loops.length) {
+        stopLoops = runWhileVisible(
+          sectionRef.current,
+          () => loops.forEach((l) => l.play()),
+          () => loops.forEach((l) => l.pause()),
+        )
+      }
     }, sectionRef)
 
-    return () => ctx.revert()
+    return () => {
+      stopLoops?.()
+      ctx.revert()
+    }
   }, [])
 
   return (
