@@ -14,6 +14,12 @@ Trading derivatives carries a high level of risk and may not be suitable for eve
 - [Our Mission](https://www.finvibescapital.com/mission): About FinVibe Capital and its values
 - [Contact](https://www.finvibescapital.com/contact): Support contact details
 
+## Trading education articles
+
+- [Forex Trading Explained, One Pair at a Time](https://www.finvibescapital.com/articles/forex-trading-explained): What a currency pair such as EUR/USD means, where profit and loss come from, and why the forex market trades 24 hours on weekdays
+- [Leverage Works in Both Directions](https://www.finvibescapital.com/articles/leverage-explained-both-directions): How leverage magnifies both gains and losses, and why position sizing matters
+- [The Real Cost of a Trade](https://www.finvibescapital.com/articles/the-real-cost-of-a-trade): How the spread between buy and sell prices is the main cost of every trade
+
 ## Partners (IB programme)
 
 - [Introducing broker (IB) and IB portal guide](https://www.finvibescapital.com/articles/introducing-broker-ib-partner-guide): What an introducing broker is, how IBs earn, what an IB portal does, and how the FinVibe Capital IB programme works (revenue share up to 50%, commission calculated daily, free to join)
