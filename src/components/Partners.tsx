@@ -1,7 +1,8 @@
 "use client";
 
 import { useRef } from 'react';
-import { motion } from 'framer-motion';
+import { motion, useAnimate } from 'framer-motion';
+import { runWhileVisible } from '@/lib/run-while-visible';
 import gsap from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import { scrollReveal, settleForReducedMotion } from '@/lib/motion';
@@ -71,6 +72,32 @@ const TRACK = [...LOGOS, ...LOGOS, ...LOGOS];
 
 export default function Partners() {
   const sectionRef = useRef<HTMLDivElement>(null);
+  const [trackRef, animateTrack] = useAnimate<HTMLDivElement>();
+
+  // Logo marquee: started only when the section nears the viewport and paused
+  // whenever it is off screen or the tab is in the background. Same motion as
+  // before (18s linear loop over one third of the track).
+  useEffect(() => {
+    const el = trackRef.current;
+    if (!el) return;
+    let controls: ReturnType<typeof animateTrack> | null = null;
+    return runWhileVisible(
+      el,
+      () => {
+        if (!controls) {
+          controls = animateTrack(
+            el,
+            { x: ['0%', '-33.333%'] },
+            { duration: 18, ease: 'linear', repeat: Infinity },
+          );
+        } else {
+          controls.play();
+        }
+      },
+      () => controls?.pause(),
+      '200px 0px',
+    );
+  }, [trackRef, animateTrack]);
 
   useEffect(() => {
     const ctx = gsap.context(() => {
@@ -134,10 +161,9 @@ export default function Partners() {
         {/* Right fade */}
         <div className="absolute right-0 top-0 bottom-0 w-16 md:w-64 z-10 bg-gradient-to-l from-navy via-navy/80 to-transparent pointer-events-none" />
 
-        <motion.div
+        <div
+          ref={trackRef}
           className="flex items-center gap-8 md:gap-16 w-max"
-          animate={{ x: ['0%', '-33.333%'] }}
-          transition={{ duration: 18, ease: 'linear', repeat: Infinity }}
         >
           {TRACK.map((logo, i) => (
             <div
@@ -148,7 +174,7 @@ export default function Partners() {
               {logo.svg}
             </div>
           ))}
-        </motion.div>
+        </div>
       </div>
     </section>
   );

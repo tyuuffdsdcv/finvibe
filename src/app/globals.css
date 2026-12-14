@@ -18,6 +18,20 @@ html.lenis body { height: auto; }
 .lenis.lenis-smooth { scroll-behavior: auto !important; }
 .lenis.lenis-stopped { overflow: hidden; }
 
+/* ── Off-screen rendering skip ───────────────────── */
+/* Lets the browser skip layout and paint for these below-the-fold blocks until
+   they approach the viewport. `auto` makes the browser remember the real size
+   once rendered; the fallback heights match the measured desktop/mobile sizes
+   so the scrollbar and anchor positions don't shift. Used only on blocks at the
+   bottom of a page (FAQ, footer) with no scroll-triggered animation after them. */
+.cv-auto {
+  content-visibility: auto;
+  contain-intrinsic-size: auto var(--cv-h, 800px);
+}
+@media (max-width: 767px) {
+  .cv-auto { contain-intrinsic-size: auto var(--cv-h-sm, var(--cv-h, 800px)); }
+}
+
 /* ── Base ────────────────────────────────────────── */
 @layer base {
   * { box-sizing: border-box; margin: 0; padding: 0; }

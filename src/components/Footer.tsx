@@ -79,7 +79,10 @@ const FOOTER_LINK_CLASS =
 
 export default function Footer() {
   return (
-    <footer className="bg-white border-t border-gray-100">
+    <footer
+      className="cv-auto bg-white border-t border-gray-100"
+      style={{ '--cv-h': '685px', '--cv-h-sm': '1570px' } as React.CSSProperties}
+    >
 
       {/* Main content */}
       <div className="max-w-[1440px] mx-auto px-6 md:px-12 lg:px-24 py-16">
