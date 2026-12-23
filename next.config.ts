@@ -54,10 +54,12 @@ const nextConfig: NextConfig = {
   poweredByHeader: false,
 
   experimental: {
-    // Inline the (small, Tailwind) stylesheet into the HTML instead of linking
-    // it, so the first paint is not blocked waiting for separate CSS requests.
-    // Production builds only. Revisit if global CSS grows large.
-    inlineCss: true,
+    // Off: the global stylesheet is ~129 KB, and with inlining on Next embeds it
+    // three times per page (a <style> tag plus twice in the RSC payload), which
+    // made every HTML response ~500-590 KB raw / ~80-93 KB gzipped. Linked, the
+    // CSS is downloaded once (~22 KB gzipped), cached across pages, and the
+    // home page HTML drops to ~177 KB raw / ~32 KB gzipped.
+    inlineCss: false,
   },
 
   // Already the App Router default since 13.5.1; set explicitly so the
