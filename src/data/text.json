@@ -119,10 +119,6 @@
           {
             "label": "Raw",
             "href": "/#accounts"
-          },
-          {
-            "label": "Islamic",
-            "href": "/#accounts"
           }
         ]
       },
@@ -628,10 +624,6 @@
           },
           {
             "label": "Raw",
-            "href": "/#accounts"
-          },
-          {
-            "label": "Islamic",
             "href": "/#accounts"
           },
           {
@@ -1290,7 +1282,7 @@
   "faqs": {
     "meta": {
       "title": "Trading FAQs | Accounts, Spreads, MT5 & Deposits | FinVibe Capital",
-      "description": "Answers to the most asked online trading questions — account types, minimum deposit, leverage, spreads, MT5 download, Islamic accounts, deposits and withdrawals."
+      "description": "Answers to the most asked online trading questions — account types, minimum deposit, leverage, spreads, MT5 download, deposits and withdrawals."
     },
     "hero": {
       "eyebrow": "Answers, not brochures",
@@ -1301,12 +1293,12 @@
       ],
       "h1": "Frequently Asked Questions About Online Trading",
       "subtext": "Everything traders ask us most, answered plainly and in one place: how accounts work, what trading actually costs, which markets you can reach, and how to get MetaTrader 5 running on your device.",
-      "note": "Fifteen questions. No sales copy. If your question is not here, our team will answer it directly.",
+      "note": "Fourteen questions. No sales copy. If your question is not here, our team will answer it directly.",
       "searchCta": "Search the answers"
     },
     "search": {
       "label": "Search the FAQs",
-      "placeholder": "Try “minimum deposit”, “leverage” or “Islamic”…",
+      "placeholder": "Try “minimum deposit”, “leverage” or “MT5”…",
       "clear": "Clear search",
       "resultsHeading": "Search results",
       "emptyHeading": "No answer for that yet",

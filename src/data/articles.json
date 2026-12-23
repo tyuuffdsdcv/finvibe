@@ -129,7 +129,7 @@
     },
     "takeaways": [
       "Leverage changes how much margin a position needs, not how much the market moves.",
-      "FinVibe offers dynamic leverage up to 1:500 across account types.",
+      "FinVibe offers leverage up to 1:500 across account types.",
       "Available leverage is a ceiling, not a target: the size you choose is the real decision.",
       "A stop loss is what converts an open-ended risk into a known one."
     ],
@@ -144,7 +144,7 @@
       },
       {
         "type": "p",
-        "text": "Leverage lets you control a larger position with a smaller deposit. At 1:500, $1,000 controls $500,000. FinVibe Capital offers dynamic leverage up to 1:500. Read that as a statement about margin efficiency, not about opportunity: the same market move produces the same percentage change on the position either way."
+        "text": "Leverage lets you control a larger position with a smaller deposit. At 1:500, $1,000 controls $500,000. FinVibe Capital offers leverage up to 1:500. Read that as a statement about margin efficiency, not about opportunity: the same market move produces the same percentage change on the position either way."
       },
       {
         "type": "p",
@@ -209,7 +209,7 @@
     "takeaways": [
       "The spread is the difference between the buy and sell price, and is the main cost of trading.",
       "A position starts marginally negative by exactly the spread, before the market moves at all.",
-      "FinVibe offers spreads from 0.0 pips with zero commission on Standard, Islamic and VIP accounts.",
+      "FinVibe offers spreads from 0.0 pips with zero commission on Standard and VIP accounts.",
       "RAW passes through raw spreads with minimal commission, which suits high-frequency styles."
     ],
     "content": [
@@ -245,7 +245,7 @@
       {
         "type": "list",
         "items": [
-          "Spread-only: the cost sits inside the quote and there is no separate charge. FinVibe offers spreads from 0.0 pips with zero commission on Standard, Islamic and VIP accounts.",
+          "Spread-only: the cost sits inside the quote and there is no separate charge. FinVibe offers spreads from 0.0 pips with zero commission on Standard and VIP accounts.",
           "Raw spread plus commission: the underlying spread is passed through and a small explicit fee is added. This is the RAW account, with ultra-low raw spreads and minimal commission."
         ]
       },
@@ -724,7 +724,7 @@
           "MetaTrader 5 on desktop, web and mobile, including WebTrader for trading straight from the browser.",
           "Multi-asset access from one account: Forex, metals, commodities, indices and shares.",
           "60+ currency pairs, from the majors to minors and exotics.",
-          "A $100 minimum deposit on Standard, Advance VIP, RAW and Standard Islamic accounts.",
+          "A $100 minimum deposit on Standard and Advance VIP accounts, and $10,000 on RAW.",
           "Transparent costs, with spreads, commissions and overnight financing disclosed up front."
         ]
       },
@@ -742,10 +742,6 @@
           {
             "title": "RAW",
             "text": "Ultra-low raw spreads with minimal commission, built for active traders and scalpers."
-          },
-          {
-            "title": "Standard Islamic",
-            "text": "The swap-free option."
           }
         ]
       },
@@ -758,7 +754,7 @@
       },
       {
         "type": "p",
-        "text": "Being able to point a beginner to Standard, a high-volume trader to RAW and a client who needs swap-free trading to Islamic makes you far more useful than a partner with a single product to offer."
+        "text": "Being able to point a beginner to Standard and a high-volume trader to RAW makes you far more useful than a partner with a single product to offer."
       },
       {
         "type": "h2",

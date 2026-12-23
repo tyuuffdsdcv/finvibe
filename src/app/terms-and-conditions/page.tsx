@@ -131,11 +131,7 @@ export default function TermsAndConditionsPage() {
               </p>
 
               <p className="mt-4">
-                Account types include Standard, Advance VIP, RAW, Standard Islamic, Platinum, and Bullion. Minimum deposits, spreads, commissions, swaps, and leverage for each account are shown on our website and may change.
-              </p>
-
-              <p className="mt-4">
-                Islamic accounts are swap-free for the period stated on our website, after which fees may apply, and swap-free status may be removed if misused.
+                Account types include Standard, Advance VIP, RAW, and Bullion. Minimum deposits, spreads, commissions, swaps, and leverage for each account are shown on our website and may change.
               </p>
 
               <p className="mt-4">
