@@ -93,12 +93,20 @@ const nextConfig: NextConfig = {
    *
    * `/faq` is not a route this site ever served, but it is the path visitors and
    * external links guess at, so it is pointed at the real one.
+   *
+   * The last four are the pages of the WordPress site this one replaced. Broker
+   * directories still link to some of them and Google has recorded 404s there,
+   * so each points at the closest current page.
    */
   async redirects() {
     return [
       { source: "/blog", destination: "/articles", permanent: true },
       { source: "/blog/:slug", destination: "/articles/:slug", permanent: true },
       { source: "/faq", destination: "/faqs", permanent: true },
+      { source: "/mt5", destination: "/platform", permanent: true },
+      { source: "/contact-us", destination: "/contact", permanent: true },
+      { source: "/mission-vision", destination: "/mission", permanent: true },
+      { source: "/our-team", destination: "/mission", permanent: true },
     ];
   },
 

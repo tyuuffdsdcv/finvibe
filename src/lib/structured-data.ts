@@ -1,12 +1,14 @@
 import t from '@/data/text.json'
+import { SOCIAL_LINKS } from '@/lib/navigation'
 
 /**
  * Site-wide Schema.org structured data.
  *
  * Every value below is derived from content that already exists in the
- * codebase (`src/data/text.json` or `src/app/layout.tsx` metadata).
+ * codebase (`src/data/text.json`, `src/lib/navigation.ts` or
+ * `src/app/layout.tsx` metadata).
  * Nothing here is invented — see README notes in the Task 2 report for the
- * list of business facts that are still missing (sameAs, founder, licence).
+ * list of business facts that are still missing (founder, licence).
  */
 
 /** Must stay in sync with `metadataBase` in `src/app/layout.tsx`. */
@@ -90,6 +92,8 @@ export const organizationSchema: SchemaDocument = {
   address: POSTAL_ADDRESS,
   telephone: TELEPHONE,
   email: EMAIL,
+  /** The official profiles the footer links to, so both always agree. */
+  sameAs: SOCIAL_LINKS.map((social) => social.href),
   areaServed: {
     '@type': 'Place',
     name: 'Worldwide, excluding restricted jurisdictions',
