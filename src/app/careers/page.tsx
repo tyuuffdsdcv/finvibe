@@ -2,6 +2,9 @@ import type { Metadata } from 'next'
 import Navbar from '@/components/Navbar'
 import Footer from '@/components/Footer'
 import styles from './careers.module.css'
+import JsonLd from '@/components/JsonLd'
+import { buildWebPageSchema, buildBreadcrumbSchema } from '@/lib/structured-data'
+import { buildPageMetadata } from '@/lib/page-metadata'
 
 const FIGMA_ASSETS = {
   hero: 'https://www.figma.com/api/mcp/asset/f322fcf6-3833-40fe-95bb-225fc470aad9.png',
@@ -10,11 +13,22 @@ const FIGMA_ASSETS = {
   ctaPattern: 'https://www.figma.com/api/mcp/asset/58748647-a778-4fec-ac7b-5897885f77ae.svg',
 } as const
 
-export const metadata: Metadata = {
-  title: { absolute: 'Careers | FinVibe Capital' },
-  description:
-    'Build the future of financial growth with FinVibe Capital. Explore opportunities to join a team building a smarter financial ecosystem.',
-}
+const CAREERS_TITLE = 'Careers | FinVibe Capital'
+const CAREERS_DESCRIPTION =
+  'Build the future of financial growth with FinVibe Capital. Explore opportunities to join a team building a smarter financial ecosystem.'
+
+// Self-canonical: this page used a bare metadata object, so it inherited the
+// root layout's canonical and og:url, both pointing at the home page.
+export const metadata: Metadata = buildPageMetadata({
+  path: '/careers',
+  title: CAREERS_TITLE,
+  description: CAREERS_DESCRIPTION,
+})
+
+const jsonLd = [
+  buildWebPageSchema({ path: '/careers', name: CAREERS_TITLE, description: CAREERS_DESCRIPTION }),
+  buildBreadcrumbSchema([{ name: 'Careers', path: '/careers' }]),
+]
 
 const values = [
   {
@@ -50,6 +64,7 @@ const beliefs = [
 export default function CareersPage() {
   return (
     <>
+      <JsonLd data={jsonLd} />
       <Navbar />
 
       <main className={styles.page}>
