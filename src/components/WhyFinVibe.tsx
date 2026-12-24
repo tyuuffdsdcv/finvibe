@@ -5,6 +5,7 @@ import { motion } from 'framer-motion';
 import gsap from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import { scrollReveal, settleForReducedMotion } from '@/lib/motion';
+import { setupSection } from '@/lib/section-setup';
 import dynamic from 'next/dynamic';
 import Image from 'next/image';
 
@@ -39,7 +40,7 @@ export default function WhyFinVibe() {
     return () => mq.removeEventListener('change', update);
   }, []);
 
-  useEffect(() => {
+  useEffect(() => setupSection(() => {
     const ctx = gsap.context(() => {
       // Heading words - play on enter, reverse on leave (matches About.tsx)
       gsap.from('.why-heading-word', {
@@ -67,7 +68,7 @@ export default function WhyFinVibe() {
     settleForReducedMotion(ctx);
 
     return () => ctx.revert();
-  }, []);
+  }), []);
 
   return (
     <section ref={sectionRef} id="why" className="relative bg-navy overflow-hidden py-24 md:py-36">

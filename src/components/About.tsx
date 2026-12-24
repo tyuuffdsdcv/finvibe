@@ -4,6 +4,7 @@ import dynamic from 'next/dynamic'
 import gsap from 'gsap'
 import { ScrollTrigger } from 'gsap/ScrollTrigger'
 import { scrollReveal, settleForReducedMotion } from '@/lib/motion'
+import { setupSection } from '@/lib/section-setup'
 import { motion } from 'framer-motion'
 import t from '@/data/text.json'
 import { useNearViewport } from '@/lib/use-near-viewport'
@@ -63,7 +64,7 @@ export default function About() {
   // Three.js + postprocessing load only when this column nears the viewport.
   const [visualRef, visualNear] = useNearViewport<HTMLDivElement>()
 
-  useEffect(() => {
+  useEffect(() => setupSection(() => {
     const ctx = gsap.context(() => {
       gsap.from('.about-word', {
         yPercent: 110,
@@ -88,7 +89,7 @@ export default function About() {
     settleForReducedMotion(ctx)
 
     return () => ctx.revert()
-  }, [])
+  }), [])
 
   return (
     <section ref={sectionRef} id="about" className="relative bg-navy overflow-hidden py-24 md:py-36">

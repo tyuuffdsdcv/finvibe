@@ -8,6 +8,13 @@ import { ScrollTrigger } from 'gsap/ScrollTrigger'
  * play once instead of animations tied to every pixel of scroll, and no
  * parallax. Visitors whose OS asks for reduced motion get no decorative motion
  * at all. Desktop keeps the full scroll-linked experience.
+ *
+ * Don't use `once: true` on a ScrollTrigger here. A trigger that is already
+ * passed when it is created (page reloaded part-way down, or opened at
+ * /#contact) removes itself while GSAP is still looping over the trigger list,
+ * and GSAP throws "Cannot read properties of undefined (reading 'end')", which
+ * replaced the whole page with the error screen. The default toggleActions
+ * already play an entrance once and never reverse it.
  */
 
 const PHONE_QUERY = '(max-width: 767px)'
@@ -47,7 +54,7 @@ export function scrollReveal(
       ...to,
       ease: 'power2.out',
       duration: 0.6,
-      scrollTrigger: { trigger, start, once: true },
+      scrollTrigger: { trigger, start },
     })
   }
   return gsap.fromTo(target, from, {

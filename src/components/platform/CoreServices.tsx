@@ -69,7 +69,6 @@ export default function CoreServices() {
           scrollTrigger: {
             trigger: trackRef.current,
             start: 'top 80%',
-            once: true,
           },
         })
       } else {

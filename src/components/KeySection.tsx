@@ -5,6 +5,7 @@ import { motion } from 'framer-motion'
 import gsap from 'gsap'
 import { ScrollTrigger } from 'gsap/ScrollTrigger'
 import { allowParallax, playWhileVisible, scrollReveal, settleForReducedMotion } from '@/lib/motion'
+import { setupSection } from '@/lib/section-setup'
 import t from '@/data/text.json'
 
 gsap.registerPlugin(ScrollTrigger)
@@ -15,7 +16,7 @@ const TAGLINES = k.taglines
 export default function KeySection() {
   const sectionRef = useRef<HTMLDivElement>(null)
 
-  useEffect(() => {
+  useEffect(() => setupSection(() => {
     const ctx = gsap.context(() => {
       gsap.from('.key-word', { yPercent: 110, stagger: 0.07, duration: 1, ease: 'power4.out', scrollTrigger: { trigger: '.key-tagline', start: 'top 82%', toggleActions: 'play none none reverse' } })
       // Looping glow + ring: only animate while the section is on screen.
@@ -32,7 +33,7 @@ export default function KeySection() {
     settleForReducedMotion(ctx)
 
     return () => ctx.revert()
-  }, [])
+  }), [])
 
   return (
     <section ref={sectionRef} className="relative bg-navy overflow-hidden">
