@@ -3,6 +3,7 @@ import { useEffect, useRef } from 'react'
 import { motion } from 'framer-motion'
 import gsap from 'gsap'
 import { ScrollTrigger } from 'gsap/ScrollTrigger'
+import { setupSection } from '@/lib/section-setup'
 import t from '@/data/text.json'
 
 gsap.registerPlugin(ScrollTrigger)
@@ -15,7 +16,7 @@ export default function WhyMT5() {
   const sectionRef = useRef<HTMLDivElement>(null)
   const spineRef = useRef<HTMLDivElement>(null)
 
-  useEffect(() => {
+  useEffect(() => setupSection(() => {
     const ctx = gsap.context(() => {
 
       // ── Heading word reveal ──────────────────────────────────────
@@ -84,7 +85,7 @@ export default function WhyMT5() {
     }, sectionRef)
 
     return () => ctx.revert()
-  }, [])
+  }), [])
 
   return (
     <section ref={sectionRef} id="why-mt5" className="relative bg-navy overflow-hidden">

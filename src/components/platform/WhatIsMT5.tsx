@@ -3,6 +3,7 @@ import { useEffect, useRef } from 'react'
 import Image from 'next/image'
 import gsap from 'gsap'
 import { ScrollTrigger } from 'gsap/ScrollTrigger'
+import { setupSection } from '@/lib/section-setup'
 import t from '@/data/text.json'
 
 gsap.registerPlugin(ScrollTrigger)
@@ -13,7 +14,7 @@ export default function WhatIsMT5() {
   const sectionRef = useRef<HTMLDivElement>(null)
   const imageRef = useRef<HTMLDivElement>(null)
 
-  useEffect(() => {
+  useEffect(() => setupSection(() => {
     const ctx = gsap.context(() => {
       gsap.fromTo(
         imageRef.current,
@@ -33,7 +34,7 @@ export default function WhatIsMT5() {
     }, sectionRef)
 
     return () => ctx.revert()
-  }, [])
+  }), [])
 
   return (
     <section

@@ -4,6 +4,7 @@ import Image from 'next/image'
 import { motion } from 'framer-motion'
 import gsap from 'gsap'
 import { ScrollTrigger } from 'gsap/ScrollTrigger'
+import { setupSection } from '@/lib/section-setup'
 import t from '@/data/text.json'
 
 gsap.registerPlugin(ScrollTrigger)
@@ -29,7 +30,7 @@ export default function CoreServices() {
   const trackRef = useRef<HTMLDivElement>(null)
   const pinRef = useRef<HTMLDivElement>(null)
 
-  useEffect(() => {
+  useEffect(() => setupSection(() => {
     const ctx = gsap.context(() => {
       gsap.from('.cs-word', {
         yPercent: 110,
@@ -88,7 +89,7 @@ export default function CoreServices() {
     }, sectionRef)
 
     return () => ctx.revert()
-  }, [])
+  }), [])
 
   return (
     <section ref={sectionRef} id="core-services" className="relative bg-navy">
