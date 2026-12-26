@@ -4,6 +4,7 @@ import Image from 'next/image'
 import gsap from 'gsap'
 import { ScrollTrigger } from 'gsap/ScrollTrigger'
 import { scrollReveal, settleForReducedMotion } from '@/lib/motion'
+import { setupSection } from '@/lib/section-setup'
 import t from '@/data/text.json'
 
 gsap.registerPlugin(ScrollTrigger)
@@ -28,7 +29,7 @@ export default function Pricing() {
     })
   }
 
-  useEffect(() => {
+  useEffect(() => setupSection(() => {
     const ctx = gsap.context(() => {
 
       // Label fade in
@@ -100,7 +101,7 @@ export default function Pricing() {
     settleForReducedMotion(ctx)
 
     return () => ctx.revert()
-  }, [])
+  }), [])
 
   // `accounts` is the destination for the Accounts menu in the header and
   // footer: this section already lists Standard, VIP and Raw.

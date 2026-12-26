@@ -29,11 +29,14 @@ export const metadata: Metadata = {
   description: 'Trade Forex, Metals, Commodities, Shares and Indices with FinVibe Capital. Experience ultra-fast execution, low spreads and powerful MT5 trading.',
   keywords: ['FinVibe Capital', 'Forex Trading', 'MT5 Broker', 'CFD Trading', 'Online Trading', 'Forex Broker', 'Gold Trading', 'Indices Trading', 'Commodities', 'MetaTrader 5'],
   robots: { index: true, follow: true, googleBot: { index: true, follow: true, 'max-image-preview': 'large', 'max-snippet': -1, 'max-video-preview': -1 } },
-  alternates: { canonical: '/' },
+  // No site-wide canonical or og:url here: a value set in the root layout is
+  // inherited by every route that doesn't override it, which made /careers,
+  // the IB portal screens and the 404 page declare the home page as their
+  // canonical. Each route sets its own via buildPageMetadata (home included).
   openGraph: {
     title: 'FinVibe Capital | Unlock Strategic Growth',
     description: 'Trade Forex, Metals, Commodities, Shares and Indices with FinVibe Capital.',
-    url: SITE_URL, siteName: 'FinVibe Capital', locale: 'en_US', type: 'website',
+    siteName: 'FinVibe Capital', locale: 'en_US', type: 'website',
     images: [{ url: '/og-image.jpg', width: 1200, height: 630, alt: 'FinVibe Capital' }],
   },
   twitter: { card: 'summary_large_image', title: 'FinVibe Capital', description: 'Trade Forex, Metals, Commodities, Shares and Indices with FinVibe Capital.', images: ['/og-image.jpg'] },

@@ -5,12 +5,14 @@ import { motion } from 'framer-motion';
 import gsap from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import { scrollReveal, settleForReducedMotion } from '@/lib/motion';
+import { setupSection } from '@/lib/section-setup';
 import dynamic from 'next/dynamic';
 import Image from 'next/image';
 
 gsap.registerPlugin(ScrollTrigger);
 
 import t from '@/data/text.json'
+import { useNearViewport } from '@/lib/use-near-viewport'
 
 const MeshCanvas = dynamic(() => import('./WhyFinVibeMesh'), {
   ssr: false,
@@ -28,6 +30,8 @@ export default function WhyFinVibe() {
 
   // Only mount the live 3D mesh on desktop-width screens (md and up).
   const [showMesh, setShowMesh] = useState(false);
+  // Three.js is fetched only once the section nears the viewport.
+  const [meshRef, meshNear] = useNearViewport<HTMLDivElement>();
   useEffect(() => {
     const mq = window.matchMedia('(min-width: 768px)');
     const update = () => setShowMesh(mq.matches);
@@ -36,7 +40,7 @@ export default function WhyFinVibe() {
     return () => mq.removeEventListener('change', update);
   }, []);
 
-  useEffect(() => {
+  useEffect(() => setupSection(() => {
     const ctx = gsap.context(() => {
       // Heading words - play on enter, reverse on leave (matches About.tsx)
       gsap.from('.why-heading-word', {
@@ -64,15 +68,16 @@ export default function WhyFinVibe() {
     settleForReducedMotion(ctx);
 
     return () => ctx.revert();
-  }, []);
+  }), []);
 
   return (
     <section ref={sectionRef} id="why" className="relative bg-navy overflow-hidden py-24 md:py-36">
       {/* Three.js gravitational mesh — desktop only. On phones the live 3D
           animation is replaced by a still render of the same mesh, so phones
           never download Three.js or run the animation loop. */}
+      <div ref={meshRef} aria-hidden="true" className="absolute inset-0 pointer-events-none" />
       {showMesh ? (
-        <MeshCanvas />
+        meshNear ? <MeshCanvas /> : <div className="absolute inset-0 z-0" />
       ) : (
         <Image
           src="/images/why-mesh-mobile.webp"

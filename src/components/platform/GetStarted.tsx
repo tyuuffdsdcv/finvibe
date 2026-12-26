@@ -3,6 +3,7 @@ import { useEffect, useRef } from 'react'
 import { motion } from 'framer-motion'
 import gsap from 'gsap'
 import { ScrollTrigger } from 'gsap/ScrollTrigger'
+import { setupSection } from '@/lib/section-setup'
 import t from '@/data/text.json'
 import { runWhileVisible } from '@/lib/run-while-visible'
 
@@ -175,7 +176,7 @@ export default function GetStarted() {
   const sparkRefV   = useRef<HTMLDivElement>(null)
   const trackRefV   = useRef<HTMLDivElement>(null)
 
-  useEffect(() => {
+  useEffect(() => setupSection(() => {
     let stopLoops: (() => void) | undefined
     const ctx = gsap.context(() => {
       // Header word reveal
@@ -240,7 +241,7 @@ export default function GetStarted() {
       stopLoops?.()
       ctx.revert()
     }
-  }, [])
+  }), [])
 
   return (
     <section ref={sectionRef} id="get-started" className="relative bg-navy py-28 md:py-40 overflow-hidden">

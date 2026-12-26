@@ -54,10 +54,12 @@ const nextConfig: NextConfig = {
   poweredByHeader: false,
 
   experimental: {
-    // Inline the (small, Tailwind) stylesheet into the HTML instead of linking
-    // it, so the first paint is not blocked waiting for separate CSS requests.
-    // Production builds only. Revisit if global CSS grows large.
-    inlineCss: true,
+    // Off: the global stylesheet is ~129 KB, and with inlining on Next embeds it
+    // three times per page (a <style> tag plus twice in the RSC payload), which
+    // made every HTML response ~500-590 KB raw / ~80-93 KB gzipped. Linked, the
+    // CSS is downloaded once (~22 KB gzipped), cached across pages, and the
+    // home page HTML drops to ~177 KB raw / ~32 KB gzipped.
+    inlineCss: false,
   },
 
   // Already the App Router default since 13.5.1; set explicitly so the
@@ -91,12 +93,20 @@ const nextConfig: NextConfig = {
    *
    * `/faq` is not a route this site ever served, but it is the path visitors and
    * external links guess at, so it is pointed at the real one.
+   *
+   * The last four are the pages of the WordPress site this one replaced. Broker
+   * directories still link to some of them and Google has recorded 404s there,
+   * so each points at the closest current page.
    */
   async redirects() {
     return [
       { source: "/blog", destination: "/articles", permanent: true },
       { source: "/blog/:slug", destination: "/articles/:slug", permanent: true },
       { source: "/faq", destination: "/faqs", permanent: true },
+      { source: "/mt5", destination: "/platform", permanent: true },
+      { source: "/contact-us", destination: "/contact", permanent: true },
+      { source: "/mission-vision", destination: "/mission", permanent: true },
+      { source: "/our-team", destination: "/mission", permanent: true },
     ];
   },
 

@@ -1,5 +1,5 @@
 import Navbar from '@/components/Navbar'
-import Hero from '@/components/old-hero'
+import Hero from '@/components/Hero'
 import About from '@/components/About'
 import Markets from '@/components/Markets'
 import LiveRates from '@/components/LiveRates'

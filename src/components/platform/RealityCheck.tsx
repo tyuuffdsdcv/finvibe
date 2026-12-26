@@ -3,6 +3,7 @@ import { useEffect, useRef } from 'react'
 import { motion } from 'framer-motion'
 import gsap from 'gsap'
 import { ScrollTrigger } from 'gsap/ScrollTrigger'
+import { setupSection } from '@/lib/section-setup'
 import t from '@/data/text.json'
 
 gsap.registerPlugin(ScrollTrigger)
@@ -21,7 +22,7 @@ const ITEMS = rc.items.map((item, i) => ({ ...item, ...ITEM_STYLES[i] }))
 export default function RealityCheck() {
   const sectionRef = useRef<HTMLDivElement>(null)
 
-  useEffect(() => {
+  useEffect(() => setupSection(() => {
     const ctx = gsap.context(() => {
 
       // Header word reveal
@@ -119,7 +120,7 @@ export default function RealityCheck() {
     }, sectionRef)
 
     return () => ctx.revert()
-  }, [])
+  }), [])
 
   return (
     <section

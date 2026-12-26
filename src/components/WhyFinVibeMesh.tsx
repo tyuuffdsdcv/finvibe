@@ -14,7 +14,14 @@ export default function WhyFinVibeMesh() {
     const camera = new THREE.PerspectiveCamera(75, window.innerWidth / window.innerHeight, 0.1, 1000);
     camera.position.z = 10;
 
-    const renderer = new THREE.WebGLRenderer({ antialias: true, alpha: true });
+    // Decorative only. Where the browser cannot create a WebGL context the
+    // renderer throws, and uncaught that replaces the page with the error screen.
+    let renderer: THREE.WebGLRenderer;
+    try {
+      renderer = new THREE.WebGLRenderer({ antialias: true, alpha: true });
+    } catch {
+      return;
+    }
     renderer.setSize(window.innerWidth, window.innerHeight);
     // Cap at 2x: higher ratios add GPU work with no visible gain for thin lines.
     renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));

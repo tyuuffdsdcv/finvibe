@@ -6,6 +6,7 @@ import { runWhileVisible } from '@/lib/run-while-visible';
 import gsap from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import { scrollReveal, settleForReducedMotion } from '@/lib/motion';
+import { setupSection } from '@/lib/section-setup';
 import { useEffect } from 'react';
 import t from '@/data/text.json'
 
@@ -99,7 +100,7 @@ export default function Partners() {
     );
   }, [trackRef, animateTrack]);
 
-  useEffect(() => {
+  useEffect(() => setupSection(() => {
     const ctx = gsap.context(() => {
       gsap.from('.partners-heading-word', {
         yPercent: 110,
@@ -120,7 +121,7 @@ export default function Partners() {
     settleForReducedMotion(ctx);
 
     return () => ctx.revert();
-  }, []);
+  }), []);
 
   return (
     <section ref={sectionRef} id="partners" className="relative bg-navy overflow-hidden py-24 md:py-32">

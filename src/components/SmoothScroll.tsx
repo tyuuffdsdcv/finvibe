@@ -8,6 +8,7 @@ import {
   NAV_DESTINATION_EVENT,
   type NavDestination,
 } from '@/lib/nav-destination'
+import { endFirstLoad } from '@/lib/section-setup'
 
 gsap.registerPlugin(ScrollTrigger)
 
@@ -316,6 +317,8 @@ export default function SmoothScroll({ children }: { children: ReactNode }) {
   // Every App Router navigation, including the first render — the point at
   // which a cross-page destination's section finally exists to scroll to.
   useEffect(() => {
+    // Child effects run first, so the first page's sections are queued by now.
+    endFirstLoad()
     routeChangeRef.current?.()
   }, [pathname])
 
