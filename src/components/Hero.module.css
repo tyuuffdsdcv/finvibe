@@ -1,0 +1,15 @@
+@keyframes rise {
+  from { opacity: 0; transform: translateY(24px); }
+  to   { opacity: 1; transform: none; }
+}
+@keyframes hover {
+  0%, 100% { transform: translateY(0); }
+  50%      { transform: translateY(-12px); }
+}
+
+.rise { animation: rise 0.8s cubic-bezier(0.16, 1, 0.3, 1) both; }
+.hover { animation: hover 7s ease-in-out infinite; }
+
+@media (prefers-reduced-motion: reduce) {
+  .rise, .hover { animation: none; }
+}
