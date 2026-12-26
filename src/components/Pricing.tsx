@@ -22,13 +22,6 @@ export default function Pricing() {
   const sectionRef = useRef<HTMLDivElement>(null)
   const cardsRef = useRef<HTMLDivElement>(null)
 
-  const scrollCards = (direction: number) => {
-    cardsRef.current?.scrollBy({
-      left: direction * cardsRef.current.clientWidth * 0.8,
-      behavior: 'smooth',
-    })
-  }
-
   useEffect(() => setupSection(() => {
     const ctx = gsap.context(() => {
 
@@ -162,22 +155,6 @@ export default function Pricing() {
 
         {/* Cards carousel */}
         <div className="relative w-full">
-          <button
-            type="button"
-            aria-label="Previous account types"
-            onClick={() => scrollCards(-1)}
-            className="absolute left-2 top-1/2 z-20 hidden -translate-y-1/2 rounded-full border border-white/15 bg-navy/80 p-2 text-white/70 backdrop-blur-md transition-colors hover:border-lime hover:text-lime sm:block xl:-left-5"
-          >
-            <svg className="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M15 18l-6-6 6-6" /></svg>
-          </button>
-          <button
-            type="button"
-            aria-label="Next account types"
-            onClick={() => scrollCards(1)}
-            className="absolute right-2 top-1/2 z-20 hidden -translate-y-1/2 rounded-full border border-white/15 bg-navy/80 p-2 text-white/70 backdrop-blur-md transition-colors hover:border-lime hover:text-lime sm:block xl:-right-5"
-          >
-            <svg className="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M9 18l6-6-6-6" /></svg>
-          </button>
           <div ref={cardsRef} className="w-full pc-cards flex gap-5 lg:gap-7 overflow-x-auto snap-x snap-mandatory scroll-smooth pb-6 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
           {PLANS.map((plan) => (
             <div
