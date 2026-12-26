@@ -307,6 +307,19 @@ mark.hl {
     padding: 6px 6px 6px 20px;
   }
 }
+/* Home page, desktop: raise the launcher so it sits level with the hero's
+   Open Live Account / Try Free Demo buttons. Below xl the hero text can wrap,
+   so the buttons are bottom-aligned there (see Hero.tsx) and need less lift. */
+@media (min-width: 1024px) {
+  body:has([data-home-hero]) .finvibe-chatwoot-launcher {
+    bottom: 40px;
+  }
+}
+@media (min-width: 1280px) {
+  body:has([data-home-hero]) .finvibe-chatwoot-launcher {
+    bottom: 47px;
+  }
+}
 .finvibe-chatwoot-launcher:hover {
   background: #d8ff38;
   transform: translateY(-2px);

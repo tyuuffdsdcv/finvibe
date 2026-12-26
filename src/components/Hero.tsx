@@ -13,11 +13,11 @@ const FIGURE =
   'block font-body font-medium leading-[0.95] tracking-[-0.05em] text-[clamp(6rem,28vw,15rem)] lg:text-[clamp(8rem,14vw,15rem)]'
 const LABEL = 'font-heading font-semibold leading-tight text-[clamp(1.75rem,3vw,2.75rem)]'
 const BUTTON =
-  'inline-flex items-center justify-center whitespace-nowrap border-2 border-lime px-8 py-5 font-heading text-sm font-semibold transition-colors duration-300 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-lime'
+  'inline-flex items-center justify-center whitespace-nowrap border-2 border-lime px-8 xl:px-11 py-5 font-heading text-sm font-semibold transition-colors duration-300 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-lime'
 
 export default function Hero() {
   return (
-    <section className="flex min-h-[max(100svh,720px)] w-full flex-col overflow-hidden bg-navy">
+    <section data-home-hero className="flex min-h-[max(100svh,720px)] w-full flex-col overflow-hidden bg-navy">
       <h1 className="sr-only">
         Swap-free trading accounts with leverage up to {CAMPAIGN.leverageLabel}
       </h1>
@@ -58,14 +58,17 @@ export default function Hero() {
       </div>
 
       <div className="border-t border-white/15 bg-navy">
-        <div className="mx-auto flex max-w-[1440px] flex-col gap-8 px-6 py-8 md:px-12 lg:flex-row lg:items-center lg:justify-between lg:px-24">
+        <div className="mx-auto flex max-w-[1440px] flex-col gap-8 px-6 py-8 md:px-12 lg:flex-row lg:items-end lg:justify-between lg:px-24 xl:items-center">
           <div>
             <p className="font-heading text-xl font-semibold text-white md:text-2xl">
               Unlock both with one account.
             </p>
             <p className="mt-2 max-w-md text-xs leading-relaxed text-white/65">{CAMPAIGN.note}</p>
           </div>
-          <div className="flex shrink-0 flex-col gap-4 sm:flex-row">
+          {/* lg+: leave the same 16px gap before the fixed "Talk to an expert"
+              launcher (220px wide, 36px from the right; see globals.css). The
+              offset shrinks to 0 once the centred layout clears it by itself. */}
+          <div className="flex shrink-0 flex-col gap-4 sm:flex-row lg:mr-[max(0px,min(176px,calc(896px-50vw)))]">
             <a href={CAMPAIGN.liveUrl} target="_blank" rel="noopener noreferrer" className={`${BUTTON} bg-lime text-navy hover:border-white hover:bg-white`}>
               {CAMPAIGN.liveLabel}
             </a>
