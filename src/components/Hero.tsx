@@ -65,7 +65,10 @@ export default function Hero() {
             </p>
             <p className="mt-2 max-w-md text-xs leading-relaxed text-white/65">{CAMPAIGN.note}</p>
           </div>
-          <div className="flex shrink-0 flex-col gap-4 sm:flex-row">
+          {/* lg+: keep the buttons 24px clear of the fixed "Talk to an expert"
+              launcher (220px wide, 36px from the right; see globals.css). The
+              offset shrinks to 0 once the centred layout clears it by itself. */}
+          <div className="flex shrink-0 flex-col gap-4 sm:flex-row lg:mr-[max(0px,min(184px,calc(904px-50vw)))]">
             <a href={CAMPAIGN.liveUrl} target="_blank" rel="noopener noreferrer" className={`${BUTTON} bg-lime text-navy hover:border-white hover:bg-white`}>
               {CAMPAIGN.liveLabel}
             </a>
