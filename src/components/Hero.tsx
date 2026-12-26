@@ -13,7 +13,7 @@ const FIGURE =
   'block font-body font-medium leading-[0.95] tracking-[-0.05em] text-[clamp(6rem,28vw,15rem)] lg:text-[clamp(8rem,14vw,15rem)]'
 const LABEL = 'font-heading font-semibold leading-tight text-[clamp(1.75rem,3vw,2.75rem)]'
 const BUTTON =
-  'inline-flex items-center justify-center whitespace-nowrap border-2 border-lime px-8 py-5 font-heading text-sm font-semibold transition-colors duration-300 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-lime'
+  'inline-flex items-center justify-center whitespace-nowrap border-2 border-lime px-8 xl:px-11 py-5 font-heading text-sm font-semibold transition-colors duration-300 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-lime'
 
 export default function Hero() {
   return (
