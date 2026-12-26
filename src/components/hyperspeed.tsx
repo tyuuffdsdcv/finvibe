@@ -1289,7 +1289,12 @@ const Hyperspeed: FC<HyperspeedProps> = ({ effectOptions = DEFAULT_EFFECT_OPTION
         rafId = requestAnimationFrame(initWhenSized);
         return;
       }
-      const myApp = new App(container, options);
+      let myApp: App;
+      try {
+        myApp = new App(container, options);
+      } catch {
+        return; // No WebGL context available: decorative only, so leave it empty.
+      }
       myApp.paused = !visible;
       appRef.current = myApp;
       myApp.loadAssets().then(() => {

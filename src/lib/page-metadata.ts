@@ -22,6 +22,12 @@ interface PageMetadataOptions {
   socialDescription?: string
   /** Share image for social cards. Defaults to the site-wide `/og-image.jpg`. */
   image?: { url: string; width: number; height: number; alt: string }
+  /**
+   * Marks the page as an article for Open Graph (`og:type=article` plus
+   * `article:published_time`, `article:author`, `article:section`). Omit for
+   * ordinary pages, which stay `og:type=website`.
+   */
+  article?: { publishedTime: string; authors?: string[]; section?: string }
 }
 
 export function buildPageMetadata({
@@ -30,6 +36,7 @@ export function buildPageMetadata({
   description,
   socialDescription,
   image,
+  article,
 }: PageMetadataOptions): Metadata {
   const shareImage = image ?? { url: '/og-image.jpg', width: 1200, height: 630, alt: SITE_NAME }
   const url = path === '/' ? SITE_URL : `${SITE_URL}${path}`
@@ -49,7 +56,14 @@ export function buildPageMetadata({
       url,
       siteName: SITE_NAME,
       locale: 'en_US',
-      type: 'website',
+      ...(article
+        ? {
+            type: 'article' as const,
+            publishedTime: article.publishedTime,
+            ...(article.authors ? { authors: article.authors } : {}),
+            ...(article.section ? { section: article.section } : {}),
+          }
+        : { type: 'website' as const }),
       // Declaring `openGraph` at page level replaces the root block wholesale,
       // so the share image must be restated here or the page ships without one.
       images: [shareImage],

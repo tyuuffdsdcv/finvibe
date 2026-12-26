@@ -5,6 +5,7 @@ import { motion } from 'framer-motion'
 import gsap from 'gsap'
 import { ScrollTrigger } from 'gsap/ScrollTrigger'
 import { allowParallax, scrollReveal, settleForReducedMotion } from '@/lib/motion'
+import { setupSection } from '@/lib/section-setup'
 import t from '@/data/text.json'
 
 gsap.registerPlugin(ScrollTrigger)
@@ -15,7 +16,7 @@ const ctaContact = t.contact.info
 export default function CTA() {
   const sectionRef = useRef<HTMLDivElement>(null)
 
-  useEffect(() => {
+  useEffect(() => setupSection(() => {
     const ctx = gsap.context(() => {
       // Heading words - play on enter, reverse on leave
       gsap.from('.cta-word', {
@@ -62,7 +63,7 @@ export default function CTA() {
     settleForReducedMotion(ctx)
 
     return () => ctx.revert()
-  }, [])
+  }), [])
 
   return (
     <section ref={sectionRef} id="contact" className="relative bg-navy overflow-hidden py-28 md:py-40">

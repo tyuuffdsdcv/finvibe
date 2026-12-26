@@ -5,6 +5,7 @@ import { motion } from 'framer-motion'
 import gsap from 'gsap'
 import { ScrollTrigger } from 'gsap/ScrollTrigger'
 import { settleForReducedMotion } from '@/lib/motion'
+import { setupSection } from '@/lib/section-setup'
 import t from '@/data/text.json'
 
 gsap.registerPlugin(ScrollTrigger)
@@ -30,7 +31,7 @@ export default function Markets() {
   const trackRef = useRef<HTMLDivElement>(null)
   const pinRef = useRef<HTMLDivElement>(null)
 
-  useEffect(() => {
+  useEffect(() => setupSection(() => {
     const ctx = gsap.context(() => {
       // Heading reveal
       gsap.from('.markets-heading-word', {
@@ -76,7 +77,6 @@ export default function Markets() {
           scrollTrigger: {
             trigger: trackRef.current,
             start: 'top 80%',
-            once: true,
           },
         })
       } else {
@@ -97,7 +97,7 @@ export default function Markets() {
     settleForReducedMotion(ctx)
 
     return () => ctx.revert()
-  }, [])
+  }), [])
 
   return (
     <section ref={sectionRef} id="markets" className="relative bg-navy">

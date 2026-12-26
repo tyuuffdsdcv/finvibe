@@ -4,6 +4,7 @@ import Image from 'next/image'
 import { motion } from 'framer-motion'
 import gsap from 'gsap'
 import { ScrollTrigger } from 'gsap/ScrollTrigger'
+import { setupSection } from '@/lib/section-setup'
 import t from '@/data/text.json'
 
 gsap.registerPlugin(ScrollTrigger)
@@ -84,7 +85,7 @@ const PRODUCTS = [
 export default function MT5Ecosystem() {
   const sectionRef = useRef<HTMLDivElement>(null)
 
-  useEffect(() => {
+  useEffect(() => setupSection(() => {
     const ctx = gsap.context(() => {
       // Heading word reveal
       gsap.from('.eco-word', {
@@ -133,7 +134,7 @@ export default function MT5Ecosystem() {
     }, sectionRef)
 
     return () => ctx.revert()
-  }, [])
+  }), [])
 
   const [ea, ...rest] = PRODUCTS
 

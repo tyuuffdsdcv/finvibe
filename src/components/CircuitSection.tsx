@@ -4,6 +4,7 @@ import gsap from 'gsap'
 import { ScrollTrigger } from 'gsap/ScrollTrigger'
 import { MotionPathPlugin } from 'gsap/MotionPathPlugin'
 import { playWhileVisible, scrollReveal, settleForReducedMotion } from '@/lib/motion'
+import { setupSection } from '@/lib/section-setup'
 import t from '@/data/text.json'
 
 gsap.registerPlugin(ScrollTrigger, MotionPathPlugin)
@@ -28,7 +29,7 @@ const PIN_Y = [208, 230, 250, 270, 292]
 export default function CircuitSection() {
   const sectionRef = useRef<HTMLDivElement>(null)
 
-  useEffect(() => {
+  useEffect(() => setupSection(() => {
     const ctx = gsap.context(() => {
 
       /* ── draw-in: animate both glow + core paths ── */
@@ -46,7 +47,7 @@ export default function CircuitSection() {
             duration: 1.6,
             ease: 'power2.out',
             delay,
-            scrollTrigger: { trigger: sectionRef.current, start: 'top 68%', once: true },
+            scrollTrigger: { trigger: sectionRef.current, start: 'top 68%' },
           })
         })
       })
@@ -60,7 +61,7 @@ export default function CircuitSection() {
         ease: 'back.out(2)',
         delay: 1.8,
         transformOrigin: '50% 50%',
-        scrollTrigger: { trigger: sectionRef.current, start: 'top 68%', once: true },
+        scrollTrigger: { trigger: sectionRef.current, start: 'top 68%' },
       })
 
       /* ── traveling pulses ── */
@@ -73,7 +74,7 @@ export default function CircuitSection() {
           repeat: -1,
           repeatDelay: 0.6 + Math.random() * 1.4,
           delay: delay + 2.2 + Math.random() * 0.6,
-          scrollTrigger: { trigger: sectionRef.current, start: 'top 68%', once: true },
+          scrollTrigger: { trigger: sectionRef.current, start: 'top 68%' },
         })
 
         tl.set(pulseEl, { opacity: 0 })
@@ -148,7 +149,7 @@ export default function CircuitSection() {
         stagger: 0.07,
         delay: 2.2,
         ease: 'power3.out',
-        scrollTrigger: { trigger: sectionRef.current, start: 'top 68%', once: true },
+        scrollTrigger: { trigger: sectionRef.current, start: 'top 68%' },
       })
 
     }, sectionRef)
@@ -157,7 +158,7 @@ export default function CircuitSection() {
     // Re-measure after full page renders (new sections changed page height)
     const id = setTimeout(() => ScrollTrigger.refresh(), 300)
     return () => { clearTimeout(id); ctx.revert() }
-  }, [])
+  }), [])
 
   return (
     <section ref={sectionRef} className="relative bg-navy overflow-hidden py-20 md:py-32">
