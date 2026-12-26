@@ -7,20 +7,15 @@
  * question number from that document so any answer on the page can be traced
  * back to the source copy. Nothing here is invented or paraphrased: the only
  * edits are typographic (the source file's mis-encoded dash characters are
- * restored to real em dashes).
+ * restored to real em dashes), plus the client's account changes of December
+ * 2026: Standard Islamic and Platinum were withdrawn, so question 15 is gone
+ * and the answers that named those accounts were updated.
  *
  * Grouping into `FAQ_TOPICS` is a presentation decision made here — the source
  * document is a flat list of 15. Adding a question means adding one entry to
  * `FAQ_ITEMS` with a `topic` that exists below; the rail counts, the search
  * index, the anchor links and the `FAQPage` structured data all derive from
  * this file, so no component needs touching.
- *
- * ── Known inconsistency ─────────────────────────────────────────────────────
- * A15 states the Standard Islamic account "is swap-free", while
- * `text.json → pricing.plans` lists its swap as "Free For 14 Days". Both are
- * client copy and they disagree. The FAQ document is the newer of the two, so
- * it is reproduced verbatim here and the pricing table is left untouched. This
- * needs a decision from the client before either is treated as final.
  */
 
 /** A topic in the sticky rail. `id` doubles as the section anchor. */
@@ -68,7 +63,7 @@ export const FAQ_TOPICS: FaqTopic[] = [
     id: 'accounts-funding',
     index: '02',
     label: 'Accounts & Funding',
-    blurb: 'Minimum deposits, choosing a tier, moving money in and out, and swap-free trading.',
+    blurb: 'Minimum deposits, choosing a tier, and moving money in and out.',
   },
   {
     id: 'markets',
@@ -138,7 +133,7 @@ export const FAQ_ITEMS: FaqItem[] = [
     ref: 5,
     topic: 'accounts-funding',
     q: 'What is the minimum deposit?',
-    a: '$100 on the Standard, Advance VIP, RAW and Standard Islamic accounts, and $150,000 on Platinum. Every account trades from 0.01 lots, so you can start small and upgrade as you grow.',
+    a: '$100 on the Standard and Advance VIP accounts, and $10,000 on RAW. Every account trades from 0.01 lots, so you can start small and upgrade as you grow.',
     keywords: ['minimum', 'deposit', 'how much', 'cheapest', 'starting capital', 'lot size'],
     links: [{ label: 'Compare account types', href: '/#accounts' }],
   },
@@ -147,8 +142,8 @@ export const FAQ_ITEMS: FaqItem[] = [
     ref: 6,
     topic: 'accounts-funding',
     q: 'Which trading account type should I choose?',
-    a: 'Standard suits new traders with standard spreads and zero commission. Advance VIP adds tighter spreads for higher volumes. RAW offers ultra-low raw spreads with minimal commission for scalpers. Standard Islamic is the swap-free option.',
-    keywords: ['standard', 'vip', 'raw', 'islamic', 'compare', 'tier', 'scalping'],
+    a: 'Standard suits new traders with standard spreads and zero commission. Advance VIP adds tighter spreads for higher volumes. RAW offers ultra-low raw spreads with minimal commission for scalpers.',
+    keywords: ['standard', 'vip', 'raw', 'compare', 'tier', 'scalping'],
     links: [{ label: 'See the four account types side by side', href: '/#accounts' }],
   },
   {
@@ -162,15 +157,6 @@ export const FAQ_ITEMS: FaqItem[] = [
       { label: 'Client portal', href: 'https://my.finvibescapital.com/login' },
       { label: 'Contact support', href: '/contact' },
     ],
-  },
-  {
-    id: 'islamic-swap-free-account',
-    ref: 15,
-    topic: 'accounts-funding',
-    q: 'Is trading halal, and does FinVibe offer an Islamic account?',
-    a: 'Trading is widely considered permissible when it avoids riba (interest) from overnight swaps. The Standard Islamic account is swap-free, starts at $100, offers leverage up to 1:500 and trades from 0.01 lots.',
-    keywords: ['halal', 'haram', 'sharia', 'shariah', 'riba', 'swap free', 'muslim', 'islamic'],
-    links: [{ label: 'Standard Islamic account terms', href: '/#accounts' }],
   },
 
   /* ── 03 Markets & Instruments ───────────────────────────────────────── */
@@ -210,7 +196,7 @@ export const FAQ_ITEMS: FaqItem[] = [
     ref: 11,
     topic: 'costs-leverage',
     q: 'What is leverage in trading and how much does FinVibe offer?',
-    a: 'Leverage lets you control a larger position with a smaller deposit — at 1:500, $1,000 controls $500,000. FinVibe offers dynamic leverage up to 1:500. Leverage magnifies both profits and losses, so always use a stop loss.',
+    a: 'Leverage lets you control a larger position with a smaller deposit — at 1:500, $1,000 controls $500,000. FinVibe offers leverage up to 1:500. Leverage magnifies both profits and losses, so always use a stop loss.',
     keywords: ['margin', 'leverage', '1:500', 'stop loss', 'position size', 'risk'],
     links: [{ label: 'Before you trade: know the reality', href: '/platform#reality-check' }],
   },
@@ -219,7 +205,7 @@ export const FAQ_ITEMS: FaqItem[] = [
     ref: 12,
     topic: 'costs-leverage',
     q: 'What spreads and commissions does FinVibe charge?',
-    a: 'The spread is the gap between the buy and sell price and is your main trading cost. FinVibe offers spreads from 0.0 pips with zero commission on Standard, Islamic and VIP accounts, and raw spreads with minimal commission on RAW. No hidden fees.',
+    a: 'The spread is the gap between the buy and sell price and is your main trading cost. FinVibe offers spreads from 0.0 pips with zero commission on Standard and VIP accounts, and raw spreads with minimal commission on RAW. No hidden fees.',
     keywords: ['fees', 'cost', 'pips', 'commission', 'charges', 'spread', 'hidden fees'],
     links: [{ label: 'Spread and commission by account', href: '/#accounts' }],
   },

@@ -104,7 +104,7 @@ export default function Pricing() {
   }), [])
 
   // `accounts` is the destination for the Accounts menu in the header and
-  // footer: this section already lists Standard, VIP, Raw and Islamic.
+  // footer: this section already lists Standard, VIP and Raw.
   return (
     <section ref={sectionRef} id="accounts" className="relative bg-navy overflow-x-clip overflow-y-visible">
 

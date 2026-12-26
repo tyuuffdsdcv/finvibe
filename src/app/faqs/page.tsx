@@ -25,7 +25,7 @@ export const metadata: Metadata = buildPageMetadata({
   description: f.meta.description,
   // The search description runs long; social cards clip earlier.
   socialDescription:
-    'Fifteen straight answers on accounts, deposits, spreads, leverage, MetaTrader 5 and Islamic accounts at FinVibe Capital.',
+    'Fourteen straight answers on accounts, deposits, spreads, leverage and MetaTrader 5 at FinVibe Capital.',
 })
 
 /**

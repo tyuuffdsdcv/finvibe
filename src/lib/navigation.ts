@@ -31,9 +31,9 @@ import t from '@/data/text.json'
  *     → `/platform#core-services`, whose "Multi-Device Access" service names
  *     the Web Terminal explicitly. `MetaTrader 5` takes the page itself.
  *
- *   Accounts → Standard / VIP / Raw / Islamic / Compare
+ *   Accounts → Standard / VIP / Raw / Compare
  *     all → `/#accounts`, the home-page account-types section, whose four
- *     plans are exactly Standard, Advance VIP, RAW and Standard Islamic
+ *     plans are exactly Standard, Advance VIP, RAW and Bullion
  *     (`text.json → pricing.plans`). The section is a side-by-side table, so
  *     it doubles as the "Compare" destination.
  *
