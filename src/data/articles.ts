@@ -116,6 +116,12 @@ export interface Article {
   category: ArticleCategory
   /** ISO `YYYY-MM-DD`. Rendered inside a <time dateTime> element. */
   date: string
+  /**
+   * ISO `YYYY-MM-DD` of the last change to what the article says. Omit it until
+   * the copy changes, and leave it alone for styling or typo fixes. Feeds
+   * `dateModified`, `article:modified_time` and the sitemap, never the page.
+   */
+  updated?: string
   /** `null` renders the branded placeholder instead of an image. */
   cover: ArticleCover | null
   author: string
@@ -335,6 +341,17 @@ function parseArticle(value: unknown, index: number): Article {
     fail(where, `"date" must be a valid ISO date, YYYY-MM-DD (received "${date}")`)
   }
 
+  const updated = entry.updated
+  if (
+    updated !== undefined &&
+    (typeof updated !== 'string' ||
+      !/^\d{4}-\d{2}-\d{2}$/.test(updated) ||
+      Number.isNaN(new Date(updated).getTime()) ||
+      updated < date)
+  ) {
+    fail(where, `"updated" must be a valid ISO date on or after "date", or omitted (received ${JSON.stringify(updated)})`)
+  }
+
   const featured = entry.featured
   if (featured !== undefined && typeof featured !== 'boolean') {
     fail(where, '"featured" must be true, false, or omitted')
@@ -356,6 +373,7 @@ function parseArticle(value: unknown, index: number): Article {
     excerpt: str(entry, 'excerpt', where),
     category: category as ArticleCategory,
     date,
+    ...(updated === undefined ? {} : { updated: updated as string }),
     cover: parseCover(entry.cover, where),
     author: str(entry, 'author', where),
     ...(featured === undefined ? {} : { featured }),

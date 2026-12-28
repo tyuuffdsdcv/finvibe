@@ -24,10 +24,10 @@ interface PageMetadataOptions {
   image?: { url: string; width: number; height: number; alt: string }
   /**
    * Marks the page as an article for Open Graph (`og:type=article` plus
-   * `article:published_time`, `article:author`, `article:section`). Omit for
-   * ordinary pages, which stay `og:type=website`.
+   * `article:published_time`, `article:modified_time`, `article:author`,
+   * `article:section`). Omit for ordinary pages, which stay `og:type=website`.
    */
-  article?: { publishedTime: string; authors?: string[]; section?: string }
+  article?: { publishedTime: string; modifiedTime?: string; authors?: string[]; section?: string }
 }
 
 export function buildPageMetadata({
@@ -60,6 +60,7 @@ export function buildPageMetadata({
         ? {
             type: 'article' as const,
             publishedTime: article.publishedTime,
+            ...(article.modifiedTime ? { modifiedTime: article.modifiedTime } : {}),
             ...(article.authors ? { authors: article.authors } : {}),
             ...(article.section ? { section: article.section } : {}),
           }
