@@ -1,5 +1,6 @@
 import { MetadataRoute } from 'next'
 import { getArticles } from '@/data/articles'
+import { FAQS_UPDATED } from '@/data/faqs'
 import { SITE_URL } from '@/lib/structured-data'
 
 /**
@@ -12,7 +13,7 @@ import { SITE_URL } from '@/lib/structured-data'
  *
  * Article entries are generated from the store rather than written out by hand,
  * so publishing a new one needs no change to this file. `lastModified` uses each
- * article's own publication date, which is a truthful signal — stamping every
+ * article's own `updated` date, or its publication date if it has none, which is a truthful signal — stamping every
  * URL with `new Date()` tells crawlers the whole archive changed on every
  * deploy.
  *
@@ -48,9 +49,10 @@ export default function sitemap(): MetadataRoute.Sitemap {
       priority: 0.9,
     },
     {
-      // Fifteen indexable Q&A pairs with FAQPage markup, so it is the strongest
+      // Indexable Q&A pairs with FAQPage markup, so it is the strongest
       // search surface on the site after the home and platform pages.
       url: `${baseUrl}/faqs`,
+      lastModified: new Date(FAQS_UPDATED),
       changeFrequency: 'monthly',
       priority: 0.9,
     },
@@ -112,7 +114,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
 
   const articleRoutes: MetadataRoute.Sitemap = articles.map((article) => ({
     url: `${baseUrl}/articles/${article.slug}`,
-    lastModified: new Date(article.date),
+    lastModified: new Date(article.updated ?? article.date),
     changeFrequency: 'yearly',
     priority: 0.7,
   }))

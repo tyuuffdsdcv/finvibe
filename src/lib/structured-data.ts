@@ -263,6 +263,8 @@ interface BlogPostingOptions {
   description: string
   /** ISO `YYYY-MM-DD`. */
   date: string
+  /** ISO `YYYY-MM-DD` of the last change to the copy. Defaults to `date`. */
+  updated?: string
   author: string
   section: string
   /** Absolute or root-relative path to the cover image, when the entry has one. */
@@ -277,6 +279,7 @@ export function buildBlogPostingSchema({
   title,
   description,
   date,
+  updated,
   author,
   section,
   image,
@@ -291,7 +294,7 @@ export function buildBlogPostingSchema({
     headline: title,
     description,
     datePublished: date,
-    dateModified: date,
+    dateModified: updated ?? date,
     articleSection: section,
     url,
     mainEntityOfPage: { '@type': 'WebPage', '@id': `${url}#webpage` },

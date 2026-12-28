@@ -58,6 +58,7 @@ export async function generateMetadata({
     description: article.excerpt,
     article: {
       publishedTime: article.date,
+      modifiedTime: article.updated,
       authors: [article.author],
       section: article.category,
     },
@@ -93,6 +94,7 @@ export default async function ArticlePage({
       title: article.title,
       description: article.excerpt,
       date: article.date,
+      updated: article.updated,
       author: article.author,
       section: article.category,
       image: article.cover?.src,

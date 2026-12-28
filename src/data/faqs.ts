@@ -18,6 +18,12 @@
  * this file, so no component needs touching.
  */
 
+/**
+ * ISO date the published answers last changed, used as the sitemap `lastmod`.
+ * Update it whenever a question or answer below changes.
+ */
+export const FAQS_UPDATED = '2026-12-26'
+
 /** A topic in the sticky rail. `id` doubles as the section anchor. */
 export interface FaqTopic {
   id: string
