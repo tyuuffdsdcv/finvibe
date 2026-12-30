@@ -29,7 +29,6 @@ function Chevron({ className = '' }: { className?: string }) {
 
 export default function Navbar() {
   const [scrolled, setScrolled] = useState(false)
-  const [entered, setEntered] = useState(false)
   const [menuOpen, setMenuOpen] = useState(false)
   /** id of the open desktop dropdown, or null. Only one may be open at a time. */
   const [openMenu, setOpenMenu] = useState<string | null>(null)
@@ -123,13 +122,11 @@ export default function Navbar() {
 
   return (
     <header>
-      <motion.nav
+      {/* The entrance is CSS so the header shows at first paint rather than
+          staying invisible until the page's JavaScript has run. */}
+      <nav
         aria-label="Primary"
-        initial={{ y: -80, opacity: 0 }}
-        animate={{ y: 0, opacity: 1 }}
-        transition={{ duration: entered ? 0.4 : 0.6, delay: entered ? 0 : 0.1, ease: [0.16, 1, 0.3, 1] }}
-        onAnimationComplete={() => setEntered(true)}
-        className={`fixed top-0 left-0 right-0 z-50 transition-all duration-500 ${
+        className={`enter-nav fixed top-0 left-0 right-0 z-50 transition-all duration-500 ${
           scrolled ? 'py-3' : 'py-5'
         }`}
       >
@@ -223,7 +220,7 @@ export default function Navbar() {
             <span className={`block w-6 h-px bg-white transition-all duration-300 ${menuOpen ? '-rotate-45 -translate-y-2' : ''}`} />
           </button>
         </div>
-      </motion.nav>
+      </nav>
 
       {/* Mobile menu */}
       <AnimatePresence>

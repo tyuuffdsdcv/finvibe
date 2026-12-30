@@ -1,6 +1,6 @@
 'use client'
 import { useState, useRef, useEffect } from 'react'
-import { motion, useInView, useMotionValue, useSpring, AnimatePresence } from 'framer-motion'
+import { motion, useMotionValue, useSpring, AnimatePresence } from 'framer-motion'
 import Link from 'next/link'
 import t from '@/data/text.json'
 import { track } from '@/lib/analytics'
@@ -85,6 +85,7 @@ function AnimatedInput({
   return (
     <div className={wrapClass}>
       <motion.label
+        initial={{ y: 0, scale: 1, color: 'rgba(255,255,255,0.5)' }}
         animate={active ? { y: -10, scale: 0.75, color: 'rgba(163,230,53,1)' } : { y: 0, scale: 1, color: 'rgba(255,255,255,0.5)' }}
         transition={{ duration: 0.2 }}
         className="absolute left-4 top-4 font-body text-[11px] uppercase tracking-widest origin-left pointer-events-none"
@@ -132,14 +133,11 @@ export default function ContactSection() {
   const [submitting, setSubmitting] = useState(false)
   const [error, setError] = useState<string | null>(null)
   const [hoverInfo, setHoverInfo] = useState<number | null>(null)
-  const sectionRef = useRef<HTMLElement>(null)
   const loadTimeRef = useRef<number>(0)
 
   useEffect(() => {
     loadTimeRef.current = Date.now()
   }, [])
-
-  const inView = useInView(sectionRef, { once: true, margin: '-80px' })
 
   const handleSubmit = async (e: React.FormEvent<HTMLFormElement>) => {
     e.preventDefault()
@@ -167,17 +165,8 @@ export default function ContactSection() {
     }
   }
 
-  const containerVariants = {
-    hidden: {},
-    visible: { transition: { staggerChildren: 0.1 } },
-  }
-  const itemVariants = {
-    hidden: { opacity: 0, y: 24 },
-    visible: { opacity: 1, y: 0, transition: { duration: 0.7, ease: [0.16, 1, 0.3, 1] as [number, number, number, number] } },
-  }
-
   return (
-    <section ref={sectionRef} className="relative bg-navy min-h-screen pt-36 pb-24 overflow-hidden">
+    <section className="relative bg-navy min-h-screen pt-36 pb-24 overflow-hidden">
 
       {/* Background layers */}
       <div className="absolute inset-0 bg-[radial-gradient(ellipse_80%_60%_at_70%_-10%,rgba(163,230,53,0.12)_0%,transparent_60%),radial-gradient(ellipse_60%_50%_at_-10%_80%,rgba(163,230,53,0.08)_0%,transparent_55%),linear-gradient(160deg,#0d1f0f_0%,#0a1628_40%,#060e1a_100%)] pointer-events-none" />
@@ -203,51 +192,40 @@ export default function ContactSection() {
       <div className="relative max-w-[1440px] mx-auto px-6 md:px-12 lg:px-24">
 
         {/* Heading */}
-        <motion.div
-          variants={containerVariants}
-          initial="hidden"
-          animate={inView ? 'visible' : 'hidden'}
-          className="mb-20"
-        >
-          <motion.p variants={itemVariants} className="font-body text-[11px] uppercase tracking-[0.3em] text-lime/70 mb-5">
+        {/* The entrances in this section are CSS, not Framer Motion, so the copy
+            and the form start appearing at first paint instead of staying
+            invisible until the page's JavaScript has run. */}
+        <div className="mb-20">
+          <p className="enter-rise font-body text-[11px] uppercase tracking-[0.3em] text-lime/70 mb-5">
             {c.eyebrow}
-          </motion.p>
+          </p>
           <div className="overflow-hidden">
-            <motion.h1
-              variants={{ hidden: { y: '100%' }, visible: { y: 0, transition: { duration: 0.9, ease: [0.76, 0, 0.24, 1] } } }}
-              className="font-heading text-[clamp(2.5rem,6vw,7rem)] leading-[0.88] tracking-tight uppercase text-white"
+            <h1
+              style={{ animationDelay: '0.1s' }}
+              className="enter-reveal font-heading text-[clamp(2.5rem,6vw,7rem)] leading-[0.88] tracking-tight uppercase text-white"
             >
               {c.heading.main}<span className="text-lime">{c.heading.accent}</span>
-            </motion.h1>
+            </h1>
           </div>
-          <motion.div
-            initial={{ scaleX: 0 }}
-            animate={inView ? { scaleX: 1 } : {}}
-            transition={{ delay: 0.5, duration: 0.8, ease: [0.76, 0, 0.24, 1] }}
-            className="origin-left mt-6 w-24 h-0.5 bg-lime"
-          />
-        </motion.div>
+          <div className="enter-line origin-left mt-6 w-24 h-0.5 bg-lime" />
+        </div>
 
         <div className="grid grid-cols-1 lg:grid-cols-2 gap-14 lg:gap-20">
 
           {/* ── Left column ── */}
-          <motion.div
-            variants={containerVariants}
-            initial="hidden"
-            animate={inView ? 'visible' : 'hidden'}
-          >
-            <motion.p variants={itemVariants} className="font-body text-white/45 text-base leading-relaxed mb-14 max-w-md">
+          <div>
+            <p className="enter-rise font-body text-white/45 text-base leading-relaxed mb-14 max-w-md">
               {c.subtext}
-            </motion.p>
+            </p>
 
             <div className="space-y-4">
               {INFO.map((item, i) => (
-                <motion.div
+                <div
                   key={item.label}
-                  variants={itemVariants}
+                  style={{ animationDelay: `${(i + 1) / 10}s` }}
                   onMouseEnter={() => setHoverInfo(i)}
                   onMouseLeave={() => setHoverInfo(null)}
-                  className="group relative flex gap-5 p-5 border border-white/[0.06] cursor-default overflow-hidden transition-colors duration-300 hover:border-lime/20"
+                  className="enter-rise group relative flex gap-5 p-5 border border-white/[0.06] cursor-default overflow-hidden transition-colors duration-300 hover:border-lime/20"
                 >
                   {/* Hover fill */}
                   <motion.div
@@ -284,20 +262,21 @@ export default function ContactSection() {
                   {/* Corner accent */}
                   <motion.div
                     className="absolute bottom-0 right-0 w-6 h-6 pointer-events-none"
+                    initial={{ opacity: 0 }}
                     animate={hoverInfo === i ? { opacity: 1 } : { opacity: 0 }}
                     transition={{ duration: 0.2 }}
                   >
                     <div className="absolute bottom-0 right-0 w-px h-4 bg-lime/60" />
                     <div className="absolute bottom-0 right-0 w-4 h-px bg-lime/60" />
                   </motion.div>
-                </motion.div>
+                </div>
               ))}
             </div>
 
             {/* Contextual internal links */}
-            <motion.p
-              variants={itemVariants}
-              className="font-body text-white/40 text-sm leading-relaxed mt-8 max-w-md"
+            <p
+              style={{ animationDelay: `${(INFO.length + 1) / 10}s` }}
+              className="enter-rise font-body text-white/40 text-sm leading-relaxed mt-8 max-w-md"
             >
               You may also find what you need on the{' '}
               <Link href="/platform" className="text-lime hover:text-white transition-colors duration-300">
@@ -308,34 +287,26 @@ export default function ContactSection() {
                 about FinVibe Capital
               </Link>
               .
-            </motion.p>
+            </p>
 
             {/* Signature line */}
-            <motion.div
-              variants={itemVariants}
-              className="mt-14 flex items-center gap-4"
+            <div
+              style={{ animationDelay: `${(INFO.length + 2) / 10}s` }}
+              className="enter-rise mt-14 flex items-center gap-4"
             >
-              <motion.div
-                className="h-px bg-gradient-to-r from-lime/60 to-transparent"
-                initial={{ width: 0 }}
-                animate={inView ? { width: 48 } : {}}
-                transition={{ delay: 0.8, duration: 0.6 }}
-              />
+              <div className="enter-width h-px w-12 bg-gradient-to-r from-lime/60 to-transparent" />
               <span className="font-body text-[10px] uppercase tracking-[0.35em] text-white/20">{c.signature}</span>
-            </motion.div>
-          </motion.div>
+            </div>
+          </div>
 
           {/* ── Right column: Form ── */}
-          <motion.div
-            initial={{ opacity: 0, y: 40 }}
-            animate={inView ? { opacity: 1, y: 0 } : {}}
-            transition={{ delay: 0.3, duration: 0.9, ease: [0.16, 1, 0.3, 1] }}
-          >
+          <div className="enter-form">
             <MagneticCard className="relative">
               {/* Animated border glow */}
               <div className="absolute -inset-px overflow-hidden pointer-events-none">
                 <motion.div
                   className="absolute inset-0 border border-lime/30"
+                  initial={{ opacity: 0.3 }}
                   animate={{ opacity: [0.3, 0.7, 0.3] }}
                   transition={{ duration: 3, repeat: Infinity, ease: 'easeInOut' }}
                 />
@@ -349,16 +320,14 @@ export default function ContactSection() {
                 'bottom-0 right-0 rotate-180',
                 'bottom-0 left-0 -rotate-90',
               ].map((pos, i) => (
-                <motion.div
+                <div
                   key={i}
-                  className={`absolute ${pos} w-4 h-4 pointer-events-none`}
-                  initial={{ opacity: 0 }}
-                  animate={inView ? { opacity: 1 } : {}}
-                  transition={{ delay: 0.6 + i * 0.1 }}
+                  className={`enter-fade absolute ${pos} w-4 h-4 pointer-events-none`}
+                  style={{ animationDelay: `${(i + 6) / 10}s` }}
                 >
                   <div className="absolute top-0 left-0 w-px h-3 bg-lime/70" />
                   <div className="absolute top-0 left-0 w-3 h-px bg-lime/70" />
-                </motion.div>
+                </div>
               ))}
 
               <div className="relative bg-[#061324] p-8 md:p-10">
@@ -413,7 +382,8 @@ export default function ContactSection() {
                       key="form"
                       onSubmit={handleSubmit}
                       className="space-y-4"
-                      initial={{ opacity: 0 }}
+                      // The panel around it already fades in (`enter-form`).
+                      initial={false}
                       animate={{ opacity: 1 }}
                       exit={{ opacity: 0 }}
                     >
@@ -494,7 +464,7 @@ export default function ContactSection() {
                 </AnimatePresence>
               </div>
             </MagneticCard>
-          </motion.div>
+          </div>
         </div>
       </div>
     </section>
