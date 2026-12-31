@@ -115,7 +115,7 @@ export default function ArticlesHero() {
               alt=""
               fill
               preload
-              sizes="(max-width: 640px) 460px, (max-width: 1024px) 560px, 56vw"
+              sizes="(max-width: 508px) calc(100vw - 48px), (max-width: 640px) 460px, (max-width: 1024px) 560px, 56vw"
               className="object-contain object-center lg:object-right"
             />
           </div>
