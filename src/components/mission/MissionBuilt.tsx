@@ -90,7 +90,9 @@ export default function MissionBuilt() {
           alt="Traders"
           fill
           className="object-cover object-top"
-          preload
+          loading="lazy"
+          // Not 48vw: object-cover scales it to the panel's height, about 100vw wide.
+          sizes="100vw"
         />
       </div>
 

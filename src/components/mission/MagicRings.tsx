@@ -1,6 +1,7 @@
 'use client'
 import { useEffect, useRef } from 'react'
 import * as THREE from 'three'
+import { runWhileVisible } from '@/lib/run-while-visible'
 
 const vertexShader = `
 void main() {
@@ -210,7 +211,7 @@ export default function MagicRings({
     mount.addEventListener('mouseleave', onMouseLeave)
     mount.addEventListener('click', onClick)
 
-    let frameId: number
+    let frameId = 0
     const animate = (t: number) => {
       frameId = requestAnimationFrame(animate)
       const p = propsRef.current!
@@ -245,10 +246,18 @@ export default function MagicRings({
 
       renderer.render(scene, camera)
     }
-    frameId = requestAnimationFrame(animate)
+    // Full-screen shader: draw only while the hero is on screen in a foreground
+    // tab. `uTime` comes from the frame timestamp, so the rings resume where they
+    // would have been anyway.
+    const stopVisibility = runWhileVisible(
+      mount,
+      () => { frameId = requestAnimationFrame(animate) },
+      () => cancelAnimationFrame(frameId),
+      '200px',
+    )
 
     return () => {
-      cancelAnimationFrame(frameId)
+      stopVisibility()
       window.removeEventListener('resize', resize)
       ro.disconnect()
       mount.removeEventListener('mousemove', onMouseMove)
