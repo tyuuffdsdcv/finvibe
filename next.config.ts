@@ -38,14 +38,18 @@ const securityHeaders = [
 ];
 
 /**
- * Static media in /public is referenced by stable, unhashed paths, so it is
- * cached for a week rather than a year — replacing a file under the same name
- * still propagates within days.
+ * Static media in /public (/images, /logo) is cached for a year, so returning
+ * visitors never re-download it.
+ *
+ * IMPORTANT: these paths are not content-hashed. To change an image or video,
+ * upload it under a NEW file name (e.g. hero-v2.webp) and update the reference.
+ * Overwriting a file under the same name will not reach returning visitors
+ * until their cached copy expires.
  */
 const staticAssetCache = [
   {
     key: "Cache-Control",
-    value: "public, max-age=604800, stale-while-revalidate=86400",
+    value: "public, max-age=31536000, immutable",
   },
 ];
 
