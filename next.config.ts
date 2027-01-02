@@ -94,9 +94,14 @@ const nextConfig: NextConfig = {
    * `/faq` is not a route this site ever served, but it is the path visitors and
    * external links guess at, so it is pointed at the real one.
    *
-   * The last four are the pages of the WordPress site this one replaced. Broker
+   * The next four are the pages of the WordPress site this one replaced. Broker
    * directories still link to some of them and Google has recorded 404s there,
    * so each points at the closest current page.
+   *
+   * `/ib-portal/*` holds design-only login and register screens: their forms do
+   * not submit anywhere, and the "Forgot your password?" link is a 404. The
+   * working partner portal is the one the footer links to, so visitors are sent
+   * there instead of typing a password into a form that does nothing.
    */
   async redirects() {
     return [
@@ -107,6 +112,17 @@ const nextConfig: NextConfig = {
       { source: "/contact-us", destination: "/contact", permanent: true },
       { source: "/mission-vision", destination: "/mission", permanent: true },
       { source: "/our-team", destination: "/mission", permanent: true },
+      // Temporary (307) so the local screens can be switched back on later.
+      {
+        source: "/ib-portal/register",
+        destination: "https://partner.finvibescapital.com/register",
+        permanent: false,
+      },
+      {
+        source: "/ib-portal/:path*",
+        destination: "https://partner.finvibescapital.com/login",
+        permanent: false,
+      },
     ];
   },
 
